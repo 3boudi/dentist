@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dentist Clinic System · Designed to Scale Interactive Blueprint</title>
+  <meta name="description" content="Interactive step-by-step animated architecture guide for the Dentist Clinic Smart Management System (SaaS): Zero-conflict scheduling, live waiting queue, instant patient profile, and multi-tenant scaling." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP UTILITY BAR -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <a class="brand" href="#lesson-0" aria-label="Dentist Clinic Designed to Scale">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24">
+            <polygon points="14,2 25,8 25,20 14,26 3,20 3,8" fill="#cfe3b2" stroke="currentColor" stroke-width="2" />
+            <polyline points="3,8 14,14 25,8" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <line x1="14" y1="14" x2="14" y2="26" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+        </span>
+        <span class="brand__title" id="brandTitle">Dentist Clinic · <mark>Designed to Scale</mark></span>
+      </a>
+    </div>
+
+    <div class="topbar__center">
+      <div class="search-box">
+        <span class="search-box__icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search lessons & concepts... (Ctrl K)" autocomplete="off" />
+        <kbd class="kbd-chip">Ctrl K</kbd>
+        <div id="searchResults" class="search-results" hidden></div>
+      </div>
+    </div>
+
+    <div class="topbar__right">
+      <button id="langToggle" class="util-btn" type="button" title="Switch Language">العربية</button>
+      <button id="themeToggle" class="util-btn" type="button" title="Toggle Light / Dark Theme" aria-label="Toggle theme">
+        <span id="themeIcon">☾</span>
+      </button>
+      <a class="util-btn util-btn--repo" href="https://github.com/3boudi/dentist" target="_blank" rel="noopener noreferrer">
+        GitHub ↗
+      </a>
+    </div>
+  </header>
+
+  <!-- 3-COLUMN TACTILE EDITORIAL WORKBENCH -->
+  <div class="workbench">
+    <!-- LEFT SIDEBAR: COURSE MODULES -->
+    <aside class="sidebar" aria-label="Architecture Modules">
+      <div class="sidebar__head">
+        <span class="eyebrow" id="sidebarEyebrow">SYSTEM BLUEPRINT · 5 MODULES</span>
+      </div>
+      <nav id="moduleNav" class="module-nav"></nav>
+
+      <div class="sidebar__footer">
+        <div class="progress-card">
+          <div class="progress-card__row">
+            <span class="eyebrow" id="progressLabel">PROGRESS</span>
+            <strong id="progressCount" class="tabular">1 / 30</strong>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-track__fill" style="width: 3.3%;"></div>
+          </div>
+          <a class="progress-card__link" href="../README.md" id="docsLink">← Back to Markdown Docs</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER STAGE CARD -->
+    <main class="stage-col">
+      <section class="stage-card">
+        <div class="stage-card__header">
+          <div class="stage-card__titles">
+            <div class="breadcrumb" id="lessonBreadcrumb">01. Foundations / Module 1 of 5</div>
+            <h1 class="lesson-title" id="lessonTitle">The Clinic Problem &amp; Full Patient Journey</h1>
+            <p class="lesson-subtitle" id="lessonSubtitle">How one synchronized system replaces waiting-room chaos from 3:00 AM booking to dental chair departure.</p>
+          </div>
+          <div class="stage-card__tags" id="lessonTags"></div>
+        </div>
+
+        <!-- INTERACTIVE STAGE VIEWPORT -->
+        <div class="stage" id="stageViewport">
+          <!-- Top-Left Live Telemetry HUD -->
+          <div class="stage__hud" id="stageHud" aria-live="polite"></div>
+
+          <!-- Top-Right Playback Controls -->
+          <div class="stage__tools">
+            <button id="replayBtn" class="tool-btn" type="button" title="Replay step animation (R)">↺ <span id="replayText">Replay</span></button>
+            <button id="pauseBtn" class="tool-btn" type="button" title="Pause or Resume packets (Space)">❚❚ <span id="pauseText">Pause</span></button>
+          </div>
+
+          <!-- 6-Layer 2.5D Isometric Animated SVG -->
+          <svg id="stageSvg" class="stage-svg" viewBox="0 0 840 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive architecture diagram">
+            <defs>
+              <pattern id="iso-grid" width="44" height="25.4" patternUnits="userSpaceOnUse">
+                <path d="M22 0 L44 12.7 L22 25.4 L0 12.7 Z" fill="none" class="grid-line" stroke-width="0.9" />
+              </pattern>
+              <radialGradient id="grid-fade-grad" cx="50%" cy="50%" r="54%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                <stop offset="76%" stop-color="#ffffff" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </radialGradient>
+              <mask id="grid-fade">
+                <rect width="840" height="460" fill="url(#grid-fade-grad)" />
+              </mask>
+
+              <!-- Arrowheads -->
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M1 1.5 L8.5 5 L1 8.5 Z" class="arrow-ink" />
+              </marker>
+              <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#9c9487" />
+              </marker>
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#3fa456" />
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#c0392b" />
+              </marker>
+
+              <!-- Pastel 2.5D Gradients (CSS vars inside stop-color supported in modern browsers) -->
+              <linearGradient id="g-green-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" style="stop-color: var(--node-green-1)" />
+                <stop offset="100%" style="stop-color: var(--node-green-2)" />
+              </linearGradient>
+              <linearGradient id="g-blue-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" style="stop-color: var(--node-blue-1)" />
+                <stop offset="100%" style="stop-color: var(--node-blue-2)" />
+              </linearGradient>
+              <linearGradient id="g-yellow-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" style="stop-color: var(--node-yellow-1)" />
+                <stop offset="100%" style="stop-color: var(--node-yellow-2)" />
+              </linearGradient>
+              <linearGradient id="g-purple-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" style="stop-color: var(--node-purple-1)" />
+                <stop offset="100%" style="stop-color: var(--node-purple-2)" />
+              </linearGradient>
+              <linearGradient id="g-orange-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" style="stop-color: var(--node-orange-1)" />
+                <stop offset="100%" style="stop-color: var(--node-orange-2)" />
+              </linearGradient>
+              <linearGradient id="g-red-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" style="stop-color: var(--node-red-1)" />
+                <stop offset="100%" style="stop-color: var(--node-red-2)" />
+              </linearGradient>
+              <linearGradient id="g-slab-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" style="stop-color: var(--node-slab-1)" />
+                <stop offset="100%" style="stop-color: var(--node-slab-2)" />
+              </linearGradient>
+            </defs>
+
+            <g class="layer-floor">
+              <rect width="840" height="460" fill="url(#iso-grid)" mask="url(#grid-fade)" />
+            </g>
+            <g class="layer-links" id="layerLinks"></g>
+            <g class="layer-packets" id="layerPackets"></g>
+            <g class="layer-ents" id="layerEnts"></g>
+            <g class="layer-over" id="layerOver"></g>
+            <g class="layer-hud" id="layerHud"></g>
+          </svg>
+
+          <!-- Bottom-Left Packet Legend -->
+          <div class="stage__legend" id="stageLegend"></div>
+        </div>
+
+        <!-- BOTTOM TIMELINE STEPPER -->
+        <div class="stepper-wrap">
+          <div class="stepper-wrap__head">
+            <span class="eyebrow" id="stepperTitle">IN THIS LESSON</span>
+            <span class="stepper-counter tabular" id="stepperCounter">Step 1 of 6</span>
+          </div>
+          <ol class="stepper" id="stepperList"></ol>
+        </div>
+      </section>
+    </main>
+
+    <!-- RIGHT NARRATIVE & LEARNING RAIL -->
+    <aside class="rail" aria-label="Step Explanation">
+      <section class="step-card">
+        <div class="step-card__meta">
+          <span class="eyebrow tabular" id="stepCounterLabel">STEP 1 / 6</span>
+          <span class="stage-pill" id="stepKindPill">PROBLEM</span>
+        </div>
+
+        <h2 class="step-card__title" id="stepTitle"></h2>
+        <div class="step-card__body" id="stepBody"></div>
+
+        <!-- Semantic Callout -->
+        <div class="callout" id="stepCallout">
+          <div class="callout__icon" id="calloutIcon">✦</div>
+          <div class="callout__content">
+            <div class="callout__label" id="calloutLabel">KEY IDEA</div>
+            <p class="callout__text" id="calloutText"></p>
+          </div>
+        </div>
+
+        <!-- WHAT CHANGED Micro-Diff -->
+        <div class="changes" id="changesSection">
+          <div class="eyebrow" id="changesTitle">WHAT CHANGED</div>
+          <ul class="changes__list" id="changesList"></ul>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="step-nav">
+          <button id="prevBtn" class="nav-btn nav-btn--back" type="button">← Back</button>
+          <button id="nextBtn" class="nav-btn nav-btn--next" type="button">Next →</button>
+        </div>
+
+        <div class="kb-hint" id="kbHint">
+          <kbd>←</kbd><kbd>→</kbd> step · <kbd>R</kbd> replay · <kbd>Space</kbd> pause
+        </div>
+      </section>
+
+      <!-- YOU'LL LEARN LIVE CHECKLIST -->
+      <section class="learn-card">
+        <div class="eyebrow" id="learnTitle">YOU'LL LEARN</div>
+        <ul class="learn-list" id="learnList"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <script src="lessons.js"></script>
+  <script src="engine.js"></script>
+</body>
+</html>

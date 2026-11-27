@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-labelledby="title desc">
+  <title id="title">Zero-Conflict Automated Appointment Scheduling Engine</title>
+  <desc id="desc">Visual explanation of automated doctor work-time slot generation with variable dental treatment durations and PostgreSQL btree_gist atomic exclusion locking preventing 100 concurrent double bookings.</desc>
+  <defs>
+    <pattern id="isoGrid2" width="48" height="27.71" patternUnits="userSpaceOnUse">
+      <path d="M24 0 L48 13.86 L24 27.71 L0 13.86 Z" fill="none" stroke="#e4dacb" stroke-width="0.9"/>
+    </pattern>
+    <radialGradient id="gridMaskGrad2" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridFade2">
+      <rect width="1120" height="640" fill="url(#gridMaskGrad2)"/>
+    </mask>
+    <marker id="arrInk2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#1d1b18"/>
+    </marker>
+    <marker id="arrGreen2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#3b8f4d"/>
+    </marker>
+    <marker id="arrRed2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#c0392b"/>
+    </marker>
+    <style>
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; }
+      .title { font-size: 20px; font-weight: 800; fill: #1d1b18; letter-spacing: -0.4px; }
+      .sub { font-size: 10.5px; font-weight: 600; fill: #6f6961; }
+      .eyebrow { font-size: 10px; font-weight: 800; fill: #6f6961; letter-spacing: 0.7px; }
+      .card-title { font-size: 13px; font-weight: 800; fill: #1d1b18; }
+      .card-sub { font-size: 10.5px; font-weight: 600; fill: #46413b; }
+      .kpi-lbl { font-size: 9px; font-weight: 800; fill: #6f6961; letter-spacing: 0.6px; }
+      .kpi-val { font-size: 14px; font-weight: 800; fill: #1d1b18; }
+      .pill { font-size: 10px; font-weight: 700; fill: #1d1b18; }
+      .slot-lbl { font-size: 10px; font-weight: 800; fill: #1d1b18; }
+      .slot-time { font-size: 9.5px; font-weight: 600; fill: #46413b; }
+    </style>
+  </defs>
+
+  <rect x="6" y="6" width="1108" height="628" rx="16" fill="#faf3e9" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="16" y="88" width="1088" height="536" rx="12" fill="url(#isoGrid2)" mask="url(#gridFade2)"/>
+
+  <!-- Header -->
+  <rect x="6" y="6" width="1108" height="78" rx="16" fill="#f4ebe0" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="6" y="68" width="1108" height="16" fill="#f4ebe0"/>
+  <line x1="6" y1="84" x2="1114" y2="84" stroke="#1d1b18" stroke-width="1.8"/>
+
+  <rect x="28" y="21" width="188" height="22" rx="6" fill="#1d1b18"/>
+  <rect x="26" y="19" width="188" height="22" rx="6" fill="#fee7b8" stroke="#1d1b18" stroke-width="1.4"/>
+  <text x="120" y="34" text-anchor="middle" class="mono pill">02 · SCHEDULING ENGINE</text>
+  <text x="26" y="65" class="mono title">Auto Work-Time Grid &amp; Atomic Zero-Conflict Lock</text>
+
+  <!-- HUD Chips -->
+  <g transform="translate(650, 19)">
+    <rect x="2" y="3" width="134" height="46" rx="8" fill="#1d1b18"/>
+    <rect x="0" y="0" width="134" height="46" rx="8" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.4"/>
+    <rect x="0" y="0" width="5" height="46" rx="2" fill="#2f6ea8"/>
+    <text x="14" y="18" class="mono kpi-lbl">WORK WINDOW</text>
+    <text x="14" y="37" class="mono kpi-val">10h (600 min)</text>
+  </g>
+  <g transform="translate(796, 19)">
+    <rect x="2" y="3" width="142" height="46" rx="8" fill="#1d1b18"/>
+    <rect x="0" y="0" width="142" height="46" rx="8" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.4"/>
+    <rect x="0" y="0" width="5" height="46" rx="2" fill="#e8a33a"/>
+    <text x="14" y="18" class="mono kpi-lbl">BOOKING HORIZON</text>
+    <text x="14" y="37" class="mono kpi-val">1 – 4 Weeks</text>
+  </g>
+  <g transform="translate(950, 19)">
+    <rect x="2" y="3" width="142" height="46" rx="8" fill="#1d1b18"/>
+    <rect x="0" y="0" width="142" height="46" rx="8" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.4"/>
+    <rect x="0" y="0" width="5" height="46" rx="2" fill="#4caf50"/>
+    <text x="14" y="18" class="mono kpi-lbl">DOUBLE BOOKING</text>
+    <text x="14" y="37" class="mono kpi-val">0% Possible</text>
+  </g>
+
+  <!-- SECTION A: DOCTOR AUTO-MANAGED TIMELINE -->
+  <text x="36" y="114" class="mono eyebrow">A · INDEPENDENT DOCTOR SCHEDULE (AUTO-GENERATED SLOTS BY TREATMENT DURATION — NO RANDOM TIME PICKING)</text>
+
+  <g transform="translate(36, 126)">
+    <rect x="3" y="4" width="1048" height="142" rx="12" fill="#1d1b18"/>
+    <rect x="0" y="0" width="1048" height="142" rx="12" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.6"/>
+
+    <text x="20" y="28" class="mono card-title">Dr. Karim's Calendar — Working Hours: 08:00 to 18:00</text>
+    <rect x="814" y="12" width="214" height="22" rx="6" fill="#e2f2d7" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="921" y="27" text-anchor="middle" class="mono pill">Each doctor has own calendar</text>
+
+    <!-- Timeline Blocks -->
+    <g transform="translate(20, 44)">
+      <!-- 08:00-08:15 Checkup -->
+      <rect x="0" y="0" width="132" height="54" rx="8" fill="#e2f2d7" stroke="#1d1b18" stroke-width="1.5"/>
+      <text x="66" y="22" text-anchor="middle" class="mono slot-lbl">Checkup (15m)</text>
+      <text x="66" y="39" text-anchor="middle" class="mono slot-time">08:00 – 08:15</text>
+
+      <!-- 08:15-08:25 Follow-up -->
+      <rect x="140" y="0" width="112" height="54" rx="8" fill="#dfebf9" stroke="#1d1b18" stroke-width="1.5"/>
+      <text x="196" y="22" text-anchor="middle" class="mono slot-lbl">Follow-up (10m)</text>
+      <text x="196" y="39" text-anchor="middle" class="mono slot-time">08:15 – 08:25</text>
+
+      <!-- 08:25-08:55 Root Canal -->
+      <rect x="260" y="0" width="196" height="54" rx="8" fill="#e7ddf5" stroke="#1d1b18" stroke-width="1.5"/>
+      <text x="358" y="22" text-anchor="middle" class="mono slot-lbl">Root Canal (30m)</text>
+      <text x="358" y="39" text-anchor="middle" class="mono slot-time">08:25 – 08:55</text>
+
+      <!-- 08:55-09:10 Buffer / Break -->
+      <rect x="464" y="0" width="120" height="54" rx="8" fill="#fff3d6" stroke="#1d1b18" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="524" y="22" text-anchor="middle" class="mono slot-lbl">Break / Buffer</text>
+      <text x="524" y="39" text-anchor="middle" class="mono slot-time">08:55 – 09:10</text>
+
+      <!-- 09:10-09:25 Checkup -->
+      <rect x="592" y="0" width="132" height="54" rx="8" fill="#e2f2d7" stroke="#1d1b18" stroke-width="1.5"/>
+      <text x="658" y="22" text-anchor="middle" class="mono slot-lbl">Cleaning (15m)</text>
+      <text x="658" y="39" text-anchor="middle" class="mono slot-time">09:10 – 09:25</text>
+
+      <!-- 10:00 Open Slot Target -->
+      <rect x="732" y="0" width="144" height="54" rx="8" fill="#fee6cc" stroke="#c95d28" stroke-width="2"/>
+      <text x="804" y="22" text-anchor="middle" class="mono slot-lbl">OPEN SLOT (15m)</text>
+      <text x="804" y="39" text-anchor="middle" class="mono slot-time">10:00 – 10:15 ★</text>
+
+      <!-- Rest of day -->
+      <rect x="884" y="0" width="124" height="54" rx="8" fill="#f4ebe0" stroke="#1d1b18" stroke-width="1.4" stroke-dasharray="4,4"/>
+      <text x="946" y="22" text-anchor="middle" class="mono slot-lbl">... up to 18:00</text>
+      <text x="946" y="39" text-anchor="middle" class="mono slot-time">~50 slots/day</text>
+    </g>
+
+    <text x="20" y="124" class="mono sub">Rule: Patients can ONLY click valid open intervals generated from (Work Hours − Breaks − Booked Ranges) matching their selected treatment duration.</text>
+  </g>
+
+  <!-- SECTION B: 100-USER RACE CONDITION PROOF -->
+  <text x="36" y="302" class="mono eyebrow">B · STRESS SCENARIO: 100 PATIENTS CLICK "10:00 AM" IN THE EXACT SAME MILLISECOND</text>
+
+  <!-- Left: Concurrent Requests -->
+  <g transform="translate(36, 320)">
+    <rect x="3" y="4" width="262" height="64" rx="10" fill="#1d1b18"/>
+    <rect x="0" y="0" width="262" height="64" rx="10" fill="#fee6cc" stroke="#1d1b18" stroke-width="1.5"/>
+    <text x="16" y="26" class="mono card-title">Patient #1: Ahmed</text>
+    <text x="16" y="46" class="mono card-sub">POST /book 10:00 (t = 0.001s)</text>
+  </g>
+  <g transform="translate(36, 404)">
+    <rect x="3" y="4" width="262" height="64" rx="10" fill="#1d1b18"/>
+    <rect x="0" y="0" width="262" height="64" rx="10" fill="#fee6cc" stroke="#1d1b18" stroke-width="1.5"/>
+    <text x="16" y="26" class="mono card-title">Patient #2: Sarah</text>
+    <text x="16" y="46" class="mono card-sub">POST /book 10:00 (t = 0.001s)</text>
+  </g>
+  <g transform="translate(36, 488)">
+    <rect x="3" y="4" width="262" height="64" rx="10" fill="#1d1b18"/>
+    <rect x="0" y="0" width="262" height="64" rx="10" fill="#fbebe7" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="16" y="26" class="mono card-title">Patients #3 – #100</text>
+    <text x="16" y="46" class="mono card-sub">98 more clicks on 10:00 AM</text>
+  </g>
+
+  <!-- Arrows into PostgreSQL Atomic Gate -->
+  <path d="M302 352 C345 352, 345 415, 388 415" fill="none" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrInk2)"/>
+  <line x1="302" y1="436" x2="388" y2="436" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrInk2)"/>
+  <path d="M302 520 C345 520, 345 458, 388 458" fill="none" stroke="#c0392b" stroke-width="1.9" stroke-dasharray="5,4" marker-end="url(#arrRed2)"/>
+
+  <!-- Center: PostgreSQL Atomic Lock Box -->
+  <g transform="translate(396, 326)">
+    <rect x="4" y="5" width="330" height="222" rx="14" fill="#1d1b18"/>
+    <rect x="0" y="0" width="330" height="222" rx="14" fill="#e7ddf5" stroke="#1d1b18" stroke-width="1.8"/>
+    <rect x="16" y="14" width="298" height="26" rx="6" fill="#1d1b18"/>
+    <text x="165" y="31" text-anchor="middle" class="mono" font-size="11" font-weight="800" fill="#fbf6ef">POSTGRESQL ATOMIC TRANSACTION</text>
+
+    <text x="18" y="64" class="mono card-title">btree_gist EXCLUDE Constraint</text>
+    <rect x="16" y="76" width="298" height="86" rx="8" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.3"/>
+    <text x="26" y="96" class="mono" font-size="10" font-weight="700" fill="#6a4c9c">EXCLUDE USING gist (</text>
+    <text x="36" y="114" class="mono" font-size="10" font-weight="700" fill="#1d1b18">doctor_id WITH =,</text>
+    <text x="36" y="131" class="mono" font-size="10" font-weight="700" fill="#1d1b18">tstzrange(start, end) WITH &amp;&amp;</text>
+    <text x="26" y="148" class="mono" font-size="10" font-weight="700" fill="#6a4c9c">) WHERE status NOT IN ('cancelled');</text>
+
+    <text x="18" y="185" class="mono card-sub">Never trust frontend checks alone.</text>
+    <text x="18" y="203" class="mono sub">The database physically blocks overlap.</text>
+  </g>
+
+  <!-- Output Arrows -->
+  <path d="M730 392 C765 392, 765 370, 796 370" fill="none" stroke="#3b8f4d" stroke-width="2.4" marker-end="url(#arrGreen2)"/>
+  <path d="M730 478 C765 478, 765 498, 796 498" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-dasharray="6,5" marker-end="url(#arrRed2)"/>
+
+  <!-- Bounce X Badge -->
+  <circle cx="758" cy="488" r="11" fill="#e5534b" stroke="#1d1b18" stroke-width="1.5"/>
+  <text x="758" y="492" text-anchor="middle" class="mono" font-size="13" font-weight="800" fill="#ffffff">×</text>
+
+  <!-- Right Top: 1 Winner -->
+  <g transform="translate(804, 326)">
+    <rect x="3" y="4" width="280" height="96" rx="12" fill="#1d1b18"/>
+    <rect x="0" y="0" width="280" height="96" rx="12" fill="#cfe3b2" stroke="#1d1b18" stroke-width="1.6"/>
+    <rect x="14" y="12" width="128" height="20" rx="5" fill="#4caf50" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="78" y="26" text-anchor="middle" class="mono" font-size="10" font-weight="800" fill="#ffffff">✓ 1 COMMITTED</text>
+    <text x="14" y="54" class="mono card-title">Ahmed Gets 10:00–10:15</text>
+    <text x="14" y="74" class="mono card-sub">Instant confirmation + Realtime</text>
+    <text x="14" y="88" class="mono sub">push to Clinic Dashboard (~12ms)</text>
+  </g>
+
+  <!-- Right Bottom: 99 Cleanly Rejected -->
+  <g transform="translate(804, 450)">
+    <rect x="3" y="4" width="280" height="96" rx="12" fill="#1d1b18"/>
+    <rect x="0" y="0" width="280" height="96" rx="12" fill="#fbebe7" stroke="#c0392b" stroke-width="1.6"/>
+    <rect x="14" y="12" width="152" height="20" rx="5" fill="#e5534b" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="90" y="26" text-anchor="middle" class="mono" font-size="10" font-weight="800" fill="#ffffff">× 99 BLOCKED (409)</text>
+    <text x="14" y="54" class="mono card-title">Sarah &amp; 98 Others</text>
+    <text x="14" y="74" class="mono card-sub">"10:00 was just taken — pick</text>
+    <text x="14" y="88" class="mono sub">next free slot: 10:15 AM?"</text>
+  </g>
+
+  <!-- Bottom Footer -->
+  <text x="36" y="608" class="mono sub">KEY IDEA: Even at 3:00 AM with zero staff online, PostgreSQL guarantees strict 1-patient-per-slot consistency.</text>
+  <text x="1084" y="608" text-anchor="end" class="mono sub">02 · Zero-Conflict Scheduling</text>
+</svg>

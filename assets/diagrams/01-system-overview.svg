@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-labelledby="title desc">
+  <title id="title">Dentist Clinic Smart Management System — Master System Architecture</title>
+  <desc id="desc">Overview diagram showing 24/7 Patient Web/Mobile, Receptionist Desk, Dentist Chair, and Admin connected through API/RLS to three core engines (Scheduling, Live Queue, Patient Memory), backed by multi-tenant PostgreSQL and scoped Realtime Broadcast.</desc>
+  <defs>
+    <pattern id="isoGrid" width="48" height="27.71" patternUnits="userSpaceOnUse">
+      <path d="M24 0 L48 13.86 L24 27.71 L0 13.86 Z" fill="none" stroke="#e4dacb" stroke-width="0.9"/>
+    </pattern>
+    <radialGradient id="gridMaskGrad" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="78%" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridFade">
+      <rect width="1120" height="640" fill="url(#gridMaskGrad)"/>
+    </mask>
+    <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#1d1b18"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#3b8f4d"/>
+    </marker>
+    <style>
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; }
+      .title { font-size: 20px; font-weight: 800; fill: #1d1b18; letter-spacing: -0.4px; }
+      .sub { font-size: 11px; font-weight: 600; fill: #6f6961; }
+      .eyebrow { font-size: 10px; font-weight: 800; fill: #6f6961; letter-spacing: 0.7px; }
+      .card-title { font-size: 13px; font-weight: 800; fill: #1d1b18; }
+      .card-sub { font-size: 10.5px; font-weight: 600; fill: #46413b; }
+      .kpi-lbl { font-size: 9px; font-weight: 800; fill: #6f6961; letter-spacing: 0.6px; }
+      .kpi-val { font-size: 14px; font-weight: 800; fill: #1d1b18; }
+      .pill-txt { font-size: 10px; font-weight: 700; fill: #1d1b18; }
+    </style>
+  </defs>
+
+  <!-- Outer Archival Paper Frame -->
+  <rect x="6" y="6" width="1108" height="628" rx="16" fill="#faf3e9" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="16" y="88" width="1088" height="536" rx="12" fill="url(#isoGrid)" mask="url(#gridFade)"/>
+
+  <!-- Header Bar -->
+  <rect x="6" y="6" width="1108" height="78" rx="16" fill="#f4ebe0" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="6" y="68" width="1108" height="16" fill="#f4ebe0"/>
+  <line x1="6" y1="84" x2="1114" y2="84" stroke="#1d1b18" stroke-width="1.8"/>
+
+  <!-- Module Badge -->
+  <rect x="28" y="21" width="166" height="22" rx="6" fill="#1d1b18"/>
+  <rect x="26" y="19" width="166" height="22" rx="6" fill="#cfe3b2" stroke="#1d1b18" stroke-width="1.4"/>
+  <text x="109" y="34" text-anchor="middle" class="mono pill-txt">01 · SYSTEM OVERVIEW</text>
+  <text x="26" y="65" class="mono title">Dentist Clinic Smart Management System</text>
+
+  <!-- Top-Right Telemetry HUD Chips -->
+  <g transform="translate(565, 19)">
+    <rect x="2" y="3" width="124" height="46" rx="8" fill="#1d1b18"/>
+    <rect x="0" y="0" width="124" height="46" rx="8" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.4"/>
+    <rect x="0" y="0" width="5" height="46" rx="2" fill="#4caf50"/>
+    <text x="14" y="18" class="mono kpi-lbl">TREATED / DAY</text>
+    <text x="14" y="37" class="mono kpi-val">50 patients</text>
+  </g>
+  <g transform="translate(701, 19)">
+    <rect x="2" y="3" width="132" height="46" rx="8" fill="#1d1b18"/>
+    <rect x="0" y="0" width="132" height="46" rx="8" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.4"/>
+    <rect x="0" y="0" width="5" height="46" rx="2" fill="#2f6ea8"/>
+    <text x="14" y="18" class="mono kpi-lbl">BOOKINGS 24/7</text>
+    <text x="14" y="37" class="mono kpi-val">200 / day</text>
+  </g>
+  <g transform="translate(845, 19)">
+    <rect x="2" y="3" width="122" height="46" rx="8" fill="#1d1b18"/>
+    <rect x="0" y="0" width="122" height="46" rx="8" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.4"/>
+    <rect x="0" y="0" width="5" height="46" rx="2" fill="#4caf50"/>
+    <text x="14" y="18" class="mono kpi-lbl">OVERLAPS</text>
+    <text x="14" y="37" class="mono kpi-val">0 guaranteed</text>
+  </g>
+  <g transform="translate(979, 19)">
+    <rect x="2" y="3" width="114" height="46" rx="8" fill="#1d1b18"/>
+    <rect x="0" y="0" width="114" height="46" rx="8" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.4"/>
+    <rect x="0" y="0" width="5" height="46" rx="2" fill="#6a4c9c"/>
+    <text x="14" y="18" class="mono kpi-lbl">SAAS MODEL</text>
+    <text x="14" y="37" class="mono kpi-val">Multi-Clinic</text>
+  </g>
+
+  <!-- LAYER 1: ACTORS (4 Front-End Surfaces) -->
+  <text x="36" y="112" class="mono eyebrow">1 · HUMAN INTERFACES (WEB, MOBILE &amp; CLINIC SCREENS)</text>
+
+  <!-- Actor 1: Patient -->
+  <g transform="translate(36, 122)">
+    <rect x="3" y="4" width="236" height="80" rx="11" fill="#1d1b18"/>
+    <rect x="0" y="0" width="236" height="80" rx="11" fill="#fee6cc" stroke="#1d1b18" stroke-width="1.6"/>
+    <rect x="12" y="12" width="28" height="28" rx="7" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.3"/>
+    <circle cx="26" cy="22" r="4" fill="#c95d28"/>
+    <path d="M18 35 C18 29 34 29 34 35" fill="#c95d28"/>
+    <text x="48" y="25" class="mono card-title">Patient Portal (24/7)</text>
+    <text x="48" y="41" class="mono card-sub">Book slot · View live ETA</text>
+    <text x="12" y="67" class="mono sub">Register once · Never re-type</text>
+  </g>
+
+  <!-- Actor 2: Receptionist -->
+  <g transform="translate(302, 122)">
+    <rect x="3" y="4" width="236" height="80" rx="11" fill="#1d1b18"/>
+    <rect x="0" y="0" width="236" height="80" rx="11" fill="#e2f2d7" stroke="#1d1b18" stroke-width="1.6"/>
+    <rect x="12" y="12" width="28" height="28" rx="7" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.3"/>
+    <rect x="18" y="18" width="16" height="16" rx="2" fill="none" stroke="#3b8f4d" stroke-width="1.8"/>
+    <line x1="21" y1="23" x2="31" y2="23" stroke="#3b8f4d" stroke-width="1.6"/>
+    <line x1="21" y1="28" x2="29" y2="28" stroke="#3b8f4d" stroke-width="1.6"/>
+    <text x="48" y="25" class="mono card-title">Receptionist Desk</text>
+    <text x="48" y="41" class="mono card-sub">Check-in · Manage queue</text>
+    <text x="12" y="67" class="mono sub">Zero paper · Instant updates</text>
+  </g>
+
+  <!-- Actor 3: Dentist -->
+  <g transform="translate(568, 122)">
+    <rect x="3" y="4" width="236" height="80" rx="11" fill="#1d1b18"/>
+    <rect x="0" y="0" width="236" height="80" rx="11" fill="#dfebf9" stroke="#1d1b18" stroke-width="1.6"/>
+    <rect x="12" y="12" width="28" height="28" rx="7" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.3"/>
+    <path d="M26 17 V35 M17 26 H35" stroke="#2f6ea8" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="48" y="25" class="mono card-title">Dentist Chair View</text>
+    <text x="48" y="41" class="mono card-sub">Last 3 visits · Allergies</text>
+    <text x="12" y="67" class="mono sub">Next patient + treatment notes</text>
+  </g>
+
+  <!-- Actor 4: Admin -->
+  <g transform="translate(834, 122)">
+    <rect x="3" y="4" width="250" height="80" rx="11" fill="#1d1b18"/>
+    <rect x="0" y="0" width="250" height="80" rx="11" fill="#f0e9fa" stroke="#1d1b18" stroke-width="1.6"/>
+    <rect x="12" y="12" width="28" height="28" rx="7" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.3"/>
+    <rect x="17" y="27" width="4" height="8" fill="#6a4c9c"/>
+    <rect x="24" y="22" width="4" height="13" fill="#6a4c9c"/>
+    <rect x="31" y="18" width="4" height="17" fill="#6a4c9c"/>
+    <text x="48" y="25" class="mono card-title">Clinic &amp; SaaS Admin</text>
+    <text x="48" y="41" class="mono card-sub">Work hours · Usage KPIs</text>
+    <text x="12" y="67" class="mono sub">Avg visit time · Quota health</text>
+  </g>
+
+  <!-- Arrows from Actors down to API Gateway -->
+  <line x1="154" y1="206" x2="154" y2="244" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
+  <line x1="420" y1="206" x2="420" y2="244" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
+  <line x1="686" y1="206" x2="686" y2="244" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
+  <line x1="959" y1="206" x2="959" y2="244" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
+  <!-- Packet dots -->
+  <circle cx="154" cy="224" r="4.5" fill="#f3b47f" stroke="#1d1b18" stroke-width="1.3"/>
+  <circle cx="420" cy="224" r="4.5" fill="#9fd28f" stroke="#1d1b18" stroke-width="1.3"/>
+  <circle cx="686" cy="224" r="4.5" fill="#a9c5e8" stroke="#1d1b18" stroke-width="1.3"/>
+
+  <!-- LAYER 2: API + CLIENT CACHE + AUTH BAR -->
+  <g transform="translate(36, 248)">
+    <rect x="3" y="4" width="1048" height="48" rx="10" fill="#1d1b18"/>
+    <rect x="0" y="0" width="1048" height="48" rx="10" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.6"/>
+    <text x="20" y="29" class="mono card-title">Next.js App + TanStack Query Cache + Supabase Auth (JWT clinic_id)</text>
+    <rect x="640" y="11" width="122" height="26" rx="6" fill="#fff3d6" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="701" y="28" text-anchor="middle" class="mono pill-txt">400ms Debounce</text>
+    <rect x="774" y="11" width="122" height="26" rx="6" fill="#e2f2d7" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="835" y="28" text-anchor="middle" class="mono pill-txt">Cursor Paging</text>
+    <rect x="908" y="11" width="124" height="26" rx="6" fill="#e7ddf5" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="970" y="28" text-anchor="middle" class="mono pill-txt">Strict RLS</text>
+  </g>
+
+  <!-- Arrows from API Bar into 3 Core Engines -->
+  <line x1="200" y1="300" x2="200" y2="338" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
+  <line x1="560" y1="300" x2="560" y2="338" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
+  <line x1="920" y1="300" x2="920" y2="338" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
+
+  <!-- LAYER 3: THE 3 CORE ENGINES -->
+  <text x="36" y="328" class="mono eyebrow">2 · THREE CORE BACKEND ENGINES</text>
+
+  <!-- Engine 1: Scheduling Engine -->
+  <g transform="translate(36, 342)">
+    <rect x="3" y="4" width="328" height="114" rx="12" fill="#1d1b18"/>
+    <rect x="0" y="0" width="328" height="114" rx="12" fill="#fff3d6" stroke="#1d1b18" stroke-width="1.6"/>
+    <rect x="14" y="12" width="128" height="20" rx="5" fill="#fcdb9c" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="78" y="26" text-anchor="middle" class="mono pill-txt">ENGINE 1 · FUTURE</text>
+    <text x="14" y="52" class="mono card-title">Appointment Scheduling</text>
+    <text x="14" y="71" class="mono card-sub">• Doctor work hours &amp; breaks</text>
+    <text x="14" y="87" class="mono card-sub">• Variable slots (10/15/30/45m)</text>
+    <text x="14" y="103" class="mono card-sub">• Atomic DB lock (0 overlaps)</text>
+  </g>
+
+  <!-- Engine 2: Live Queue Engine -->
+  <g transform="translate(396, 342)">
+    <rect x="3" y="4" width="328" height="114" rx="12" fill="#1d1b18"/>
+    <rect x="0" y="0" width="328" height="114" rx="12" fill="#e2f2d7" stroke="#1d1b18" stroke-width="1.6"/>
+    <rect x="14" y="12" width="122" height="20" rx="5" fill="#cfe3b2" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="75" y="26" text-anchor="middle" class="mono pill-txt">ENGINE 2 · TODAY</text>
+    <text x="14" y="52" class="mono card-title">Live Queue Management</text>
+    <text x="14" y="71" class="mono card-sub">• Separate from future bookings</text>
+    <text x="14" y="87" class="mono card-sub">• Recalculates real-time ETA</text>
+    <text x="14" y="103" class="mono card-sub">• Smart "leave home now" alert</text>
+  </g>
+
+  <!-- Engine 3: Patient Memory Engine -->
+  <g transform="translate(756, 342)">
+    <rect x="3" y="4" width="328" height="114" rx="12" fill="#1d1b18"/>
+    <rect x="0" y="0" width="328" height="114" rx="12" fill="#dfebf9" stroke="#1d1b18" stroke-width="1.6"/>
+    <rect x="14" y="12" width="144" height="20" rx="5" fill="#bcd3ef" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="86" y="26" text-anchor="middle" class="mono pill-txt">ENGINE 3 · CLINICAL</text>
+    <text x="14" y="52" class="mono card-title">Patient Profile &amp; Memory</text>
+    <text x="14" y="71" class="mono card-sub">• Allergies &amp; dental conditions</text>
+    <text x="14" y="87" class="mono card-sub">• Instant Last 3 visits history</text>
+    <text x="14" y="103" class="mono card-sub">• Lifetime counters (-85% rows)</text>
+  </g>
+
+  <!-- Arrows from Engines to Data & Realtime Layer -->
+  <line x1="200" y1="460" x2="280" y2="494" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
+  <line x1="520" y1="460" x2="450" y2="494" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
+  <line x1="600" y1="460" x2="720" y2="494" stroke="#3b8f4d" stroke-width="2" stroke-dasharray="4,5" marker-end="url(#arrowGreen)"/>
+  <line x1="920" y1="460" x2="480" y2="494" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
+
+  <!-- LAYER 4: DATA & REALTIME -->
+  <!-- PostgreSQL Multi-Tenant DB -->
+  <g transform="translate(36, 498)">
+    <rect x="3" y="4" width="530" height="86" rx="12" fill="#1d1b18"/>
+    <rect x="0" y="0" width="530" height="86" rx="12" fill="#e7ddf5" stroke="#1d1b18" stroke-width="1.6"/>
+    <!-- 3D DB Cylinder Glyph -->
+    <ellipse cx="38" cy="30" rx="18" ry="7" fill="#cbb9e6" stroke="#1d1b18" stroke-width="1.5"/>
+    <path d="M20 30 V58 C20 62 56 62 56 58 V30" fill="#d8c9ee" stroke="#1d1b18" stroke-width="1.5"/>
+    <ellipse cx="38" cy="30" rx="18" ry="7" fill="#f0e9fa" stroke="#1d1b18" stroke-width="1.5"/>
+    <path d="M20 44 C20 48 56 48 56 44" fill="none" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="72" y="30" class="mono card-title">PostgreSQL (Single Multi-Tenant DB)</text>
+    <text x="72" y="49" class="mono card-sub">clinic_id isolation · btree_gist EXCLUDE lock</text>
+    <text x="72" y="67" class="mono sub">patients · appointments · consultations · pg_cron retention</text>
+  </g>
+
+  <!-- Realtime Sync Engine -->
+  <g transform="translate(596, 498)">
+    <rect x="3" y="4" width="488" height="86" rx="12" fill="#1d1b18"/>
+    <rect x="0" y="0" width="488" height="86" rx="12" fill="#cfe3b2" stroke="#1d1b18" stroke-width="1.6"/>
+    <!-- Pulse icon -->
+    <circle cx="36" cy="43" r="18" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.5"/>
+    <polyline points="24,43 30,43 33,33 38,53 42,43 48,43" fill="none" stroke="#3b8f4d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="68" y="30" class="mono card-title">Supabase Realtime Broadcast + Jobs</text>
+    <text x="68" y="49" class="mono card-sub">Scoped channels: clinic:{id}:queue · patient:{id}</text>
+    <text x="68" y="67" class="mono sub">No polling · 105/200 conns · 135k/2M msgs/mo (Heavy 3x)</text>
+  </g>
+
+  <!-- Green Live Push Feedback Loop on Right Edge -->
+  <path d="M1084 536 L1100 536 L1100 162 L1088 162" fill="none" stroke="#3b8f4d" stroke-width="2.2" stroke-dasharray="3,5" marker-end="url(#arrowGreen)"/>
+
+  <!-- Bottom Legend Bar -->
+  <g transform="translate(36, 598)">
+    <circle cx="8" cy="10" r="5" fill="#f3b47f" stroke="#1d1b18" stroke-width="1.3"/>
+    <text x="20" y="14" class="mono sub">Request / Write</text>
+    <circle cx="155" cy="10" r="5" fill="#9fd28f" stroke="#1d1b18" stroke-width="1.3"/>
+    <text x="167" y="14" class="mono sub">Live Realtime Push</text>
+    <circle cx="325" cy="10" r="5" fill="#a9c5e8" stroke="#1d1b18" stroke-width="1.3"/>
+    <text x="337" y="14" class="mono sub">Clinical Data Read</text>
+    <circle cx="490" cy="10" r="5" fill="#cbb9e6" stroke="#1d1b18" stroke-width="1.3"/>
+    <text x="502" y="14" class="mono sub">PostgreSQL Atomic Lock</text>
+    <text x="1048" y="14" text-anchor="end" class="mono sub">github.com/3boudi/dentist · Designed-to-Scale Style</text>
+  </g>
+</svg>

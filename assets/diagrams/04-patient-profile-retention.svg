@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-labelledby="title desc">
+  <title id="title">Instant Patient Profile and Keep-Last-3 Retention Engine</title>
+  <desc id="desc">Diagram showing the Dentist Chair Instant Profile with medical alerts, lifetime attendance counters, and last 3 completed dental visits alongside atomic Keep-Last-3 pruning delivering 85% historical row reduction.</desc>
+  <defs>
+    <pattern id="isoGrid4" width="48" height="27.71" patternUnits="userSpaceOnUse">
+      <path d="M24 0 L48 13.86 L24 27.71 L0 13.86 Z" fill="none" stroke="#e4dacb" stroke-width="0.9"/>
+    </pattern>
+    <radialGradient id="gridMaskGrad4" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridFade4">
+      <rect width="1120" height="640" fill="url(#gridMaskGrad4)"/>
+    </mask>
+    <marker id="arrInk4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#1d1b18"/>
+    </marker>
+    <style>
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; }
+      .title { font-size: 20px; font-weight: 800; fill: #1d1b18; letter-spacing: -0.4px; }
+      .sub { font-size: 10.5px; font-weight: 600; fill: #6f6961; }
+      .eyebrow { font-size: 10px; font-weight: 800; fill: #6f6961; letter-spacing: 0.7px; }
+      .card-title { font-size: 13px; font-weight: 800; fill: #1d1b18; }
+      .card-sub { font-size: 10.5px; font-weight: 600; fill: #46413b; }
+      .kpi-lbl { font-size: 8.5px; font-weight: 800; fill: #6f6961; letter-spacing: 0.5px; }
+      .kpi-val { font-size: 14px; font-weight: 800; fill: #1d1b18; }
+      .pill { font-size: 10px; font-weight: 700; fill: #1d1b18; }
+    </style>
+  </defs>
+
+  <rect x="6" y="6" width="1108" height="628" rx="16" fill="#faf3e9" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="16" y="88" width="1088" height="536" rx="12" fill="url(#isoGrid4)" mask="url(#gridFade4)"/>
+
+  <!-- Header -->
+  <rect x="6" y="6" width="1108" height="78" rx="16" fill="#f4ebe0" stroke="#1d1b18" stroke-width="2"/>
+  <rect x="6" y="68" width="1108" height="16" fill="#f4ebe0"/>
+  <line x1="6" y1="84" x2="1114" y2="84" stroke="#1d1b18" stroke-width="1.8"/>
+
+  <rect x="28" y="21" width="212" height="22" rx="6" fill="#1d1b18"/>
+  <rect x="26" y="19" width="212" height="22" rx="6" fill="#dfebf9" stroke="#1d1b18" stroke-width="1.4"/>
+  <text x="132" y="34" text-anchor="middle" class="mono pill">04 · PATIENT MEMORY ENGINE</text>
+  <text x="26" y="65" class="mono title">Instant Chair Profile + Keep-Last-3 Smart Retention</text>
+
+  <!-- HUD Chips -->
+  <g transform="translate(680, 19)">
+    <rect x="2" y="3" width="128" height="46" rx="8" fill="#1d1b18"/>
+    <rect x="0" y="0" width="128" height="46" rx="8" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.4"/>
+    <rect x="0" y="0" width="5" height="46" rx="2" fill="#4caf50"/>
+    <text x="14" y="18" class="mono kpi-lbl">CHAIR LOAD</text>
+    <text x="14" y="37" class="mono kpi-val">&lt; 100 ms</text>
+  </g>
+  <g transform="translate(820, 19)">
+    <rect x="2" y="3" width="132" height="46" rx="8" fill="#1d1b18"/>
+    <rect x="0" y="0" width="132" height="46" rx="8" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.4"/>
+    <rect x="0" y="0" width="5" height="46" rx="2" fill="#2f6ea8"/>
+    <text x="14" y="18" class="mono kpi-lbl">HOT HISTORY</text>
+    <text x="14" y="37" class="mono kpi-val">Last 3 Visits</text>
+  </g>
+  <g transform="translate(964, 19)">
+    <rect x="2" y="3" width="128" height="46" rx="8" fill="#1d1b18"/>
+    <rect x="0" y="0" width="128" height="46" rx="8" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.4"/>
+    <rect x="0" y="0" width="5" height="46" rx="2" fill="#4caf50"/>
+    <text x="14" y="18" class="mono kpi-lbl">OLD ROW DROP</text>
+    <text x="14" y="37" class="mono kpi-val">-85% Rows</text>
+  </g>
+
+  <!-- LEFT PANEL: DENTIST CHAIR INSTANT VIEW -->
+  <text x="36" y="112" class="mono eyebrow">A · WHAT THE DENTIST SEES IN 2 SECONDS WHEN PATIENT SITS IN THE CHAIR</text>
+
+  <g transform="translate(36, 124)">
+    <rect x="4" y="5" width="546" height="460" rx="14" fill="#1d1b18"/>
+    <rect x="0" y="0" width="546" height="460" rx="14" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.8"/>
+
+    <!-- Top Patient Banner -->
+    <rect x="0" y="0" width="546" height="58" rx="14" fill="#dfebf9" stroke="#1d1b18" stroke-width="1.8"/>
+    <rect x="0" y="44" width="546" height="14" fill="#dfebf9"/>
+    <line x1="0" y1="58" x2="546" y2="58" stroke="#1d1b18" stroke-width="1.5"/>
+    <text x="18" y="26" class="mono card-title">Ahmed Benali · Patient #4821</text>
+    <text x="18" y="45" class="mono card-sub">Phone: 0550-XX-XX-XX · Registered Once (Zero Re-Typing)</text>
+    <rect x="424" y="16" width="106" height="24" rx="6" fill="#cfe3b2" stroke="#1d1b18" stroke-width="1.3"/>
+    <text x="477" y="32" text-anchor="middle" class="mono pill">IN CHAIR NOW</text>
+
+    <!-- Medical Alert Strip -->
+    <rect x="16" y="72" width="514" height="42" rx="8" fill="#fbebe7" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="30" y="90" class="mono" font-size="11" font-weight="800" fill="#8f2a22">⚠ WHAT PATIENT HAS (MEDICAL ALERTS)</text>
+    <text x="30" y="106" class="mono" font-size="10.5" font-weight="700" fill="#1d1b18">Allergy: Penicillin · Condition: Mild Hypertension · Anesthesia OK</text>
+
+    <!-- Lifetime Counter Chips -->
+    <text x="18" y="136" class="mono eyebrow">LIFETIME COUNTERS (PRESERVED FOREVER IN patients TABLE — 12 BYTES!)</text>
+    <g transform="translate(16, 146)">
+      <rect x="0" y="0" width="96" height="46" rx="8" fill="#f4ebe0" stroke="#1d1b18" stroke-width="1.3"/>
+      <text x="48" y="17" text-anchor="middle" class="mono kpi-lbl">BOOKINGS</text>
+      <text x="48" y="36" text-anchor="middle" class="mono kpi-val">20</text>
+
+      <rect x="104" y="0" width="96" height="46" rx="8" fill="#e2f2d7" stroke="#1d1b18" stroke-width="1.3"/>
+      <text x="152" y="17" text-anchor="middle" class="mono kpi-lbl">ATTENDED</text>
+      <text x="152" y="36" text-anchor="middle" class="mono kpi-val">15</text>
+
+      <rect x="208" y="0" width="102" height="46" rx="8" fill="#dfebf9" stroke="#1d1b18" stroke-width="1.3"/>
+      <text x="259" y="17" text-anchor="middle" class="mono kpi-lbl">CONSULTED</text>
+      <text x="259" y="36" text-anchor="middle" class="mono kpi-val">12</text>
+
+      <rect x="318" y="0" width="94" height="46" rx="8" fill="#fbebe7" stroke="#c0392b" stroke-width="1.3"/>
+      <text x="365" y="17" text-anchor="middle" class="mono kpi-lbl">ABSENT</text>
+      <text x="365" y="36" text-anchor="middle" class="mono kpi-val" fill="#c0392b">3</text>
+
+      <rect x="420" y="0" width="94" height="46" rx="8" fill="#fff3d6" stroke="#1d1b18" stroke-width="1.3"/>
+      <text x="467" y="17" text-anchor="middle" class="mono kpi-lbl">CANCELLED</text>
+      <text x="467" y="36" text-anchor="middle" class="mono kpi-val">2</text>
+    </g>
+
+    <!-- Last 3 Visits & Treatments -->
+    <text x="18" y="216" class="mono eyebrow">WHAT WE DID LAST TIME (LAST 3 COMPLETED VISITS — HOT TABLE)</text>
+
+    <rect x="16" y="226" width="514" height="58" rx="9" fill="#e2f2d7" stroke="#1d1b18" stroke-width="1.4"/>
+    <text x="28" y="246" class="mono card-title">Visit #20 · 14 Nov · Tooth #16 Root Canal (Phase 1)</text>
+    <text x="28" y="264" class="mono card-sub">Diagnosis: Pulpitis · Treatment: Canal cleaned + temp filling</text>
+    <text x="28" y="278" class="mono sub">Next step: Permanent crown seal today</text>
+
+    <rect x="16" y="294" width="514" height="54" rx="9" fill="#f4ebe0" stroke="#1d1b18" stroke-width="1.4"/>
+    <text x="28" y="314" class="mono card-title">Visit #19 · 02 Oct · Deep Scaling &amp; Polishing</text>
+    <text x="28" y="332" class="mono card-sub">Diagnosis: Mild gingivitis · Treatment: Full ultrasonic cleaning</text>
+
+    <rect x="16" y="358" width="514" height="54" rx="9" fill="#f4ebe0" stroke="#1d1b18" stroke-width="1.4"/>
+    <text x="28" y="378" class="mono card-title">Visit #18 · 18 Aug · Routine Dental Checkup</text>
+    <text x="28" y="396" class="mono card-sub">Diagnosis: Early decay tooth #16 · Treatment: Scheduled root canal</text>
+
+    <!-- Future Bookings Strip -->
+    <rect x="16" y="422" width="514" height="26" rx="6" fill="#e7ddf5" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="28" y="439" class="mono pill">FUTURE BOOKINGS (ALL KEPT): 05 Dec 10:00 — Crown Follow-up (10m)</text>
+  </g>
+
+  <!-- RIGHT PANEL: KEEP-LAST-3 RETENTION ENGINE -->
+  <text x="614" y="112" class="mono eyebrow">B · BOUNDED DB RETENTION (KEEP LAST 3 + ALL FUTURE)</text>
+
+  <!-- Visual Pruning Bar -->
+  <g transform="translate(614, 124)">
+    <rect x="3" y="4" width="470" height="206" rx="12" fill="#1d1b18"/>
+    <rect x="0" y="0" width="470" height="206" rx="12" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.6"/>
+    <text x="18" y="28" class="mono card-title">When Visit #21 Finishes (1 Atomic Transaction)</text>
+    <text x="18" y="46" class="mono sub">1. Save Visit #21  →  2. Increment counters (+1)</text>
+    <text x="18" y="62" class="mono sub">3. Rank completed visits via ROW_NUMBER()  →  4. Keep top 3</text>
+
+    <!-- Visit Boxes Row -->
+    <g transform="translate(18, 78)">
+      <rect x="0" y="0" width="46" height="42" rx="6" fill="#e8e1d6" stroke="#9e9588" stroke-width="1.3" stroke-dasharray="3,3"/>
+      <text x="23" y="25" text-anchor="middle" class="mono sub">#1..17</text>
+
+      <rect x="54" y="0" width="60" height="42" rx="6" fill="#fbebe7" stroke="#c0392b" stroke-width="1.5"/>
+      <text x="84" y="18" text-anchor="middle" class="mono" font-size="10" font-weight="800" fill="#c0392b">#18</text>
+      <text x="84" y="33" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#c0392b">PRUNE</text>
+
+      <rect x="130" y="0" width="96" height="42" rx="6" fill="#cfe3b2" stroke="#1d1b18" stroke-width="1.5"/>
+      <text x="178" y="18" text-anchor="middle" class="mono pill">#19</text>
+      <text x="178" y="33" text-anchor="middle" class="mono sub">KEEP</text>
+
+      <rect x="234" y="0" width="96" height="42" rx="6" fill="#cfe3b2" stroke="#1d1b18" stroke-width="1.5"/>
+      <text x="282" y="18" text-anchor="middle" class="mono pill">#20</text>
+      <text x="282" y="33" text-anchor="middle" class="mono sub">KEEP</text>
+
+      <rect x="338" y="0" width="96" height="42" rx="6" fill="#b2d491" stroke="#1d1b18" stroke-width="1.8"/>
+      <text x="386" y="18" text-anchor="middle" class="mono pill">#21 NEW</text>
+      <text x="386" y="33" text-anchor="middle" class="mono sub">KEEP</text>
+    </g>
+
+    <rect x="18" y="136" width="434" height="54" rx="8" fill="#e7ddf5" stroke="#1d1b18" stroke-width="1.3"/>
+    <text x="30" y="156" class="mono card-title">Space Impact (10,000 Patients × 20 Visits)</text>
+    <text x="30" y="175" class="mono card-sub">200,000 → 30,000 active rows · -85% rows (~870 MB saved)</text>
+  </g>
+
+  <!-- Retention Modes Card -->
+  <g transform="translate(614, 352)">
+    <rect x="3" y="4" width="470" height="232" rx="12" fill="#1d1b18"/>
+    <rect x="0" y="0" width="470" height="232" rx="12" fill="#fff3d6" stroke="#1d1b18" stroke-width="1.6"/>
+    <rect x="16" y="14" width="212" height="22" rx="6" fill="#fbebe7" stroke="#c0392b" stroke-width="1.3"/>
+    <text x="122" y="29" text-anchor="middle" class="mono" font-size="10" font-weight="800" fill="#8f2a22">⚠ COMPLIANCE &amp; RETENTION MODES</text>
+
+    <text x="18" y="58" class="mono card-title">Mode 1 (Pilot Choice): Hard Delete &gt; 3</text>
+    <text x="18" y="76" class="mono card-sub">• Deletes old consultations first, then appointments</text>
+    <text x="18" y="92" class="mono card-sub">• Never deletes future bookings or lifetime stats</text>
+    <text x="18" y="108" class="mono card-sub">• Runs inside transaction via nightly pg_cron</text>
+
+    <line x1="18" y1="124" x2="452" y2="124" stroke="#c6bbac" stroke-width="1.3"/>
+
+    <text x="18" y="146" class="mono card-title">Mode 2 (Recommended Prod): Cold Archive Vault</text>
+    <text x="18" y="164" class="mono card-sub">• Moves &gt; 3 rows to encrypted cold archive before</text>
+    <text x="18" y="180" class="mono card-sub">  pruning hot PostgreSQL tables (same 85% DB win!)</text>
+    <text x="18" y="204" class="mono" font-size="10" font-weight="800" fill="#8f2a22">Verify Algerian medical record laws before hard delete.</text>
+  </g>
+
+  <text x="36" y="612" class="mono sub">KEY IDEA: Lifetime counters never shrink when old rows are pruned — Dentist gets instant speed + complete reliability history.</text>
+</svg>

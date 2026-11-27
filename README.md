@@ -20,14 +20,16 @@ Traditional dental clinics lose hours every day to two core operational problems
 | **2** | **Missing Patient Clinical Memory** | When a patient sits in the chair, the dentist wastes time asking *"What allergies do you have? What tooth did we treat last time?"* and patients repeat personal info on every booking. | **Instant Chair Profile + Last-3-Visits Memory:** Patients register once. The second they sit in the chair, the dentist sees **medical alerts**, **lifetime reliability stats** (attended, consulted, absent, cancelled), and their **last 3 completed visits & treatments** in under `100 ms` — while keeping the database ~85% lighter over time. |
 
 > [!TIP]
-> **Want to explore the final finished system visually like [`designedtoscale.app`](https://designedtoscale.app/)?**
-> Open [`interactive-guide/index.html`](interactive-guide/index.html) locally (or enable GitHub Pages on this repository) to inspect the **complete production architecture across 5 interactive layers (20 live views)** with animated flows, Light/Dark themes, and **English / العربية** support!
+> **Want to change capacity sliders, trigger live scenarios, and see exact system limits & what to change — all inside ONE interactive diagram?**
+> Open [`interactive-guide/index.html`](interactive-guide/index.html) locally (or via GitHub Pages) to explore **all 20 system units in one zoomable diagram** with live capacity controls (`Patients/Day`, `Bookings/Day`, `Online Users`, `Cache ON/OFF`, `Scoped vs Global Realtime`, `Keep-Last-3`, `X-Rays`, `Free vs Pro`), **6 live clinic scenarios**, **1-click bottleneck fixes**, Light/Dark themes, and **English / العربية**!
 
 ---
 
-## 🗺️ Master System Overview
+## 🗺️ One Complete Master System Blueprint (All 20 Units · 5 Zones)
 
-![Dentist Clinic Smart Management System Overview](assets/diagrams/01-system-overview.svg)
+![Complete Single-Clinic Master System Architecture](assets/diagrams/00-complete-system-master.svg)
+
+*(Prefer a compact high-level summary? See [`assets/diagrams/01-system-overview.svg`](assets/diagrams/01-system-overview.svg).)*
 
 The platform is built around **three strictly separated core engines** running on a clean, fast **Single-Clinic Architecture** (`Next.js` + `Supabase / PostgreSQL` + `Realtime Broadcast`):
 
@@ -98,9 +100,9 @@ python simulations/capacity_simulation.py
 ```text
 dentist/
 ├── README.md                                  # You are here — master visual hub
-├── assets/diagrams/                           # 6 custom Designed-to-Scale SVG architecture diagrams
+├── assets/diagrams/                           # 7 custom Designed-to-Scale SVG diagrams (incl. 00-complete-system-master.svg)
 ├── docs/                                      # 7 modular, separated documentation chapters
-├── interactive-guide/                         # Final full-system interactive architecture explorer (5 layers, 20 views, EN/AR)
+├── interactive-guide/                         # Unified 1-canvas live architecture & capacity limit simulator (EN/AR, Light/Dark)
 └── simulations/capacity_simulation.py         # Reproducible Python capacity & retention calculator
 ```
 

@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dentist Clinic System · Final Full Architecture Blueprint</title>
-  <meta name="description" content="Complete interactive architecture blueprint of the dedicated single-clinic Dentist Clinic Smart Management System: Zero-conflict scheduling, live queue sync, instant patient memory, and 24/7 operations." />
+  <title>Dentist Clinic · One Complete Interactive Architecture &amp; Capacity Simulator</title>
+  <meta name="description" content="Complete single-canvas interactive architecture blueprint for a dedicated Dentist Clinic Smart Management System with live capacity sliders, bottleneck detection, 1-click fixes, and 6 live system scenarios." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- TOP UTILITY BAR -->
   <header class="topbar">
     <div class="topbar__left">
-      <a class="brand" href="#module-0" aria-label="Dentist Clinic Final Architecture">
+      <a class="brand" href="#top" aria-label="Dentist Clinic Master Architecture">
         <span class="brand__mark" aria-hidden="true">
           <svg viewBox="0 0 28 28" width="24" height="24">
             <polygon points="14,2 25,8 25,20 14,26 3,20 3,8" fill="#cfe3b2" stroke="currentColor" stroke-width="2" />
@@ -22,92 +22,96 @@
             <line x1="14" y1="14" x2="14" y2="26" stroke="currentColor" stroke-width="1.8" />
           </svg>
         </span>
-        <span class="brand__title" id="brandTitle">Dentist Clinic · <mark>Final System</mark></span>
+        <span class="brand__title" id="brandTitle">Dentist Clinic · <mark>One Master System</mark></span>
       </a>
     </div>
 
-    <div class="topbar__center">
-      <div class="search-box">
-        <span class="search-box__icon" aria-hidden="true">⌕</span>
-        <input id="searchInput" type="search" placeholder="Search architecture, engines, SQL... (Ctrl K)" autocomplete="off" />
-        <kbd class="kbd-chip">Ctrl K</kbd>
-        <div id="searchResults" class="search-results" hidden></div>
-      </div>
-    </div>
-
     <div class="topbar__right">
+      <a class="util-btn" href="../README.md" id="docsLink">← Markdown Docs</a>
+      <button id="resetBtn" class="util-btn" type="button">↺ <span id="resetText">Reset</span></button>
       <button id="langToggle" class="util-btn" type="button" title="Switch Language">العربية</button>
       <button id="themeToggle" class="util-btn" type="button" title="Toggle Light / Dark Theme" aria-label="Toggle theme">
         <span id="themeIcon">☾</span>
       </button>
-      <a class="util-btn util-btn--repo" href="https://github.com/3boudi/dentist" target="_blank" rel="noopener noreferrer">
-        GitHub ↗
-      </a>
+      <a class="util-btn util-btn--repo" href="https://github.com/3boudi/dentist" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </header>
 
-  <!-- 3-COLUMN ARCHITECTURE WORKBENCH -->
-  <div class="workbench">
-    <!-- LEFT SIDEBAR: SYSTEM MODULES -->
-    <aside class="sidebar" aria-label="System Architecture Modules">
-      <div class="sidebar__head">
-        <span class="eyebrow" id="sidebarEyebrow">FINAL ARCHITECTURE · 5 LAYERS</span>
-      </div>
-      <nav id="moduleNav" class="module-nav"></nav>
+  <!-- LIVE SCENARIO STRIP -->
+  <section class="scenario-bar" aria-label="Live System Scenarios">
+    <div class="scenario-bar__row">
+      <span class="eyebrow" id="scenariosHead">LIVE SYSTEM SCENARIOS</span>
+      <div class="scenario-pills" id="scenarioPills"></div>
+    </div>
+    <div class="scenario-banner" id="scenarioBanner"></div>
+  </section>
 
-      <div class="sidebar__footer">
-        <div class="progress-card">
-          <div class="progress-card__row">
-            <span class="eyebrow" id="progressLabel">EXPLORED</span>
-            <strong id="progressCount" class="tabular">1 / 20</strong>
-          </div>
-          <div class="progress-track">
-            <div id="progressFill" class="progress-track__fill" style="width: 5%;"></div>
-          </div>
-          <a class="progress-card__link" href="../README.md" id="docsLink">← Full Markdown Docs</a>
+  <!-- MAIN 3-COLUMN MASTER WORKBENCH -->
+  <div class="workbench">
+    <!-- LEFT DOCK: CAPACITY SLIDERS & ARCHITECTURE SWITCHES -->
+    <aside class="dock dock--left" aria-label="Capacity and Architecture Controls">
+      <section class="panel">
+        <div class="panel__head">
+          <span class="eyebrow" id="controlsHead">CAPACITY &amp; SYSTEM CONTROLS</span>
         </div>
-      </div>
+
+        <!-- Hosting Plan Segmented Control -->
+        <div class="ctrl-group">
+          <span class="eyebrow ctrl-subhead" id="planLbl">HOSTING PLAN</span>
+          <div class="seg-group" id="planGroup">
+            <button type="button" class="seg-btn" data-plan="free">Free ($0)</button>
+            <button type="button" class="seg-btn" data-plan="pro">Pro ($25)</button>
+            <button type="button" class="seg-btn" data-plan="pro_r2">Pro + R2</button>
+          </div>
+        </div>
+
+        <!-- Capacity Sliders -->
+        <div class="ctrl-group">
+          <span class="eyebrow ctrl-subhead" id="slidersHead">WORKLOAD &amp; CAPACITY</span>
+          <div id="slidersMount" class="sliders-list"></div>
+        </div>
+
+        <!-- Architecture Switches -->
+        <div class="ctrl-group">
+          <span class="eyebrow ctrl-subhead" id="togglesHead">ARCHITECTURE SWITCHES</span>
+          <div id="togglesMount" class="toggles-list"></div>
+        </div>
+      </section>
     </aside>
 
-    <!-- CENTER STAGE CARD -->
-    <main class="stage-col">
-      <section class="stage-card">
-        <div class="stage-card__header">
-          <div class="stage-card__titles">
-            <div class="breadcrumb" id="lessonBreadcrumb">01. Full System Blueprint / Layer 1 of 5</div>
-            <h1 class="lesson-title" id="lessonTitle">Complete Production System Architecture</h1>
-            <p class="lesson-subtitle" id="lessonSubtitle">Every portal, core engine, database lock, and real-time channel working together for your dental clinic.</p>
+    <!-- CENTER: THE ONE COMPLETE INTERACTIVE MASTER SYSTEM DIAGRAM -->
+    <main class="canvas-col">
+      <section class="master-stage" id="masterStage">
+        <!-- Non-overlapping Stage Header: Live Telemetry HUD + Zoom/Expand/Playback -->
+        <div class="stage-bar">
+          <div class="stage__hud" id="stageHud" aria-live="polite"></div>
+          <div class="stage__tools">
+            <button id="zoomOutBtn" class="tool-btn" type="button" title="Zoom Out (-)">−</button>
+            <span id="zoomLabel" class="tool-zoom ltr-num">100%</span>
+            <button id="zoomInBtn" class="tool-btn" type="button" title="Zoom In (+)">+</button>
+            <button id="fitBtn" class="tool-btn" type="button" title="Reset Zoom & Pan (0)">⊡ <span id="fitText">Fit</span></button>
+            <button id="expandBtn" class="tool-btn tool-btn--accent" type="button" title="Expand Canvas Full Width (F)">⛶ <span id="expandText">Expand</span></button>
+            <button id="replayBtn" class="tool-btn" type="button" title="Replay Flow (R)">↺ <span id="replayText">Replay</span></button>
+            <button id="pauseBtn" class="tool-btn" type="button" title="Pause / Play (Space)">❚❚ <span id="pauseText">Pause</span></button>
           </div>
-          <div class="stage-card__tags" id="lessonTags"></div>
         </div>
 
-        <!-- INTERACTIVE STAGE VIEWPORT -->
-        <div class="stage" id="stageViewport">
-          <!-- Top-Left Live Telemetry HUD -->
-          <div class="stage__hud" id="stageHud" aria-live="polite"></div>
-
-          <!-- Top-Right Playback Controls -->
-          <div class="stage__tools">
-            <button id="replayBtn" class="tool-btn" type="button" title="Replay live flow (R)">↺ <span id="replayText">Replay</span></button>
-            <button id="pauseBtn" class="tool-btn" type="button" title="Pause or Resume flow (Space)">❚❚ <span id="pauseText">Pause</span></button>
-          </div>
-
-          <!-- 7-Layer Full-System Animated SVG -->
-          <svg id="stageSvg" class="stage-svg" viewBox="0 0 920 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Final Dentist Clinic System Architecture Diagram">
+        <!-- Zoomable / Pannable Master SVG Viewport -->
+        <div class="svg-viewport" id="svgViewport">
+          <svg id="masterSvg" class="master-svg" viewBox="0 0 1560 880" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Complete Single-Clinic Dentist System Architecture Diagram">
             <defs>
-              <pattern id="iso-grid" width="44" height="25.4" patternUnits="userSpaceOnUse">
-                <path d="M22 0 L44 12.7 L22 25.4 L0 12.7 Z" fill="none" class="grid-line" stroke-width="0.9" />
+              <pattern id="iso-grid" width="48" height="27.71" patternUnits="userSpaceOnUse">
+                <path d="M24 0 L48 13.86 L24 27.71 L0 13.86 Z" fill="none" class="grid-line" stroke-width="0.9" />
               </pattern>
-              <radialGradient id="grid-fade-grad" cx="50%" cy="50%" r="56%">
+              <radialGradient id="grid-fade-grad" cx="50%" cy="50%" r="58%">
                 <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-                <stop offset="78%" stop-color="#ffffff" stop-opacity="0.68" />
+                <stop offset="82%" stop-color="#ffffff" stop-opacity="0.72" />
                 <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
               </radialGradient>
               <mask id="grid-fade">
-                <rect width="920" height="500" fill="url(#grid-fade-grad)" />
+                <rect width="1560" height="880" fill="url(#grid-fade-grad)" />
               </mask>
 
-              <!-- Arrowheads -->
               <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path d="M1 1.5 L8.5 5 L1 8.5 Z" class="arrow-ink" />
               </marker>
@@ -121,7 +125,6 @@
                 <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#c0392b" />
               </marker>
 
-              <!-- Pastel 2.5D Gradients -->
               <linearGradient id="g-green-top" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" style="stop-color: var(--node-green-1)" />
                 <stop offset="100%" style="stop-color: var(--node-green-2)" />
@@ -152,78 +155,60 @@
               </linearGradient>
             </defs>
 
-            <g class="layer-floor">
-              <rect width="920" height="500" fill="url(#iso-grid)" mask="url(#grid-fade)" />
+            <g id="panZoomGroup">
+              <rect width="1560" height="880" fill="url(#iso-grid)" mask="url(#grid-fade)" />
+              <g id="layerZones"></g>
+              <g id="layerLinks"></g>
+              <g id="layerPackets"></g>
+              <g id="layerNodes"></g>
+              <g id="layerOverlays"></g>
             </g>
-            <g class="layer-zones" id="layerZones"></g>
-            <g class="layer-links" id="layerLinks"></g>
-            <g class="layer-packets" id="layerPackets"></g>
-            <g class="layer-ents" id="layerEnts"></g>
-            <g class="layer-over" id="layerOver"></g>
-            <g class="layer-hud" id="layerHud"></g>
           </svg>
-
-          <!-- Bottom-Left Packet Legend -->
-          <div class="stage__legend" id="stageLegend"></div>
         </div>
 
-        <!-- BOTTOM VIEW SELECTOR (4 PRODUCTION VIEWS PER MODULE) -->
-        <div class="stepper-wrap">
-          <div class="stepper-wrap__head">
-            <span class="eyebrow" id="stepperTitle">ARCHITECTURE VIEWS IN THIS MODULE</span>
-            <span class="stepper-counter tabular" id="stepperCounter">View 1 of 4</span>
-          </div>
-          <ol class="stepper" id="stepperList"></ol>
+        <!-- Non-overlapping Stage Footer: Legend + Interactive Hint -->
+        <div class="stage-footer">
+          <div class="stage__legend" id="stageLegend"></div>
+          <div class="stage__hint" id="stageHint">Click any of the 20 units to inspect · Scroll to zoom · Drag to pan · Press F to expand</div>
         </div>
       </section>
     </main>
 
-    <!-- RIGHT SPECIFICATION & GOALS RAIL -->
-    <aside class="rail" aria-label="Architecture Explanation">
-      <section class="step-card">
-        <div class="step-card__meta">
-          <span class="eyebrow tabular" id="stepCounterLabel">VIEW 1 / 4</span>
-          <span class="stage-pill" id="stepKindPill">FULL SYSTEM</span>
+    <!-- RIGHT DOCK: LIVE LIMITS, WHAT TO CHANGE ADVISOR & CLICKED UNIT INSPECTOR -->
+    <aside class="dock dock--right" aria-label="System Limits, Upgrade Advisor and Inspector">
+      <!-- 1. LIVE LIMITS & GAUGES -->
+      <section class="panel">
+        <div class="panel__head">
+          <span class="eyebrow" id="limitsHead">LIVE LIMITS &amp; HEALTH</span>
+          <span class="plan-price ltr-num" id="planPriceBadge">$0 / mo</span>
         </div>
-
-        <h2 class="step-card__title" id="stepTitle"></h2>
-        <div class="step-card__body" id="stepBody"></div>
-
-        <!-- Semantic Engineering Callout -->
-        <div class="callout" id="stepCallout">
-          <div class="callout__icon" id="calloutIcon">✦</div>
-          <div class="callout__content">
-            <div class="callout__label" id="calloutLabel">CORE MECHANISM</div>
-            <p class="callout__text" id="calloutText"></p>
-          </div>
-        </div>
-
-        <!-- SYSTEM GUARANTEES List -->
-        <div class="changes" id="changesSection">
-          <div class="eyebrow" id="changesTitle">SYSTEM GUARANTEES</div>
-          <ul class="changes__list" id="changesList"></ul>
-        </div>
-
-        <!-- Navigation Controls -->
-        <div class="step-nav">
-          <button id="prevBtn" class="nav-btn nav-btn--back" type="button">← Prev</button>
-          <button id="nextBtn" class="nav-btn nav-btn--next" type="button">Next →</button>
-        </div>
-
-        <div class="kb-hint" id="kbHint">
-          <kbd>←</kbd><kbd>→</kbd> view · <kbd>R</kbd> replay · <kbd>Space</kbd> pause
-        </div>
+        <div class="verdict-banner" id="verdictBanner"></div>
+        <div id="gaugesMount" class="gauges-list"></div>
       </section>
 
-      <!-- GOALS SOLVED CHECKLIST -->
-      <section class="learn-card">
-        <div class="eyebrow" id="learnTitle">GOALS SOLVED BY THIS LAYER</div>
-        <ul class="learn-list" id="learnList"></ul>
+      <!-- 2. WHAT BREAKS & EXACTLY WHAT TO CHANGE ADVISOR -->
+      <section class="panel">
+        <div class="panel__head">
+          <span class="eyebrow" id="advisorHead">WHAT BREAKS &amp; WHAT TO CHANGE</span>
+          <span class="count-pill ltr-num" id="advisorCount">0</span>
+        </div>
+        <div id="advisorMount" class="advisor-list"></div>
+      </section>
+
+      <!-- 3. CLICKED UNIT DEEP INSPECTOR -->
+      <section class="panel panel--inspector">
+        <div class="panel__head">
+          <span class="eyebrow" id="inspectorHead">CLICKED UNIT DEEP INSPECTOR</span>
+          <span class="load-tag ltr-num" id="inspectorLoad">22%</span>
+        </div>
+        <div id="inspectorMount"></div>
       </section>
     </aside>
   </div>
 
-  <script src="lessons.js"></script>
-  <script src="engine.js"></script>
+  <script src="simulator.js"></script>
+  <script src="blueprint-data.js"></script>
+  <script src="canvas.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

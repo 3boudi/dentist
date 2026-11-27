@@ -66,7 +66,7 @@ When Nadia marks Ahmed as ready and Dr. Karim clicks **Start Consultation**:
 
 ## Journey 4 — Youssef Reviews Clinic Performance & Quota Health
 
-At the end of the week, Clinic Admin Youssef (and the SaaS Super Admin) checks a single clean analytics panel:
+At the end of the week, Clinic Manager Youssef checks a single clean analytics panel:
 
 - **Average actual consultation time** per treatment type (e.g., if root canals average 38 min instead of 30 min, he updates the service duration to `40 min` so future schedules stay accurate!).
 - **Average patient wait time** and peak crowding hours.
@@ -75,4 +75,4 @@ At the end of the week, Clinic Admin Youssef (and the SaaS Super Admin) checks a
 ---
 
 > [!TIP]
-> **Continue to [`Chapter 02 — System Architecture`](../02-system-architecture/README.md)** to see how these journeys map to 3 clean backend engines and a scalable Multi-Tenant SaaS design.
+> **Continue to [`Chapter 02 — System Architecture`](../02-system-architecture/README.md)** to see how these journeys map to 3 clean backend engines built specifically for your dental clinic.

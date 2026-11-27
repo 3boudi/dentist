@@ -6,7 +6,7 @@
 
 ## 1. Visual Performance Shield
 
-![High-Performance Sync Shield and Multi-Tenant SaaS Isolation](../../assets/diagrams/05-multitenant-performance-flow.svg)
+![High-Performance Sync Shield and Role-Based Privacy](../../assets/diagrams/05-performance-and-security-shield.svg)
 
 ---
 
@@ -45,8 +45,8 @@ Starting from our verified baseline of **`50,400` logical backend actions/month*
 | **Unoptimized Naive App (No Cache)** | `5.0x` | `252,000` | `~2.46 GB` | ⚠️ Avoidable waste — eliminated by this shield |
 
 > [!TIP]
-> **KEY IDEA — Broadcast Over Postgres Changes at Scale:**
-> Supabase recommends **Realtime Broadcast** for high-fanout or multi-tenant real-time UIs rather than binding every client directly to raw `postgres_changes` listeners, because Broadcast avoids per-subscriber RLS re-evaluation overhead inside the WAL replication worker while still letting you authorize channel access via JWT!
+> **KEY IDEA — Broadcast Over Postgres Changes:**
+> Supabase recommends **Realtime Broadcast** for real-time clinic UIs rather than binding every client directly to raw `postgres_changes` listeners, because Broadcast avoids per-subscriber RLS re-evaluation overhead inside the WAL replication worker while still letting you authorize channel access via JWT!
 
 ---
 

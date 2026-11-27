@@ -50,7 +50,7 @@ flowchart TD
 | **🧑 Patient** | • Drastically shorter waiting-room time<br>• Knows exact expected arrival & chair entry time<br>• Books, checks, or cancels appointments 24/7 without re-typing personal info<br>• Avoids sitting in a packed clinic |
 | **🦷 Dentist** | • Works from a realistic, conflict-free schedule matching actual procedure lengths<br>• Always sees who is next in line<br>• Reads allergies, diagnosis, and last-visit treatment in `< 2 seconds`<br>• Tracks treatment progression smoothly across visits |
 | **📋 Receptionist** | • Sees all 24/7 web/mobile bookings automatically every morning<br>• Checks patients in with 1 click — zero paper notebooks<br>• Stops answering *"How many people are ahead of me?"* every 5 minutes |
-| **📊 Clinic & SaaS Admin** | • Controls doctor schedules, breaks, and service durations centrally<br>• Measures real average consultation duration, wait times, and absence rates<br>• Scales cleanly from 1 flagship dental clinic to 100+ SaaS subscriber clinics |
+| **📊 Clinic Manager** | • Controls doctor schedules, breaks, and service durations centrally<br>• Measures real average consultation duration, wait times, and absence rates<br>• Monitors clinic database, egress, and backup health effortlessly |
 
 ---
 

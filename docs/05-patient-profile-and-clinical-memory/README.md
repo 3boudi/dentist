@@ -13,7 +13,7 @@
 ## 2. Two Sides of the Patient Profile
 
 ### A. For the Patient — Register Once, Never Re-Type
-- When Ahmed creates an account on the 24/7 website, his `patients` profile (`full_name`, `phone`, `birth_date`, `clinic_id`) is permanently linked to his login account.
+- When Ahmed creates an account on the 24/7 website, his `patients` profile (`full_name`, `phone`, `birth_date`) is permanently linked to his login account.
 - Every future booking takes **2 clicks** (pick dentist/treatment + pick free slot) — zero repetitive forms.
 - Ahmed can check his upcoming appointments, live queue ETA, or cancel anytime.
 - **Privacy separation:** Ahmed can edit his contact info and view his booking schedule, while **private clinical notes & diagnoses are protected by role-based RLS** and editable only by authorized dentists.

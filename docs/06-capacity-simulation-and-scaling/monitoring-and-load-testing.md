@@ -1,21 +1,21 @@
-# Super Admin Usage Monitoring, Load Testing & Backup Strategy
+# Clinic Admin Usage Monitoring, Load Testing & Backup Strategy
 
-> **In One Minute:** Simulations guide design, **measurements guarantee reliability**. Before any live clinic depends on the system, build a lightweight **Super Admin Telemetry Dashboard**, verify concurrency with a **k6 load test** (`100` simultaneous patients + `5` staff), and automate encrypted backups.
+> **In One Minute:** Simulations guide design, **measurements guarantee reliability**. Before your clinic relies on the system every day, include a lightweight **Clinic Health Monitor** inside the Manager settings tab, verify concurrency with a **k6 load test** (`100` simultaneous patients + `5` staff), and automate encrypted backups.
 
 ---
 
-## 1. Super Admin Usage Monitor (Know Before Limits Hit)
+## 1. Clinic Health Monitor (Know Before Limits Hit)
 
-Inside the SaaS Super Admin panel (strictly separated from private patient clinical notes), display **6 live health metrics per clinic and globally**:
+Inside the Clinic Manager panel, display **6 live system health metrics**:
 
 | Metric Tracked Daily / Monthly | Warning Threshold (Free Pilot) | Warning Threshold (Pro Plan) | Action Triggered |
 |---|---|---|---|
-| **PostgreSQL Database Size (`pg_database_size`)** | `> 350 MB` (`70%`) | `> 6.0 GB` (`75%`) | Inspect audit logs, verify Keep-Last-3 cron, or expand disk. |
+| **PostgreSQL Database Size (`pg_database_size`)** | `> 350 MB` (`70%`) | `> 6.0 GB` (`75%`) | Inspect logs, verify Keep-Last-3 cron, or archive old rows. |
 | **Monthly Egress Bandwidth** | `> 3.5 GB` (`70%`) | `> 180 GB` (`72%`) | Check query payload sizes & client TanStack Query cache hit rate. |
 | **Peak Concurrent Realtime Connections** | `> 150` (`75%`) | `> 380` (`76%`) | Verify idle patient pages unsubscribe properly when backgrounded. |
-| **Realtime Broadcast Messages / Month** | `> 1.2M` (`60%`) | `> 3.5M` (`70%`) | Audit channel scoping (`clinic:{id}:queue` vs accidental global rooms). |
+| **Realtime Broadcast Messages / Month** | `> 1.2M` (`60%`) | `> 3.5M` (`70%`) | Audit channel scoping (`clinic:queue`, `patient:{id}:status`). |
 | **Daily Bookings / Cancellations / Absences** | Anomaly spike | Anomaly spike | Detect bot abuse or broken UI retry loops early. |
-| **Last Successful Backup Timestamp** | `> 24 hours old` | `> 24 hours old` | Immediate operator alert! |
+| **Last Successful Backup Timestamp** | `> 24 hours old` | `> 24 hours old` | Immediate clinic alert! |
 
 ---
 

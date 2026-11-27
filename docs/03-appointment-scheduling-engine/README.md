@@ -61,16 +61,17 @@ Because the clinic accepts bookings 24/7 via web and mobile:
 
 ---
 
-## 5. Booking Horizon Scale (1 Clinic → 100 Clinics)
+## 5. Booking Horizon Volume (Your Clinic)
 
-| Horizon | 1 Clinic (50 treated/day) | 1 Clinic (200 bookings/day cap) | 100 Clinics SaaS |
-|---|---:|---:|---:|
-| **1 Day** | `50` | `200` | `5,000 – 20,000` |
-| **1 Week** | `350` | `1,400` | `35,000 – 140,000` |
-| **2 Weeks** | `700` | `2,800` | `70,000 – 280,000` |
-| **1 Month (30d)** | `1,500` | `6,000` | `150,000 – 600,000` |
+| Horizon | Treated Visits (`50/day`) | Max Bookings (`200/day` 24/7 cap) |
+|---|---:|---:|
+| **1 Day** | `50` | `200` |
+| **1 Week** | `350` | `1,400` |
+| **2 Weeks** | `700` | `2,800` |
+| **1 Month (30d)** | `1,500` | `6,000` |
+| **1 Year (365d)** | `18,250` | `73,000` |
 
-With proper composite indexing on `(clinic_id, doctor_id, start_time)`, PostgreSQL computes a doctor's free slots for any date in **under 5 milliseconds**.
+With a clean composite index on `(doctor_id, start_time)`, PostgreSQL computes free slots for any date in **under 5 milliseconds**.
 
 ---
 

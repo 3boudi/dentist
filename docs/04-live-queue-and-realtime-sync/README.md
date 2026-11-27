@@ -74,9 +74,9 @@ When Ahmed finishes his consultation, the server publishes a **single tiny broad
 
 | Scoped Channel | Subscribers | What Updates Instantly |
 |---|---|---|
-| `clinic:{clinic_id}:queue` | Receptionist Desk + Waiting Room TV (`~4` screens) | Queue list order & ETAs refresh without page reload. |
-| `clinic:{clinic_id}:doctor:{doctor_id}` | Dr. Karim's Chair Screen (`1` screen) | Next patient (#2 Mohamed) appears with his clinical profile ready. |
-| `clinic:{clinic_id}:patient:{patient_id}` | Only the affected patient (`1` phone) | Live ETA badge & "Leave for clinic now" alert. |
+| `clinic:queue` | Receptionist Desk + Waiting Room TV (`~4` screens) | Queue list order & ETAs refresh without page reload. |
+| `doctor:{doctor_id}:room` | Dentist's Chair Screen (`1` screen) | Next patient (#2 Mohamed) appears with his clinical profile ready. |
+| `patient:{patient_id}:status` | Only the affected patient (`1` phone) | Live ETA badge & "Leave for clinic now" alert. |
 
 Result: **6 recipients per event** (5 staff + 1 patient) instead of broadcasting to all 100 online users — keeping Heavy `3x` monthly Realtime traffic at just **`135,000` messages / `2,000,000` Free limit (`6.8%`)**!
 

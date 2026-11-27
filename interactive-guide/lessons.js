@@ -1,7 +1,6 @@
 /* ==========================================================================
-   Dentist Clinic Smart Management System — FINAL FULL SYSTEM BLUEPRINT DATA
-   Zero "old chaos" filler — every view shows the real finished production
-   architecture, live flows, PostgreSQL guarantees, and verified scale.
+   Dentist Clinic Smart Management System — FINAL SINGLE-CLINIC BLUEPRINT
+   Zero multi-tenant bloat · Zero "old chaos" filler · 100% Final Architecture
    ========================================================================== */
 
 window.DENTIST_UI_TEXT = {
@@ -31,7 +30,7 @@ window.DENTIST_UI_TEXT = {
       flow: 'LIVE FLOW',
       database: 'DATABASE',
       sync: 'REALTIME SYNC',
-      scale: 'PRODUCTION SCALE'
+      scale: 'OPERATIONS'
     },
     callouts: {
       insight: 'CORE ARCHITECTURE',
@@ -72,7 +71,7 @@ window.DENTIST_UI_TEXT = {
       flow: 'تدفق حي',
       database: 'قاعدة البيانات',
       sync: 'مزامنة لحظية',
-      scale: 'الأداء والتوسع'
+      scale: 'الأداء والتشغيل'
     },
     callouts: {
       insight: 'جوهر التصميم',
@@ -91,42 +90,42 @@ window.DENTIST_UI_TEXT = {
 
 window.DENTIST_LESSONS = [
   /* ========================================================================
-     LAYER 01: COMPLETE FINAL SYSTEM ARCHITECTURE
+     LAYER 01: COMPLETE FINAL SINGLE-CLINIC SYSTEM ARCHITECTURE
      ======================================================================== */
   {
     id: 'full-system',
     folderCode: '01',
     folderColor: '#cfe3b2',
     folderName: { en: '01. Full System Map', ar: '01. النظام الكامل' },
-    title: { en: 'Complete Final Production Architecture', ar: 'المعمارية الكاملة النهائية للنظام' },
+    title: { en: 'Complete Single-Clinic Production Architecture', ar: 'المعمارية الكاملة النهائية لعيادة واحدة' },
     subtitle: {
-      en: 'The entire Dentist Clinic Smart Management System running end-to-end: 4 Portals → Cache & Auth Shield → 3 Core Engines → PostgreSQL + Scoped Realtime.',
-      ar: 'الشكل النهائي الكامل لمنصة إدارة عيادة الأسنان: 4 واجهات ← درع الأداء والحماية ← 3 محركات أساسية ← PostgreSQL والبث اللحظي.'
+      en: 'Every portal, core engine, database lock, and real-time channel working together for your dental clinic.',
+      ar: 'الشكل النهائي الكامل لنظام عيادتك: 4 واجهات ← درع الأداء والحماية ← 3 محركات أساسية ← PostgreSQL والبث اللحظي.'
     },
     tags: {
       en: [
-        { label: 'Full Blueprint', tone: 'mint' },
+        { label: 'Single Clinic', tone: 'mint' },
         { label: 'Next.js + Supabase', tone: 'sand' },
         { label: '4 views', tone: 'violet' }
       ],
       ar: [
-        { label: 'المخطط الشامل', tone: 'mint' },
+        { label: 'عيادة واحدة مخصصة', tone: 'mint' },
         { label: 'Next.js + Supabase', tone: 'sand' },
         { label: '4 عروض', tone: 'violet' }
       ]
     },
     learnGoals: {
       en: [
-        'One unified SaaS connecting Patient (24/7), Receptionist, Dentist & Admin',
+        'One dedicated platform uniting Patient (24/7), Receptionist, Dentist & Clinic Manager',
         'Zero overlapping bookings enforced atomically inside PostgreSQL',
         'Instant <100ms Dentist Chair profile showing allergies & Last 3 visits',
-        'Multi-clinic ready (clinic_id + RLS) without premature microservices'
+        'Clean 6-table schema with zero multi-tenant complexity'
       ],
       ar: [
-        'منصة SaaS واحدة تربط المريض (24/7) والاستقبال والطبيب والإدارة',
+        'منصة مخصصة واحدة تربط المريض (24/7) والاستقبال والطبيب ومدير العيادة',
         'منع تداخل المواعيد بنسبة 100% بقفل ذري داخل PostgreSQL',
         'شاشة كرسي الطبيب الفورية (<100ms) بالحساسية وآخر 3 زيارات',
-        'جاهزية تامة لتعدد العيادات (clinic_id + RLS) على بنية نظيفة'
+        'تصميم نظيف من 6 جداول بدون أي تعقيد غير ضروري'
       ]
     },
     steps: [
@@ -136,23 +135,23 @@ window.DENTIST_LESSONS = [
         title: { en: 'The Complete Finished System (All Layers Active)', ar: 'الشكل النهائي الكامل للنظام (كل الطبقات تعمل معاً)' },
         body: {
           en: [
-            'This is the final end-to-end architecture of <strong>Clinic Smart Management System</strong>. All four user roles connect through a cached <code>Next.js + TanStack Query</code> layer protected by <code>Supabase Auth JWT</code>.',
-            'Requests route to <strong>3 cleanly separated engines</strong> backed by one multi-tenant <code>PostgreSQL</code> database (with <code>btree_gist</code> conflict locking & <code>RLS</code>) and <code>Scoped Realtime Broadcast</code>.'
+            'This is the final end-to-end architecture dedicated strictly to <strong>one dental clinic</strong>. All 4 roles connect through a cached <code>Next.js + TanStack Query</code> app protected by <code>Supabase Auth JWT</code>.',
+            'Requests route cleanly into <strong>3 core engines</strong> backed by a 6-table <code>PostgreSQL</code> database (<code>btree_gist</code> conflict lock + Role-Based <code>RLS</code>) and <code>Scoped Realtime Broadcast</code>.'
           ],
           ar: [
-            'هذا هو الشكل النهائي المتكامل لمنصة <strong>إدارة عيادات الأسنان</strong>. تتصل الواجهات الأربع عبر طبقة <code>Next.js + TanStack Query</code> المحمية بـ <code>Supabase Auth JWT</code>.',
-            'تتوزع العمليات على <strong>3 محركات مستقلة</strong> فوق قاعدة بيانات <code>PostgreSQL</code> متعددة العيادات (مع قفل <code>btree_gist</code> وعزل <code>RLS</code>) ومحرك <code>Realtime Broadcast</code> الموجّه.'
+            'هذا هو الشكل النهائي المتكامل والمخصص <strong>لعيادة أسنان واحدة</strong>. تتصل الواجهات الأربع عبر <code>Next.js + TanStack Query</code> المحمية بـ <code>Supabase Auth JWT</code>.',
+            'تعمل <strong>3 محركات أساسية</strong> فوق قاعدة بيانات <code>PostgreSQL</code> نظيفة من 6 جداول (مع قفل <code>btree_gist</code> وصلاحيات <code>RLS</code>) ومحرك <code>Realtime Broadcast</code>.'
           ]
         },
         callout: {
           type: 'insight',
           text: {
-            en: 'Modular Monolith by design: one PostgreSQL database lets booking, queue updates, consultation saving, and lifetime counters commit in ONE atomic transaction with zero distributed bugs.',
-            ar: 'بنية Modular Monolith ذكية: قاعدة بيانات واحدة تتيح حفظ الموعد وتحديث الطابور والعدادات داخل معاملة ذرية واحدة بلا أخطاء.'
+            en: 'Dedicated Single-Clinic Modular Monolith: zero tenant overhead — booking, queue updates, consultation notes, and counters commit in ONE atomic transaction.',
+            ar: 'بنية نظيفة ومخصصة لعيادة واحدة: بدون تعقيد تعدد العيادات — حفظ الموعد والطابور والتشخيص والعدادات يتم في معاملة ذرية واحدة.'
           }
         },
         changes: [
-          { en: '4 Role Portals synced 24/7 on one source of truth', ar: '4 واجهات متزامنة 24/7 على مصدر بيانات واحد' },
+          { en: '4 Clinic Interfaces synced 24/7 on one source of truth', ar: '4 واجهات متزامنة 24/7 على مصدر بيانات واحد' },
           { en: '3 Dedicated Engines: Scheduling, Live Queue, Patient Memory', ar: '3 محركات متخصصة: المواعيد، الطابور الحي، ذاكرة المريض' },
           { en: '0% double-bookings + <100ms chair recall + 0 polling', ar: '0% تداخل مواعيد + استجابة <100ms + صفر Polling' }
         ],
@@ -160,10 +159,10 @@ window.DENTIST_LESSONS = [
           { label: 'DAILY CAPACITY', value: '50 pts / 200 bk', level: 'good' },
           { label: 'OVERLAPS', value: '0% Locked', level: 'good' },
           { label: 'CHAIR LOAD', value: '< 100 ms', level: 'good' },
-          { label: 'SYNC', value: 'Scoped RT', level: 'good' }
+          { label: 'SCOPE', value: '1 Clinic', level: 'good' }
         ],
         zones: [
-          { x: 24, y: 82, w: 196, h: 372, label: '1 · PORTALS (NEXT.JS)' },
+          { x: 24, y: 82, w: 196, h: 372, label: '1 · CLINIC INTERFACES' },
           { x: 248, y: 82, w: 186, h: 372, label: '2 · SHIELD & AUTH' },
           { x: 462, y: 82, w: 204, h: 372, label: '3 · THREE CORE ENGINES' },
           { x: 694, y: 82, w: 202, h: 372, label: '4 · DATA & SYNC CORE' }
@@ -172,7 +171,7 @@ window.DENTIST_LESSONS = [
           { id: 'p_web', type: 'laptop', x: 122, y: 146, w: 168, h: 56, title: 'Patient 24/7', sub: 'Book · ETA · Profile', color: 'orange' },
           { id: 'r_desk', type: 'laptop', x: 122, y: 234, w: 168, h: 56, title: 'Reception Desk', sub: 'Check-In · Queue', color: 'green' },
           { id: 'd_chair', type: 'laptop', x: 122, y: 322, w: 168, h: 56, title: 'Dentist Chair', sub: 'Alerts · Last 3', color: 'blue' },
-          { id: 'admin', type: 'laptop', x: 122, y: 410, w: 168, h: 56, title: 'Clinic / SaaS', sub: 'Hours · Telemetry', color: 'purple' },
+          { id: 'admin', type: 'laptop', x: 122, y: 410, w: 168, h: 56, title: 'Clinic Manager', sub: 'Hours · Health KPIs', color: 'purple' },
 
           { id: 'shield', type: 'prism', x: 341, y: 278, w: 158, h: 120, title: 'Cache + Auth', sub: 'Query · 400ms · JWT', color: 'slab', load: 24 },
 
@@ -180,7 +179,7 @@ window.DENTIST_LESSONS = [
           { id: 'e_queue', type: 'prism', x: 564, y: 278, w: 174, h: 66, title: '2. Live Queue', sub: 'Today Dynamic ETA', color: 'green', load: 28 },
           { id: 'e_mem', type: 'prism', x: 564, y: 398, w: 174, h: 66, title: '3. Patient Memory', sub: 'Last 3 + Counters', color: 'blue', load: 18 },
 
-          { id: 'pg', type: 'db', x: 795, y: 190, title: 'PostgreSQL', sub: 'RLS + GiST Lock', color: 'purple' },
+          { id: 'pg', type: 'db', x: 795, y: 190, title: 'PostgreSQL', sub: '6 Tables + GiST', color: 'purple' },
           { id: 'rt', type: 'prism', x: 795, y: 365, w: 174, h: 72, title: 'Realtime + Cron', sub: 'Scoped Broadcast', color: 'green', load: 16 }
         ],
         links: [
@@ -212,12 +211,12 @@ window.DENTIST_LESSONS = [
         title: { en: 'Full 24/7 Self-Service Booking Pipeline', ar: 'مسار الحجز التلقائي الكامل على مدار 24 ساعة' },
         body: {
           en: [
-            'A returning patient opens the portal at any hour (even <code>03:00 AM</code>), picks their dentist and dental service (e.g. <code>Root Canal · 30m</code>), and selects a guaranteed open slot.',
-            '<code>book_appointment()</code> runs inside one PostgreSQL transaction: validates duration & work hours, acquires the GiST range lock, increments <code>total_bookings</code>, and pushes a scoped update to the clinic schedule.'
+            'A returning patient opens the clinic website at any hour (even <code>03:00 AM</code>), picks their dental service (e.g. <code>Root Canal · 30m</code>), and taps a guaranteed open slot.',
+            '<code>book_appointment()</code> runs inside one PostgreSQL transaction: reads official duration, acquires the GiST range lock, increments <code>total_bookings</code>, and syncs the morning schedule automatically.'
           ],
           ar: [
-            'يدخل المريض المسجل في أي ساعة (حتى 3 صباحاً)، يختار الطبيب ونوع العلاج (مثلاً علاج عصب 30د)، ثم يضغط على موعد متاح فعلياً.',
-            'تنفذ الدالة الذرية <code>book_appointment()</code> في PostgreSQL: التحقق من المدة والجدول، قفل المجال الزمني بـ GiST، زيادة عداد الحجوزات، وتحديث لوحة العيادة فوراً.'
+            'يدخل المريض المسجل في أي ساعة (حتى 3 صباحاً)، يختار نوع العلاج (مثلاً علاج عصب 30د)، ثم يضغط على موعد متاح فعلياً.',
+            'تنفذ الدالة الذرية <code>book_appointment()</code> في PostgreSQL: التحقق من المدة، قفل المجال الزمني بـ GiST، زيادة عداد الحجوزات، ومزامنة جدول الصباح تلقائياً.'
           ]
         },
         callout: {
@@ -238,7 +237,7 @@ window.DENTIST_LESSONS = [
           { label: 'CONFIRMATION', value: 'Instant', level: 'good' }
         ],
         nodes: [
-          { id: 'pt', type: 'laptop', x: 120, y: 255, w: 166, h: 66, title: 'Patient Portal', sub: 'Pick Dr + 30m Slot', color: 'orange' },
+          { id: 'pt', type: 'laptop', x: 120, y: 255, w: 166, h: 66, title: 'Patient Portal', sub: 'Pick Service + Slot', color: 'orange' },
           { id: 'rpc', type: 'prism', x: 355, y: 255, w: 180, h: 68, title: 'book_appointment()', sub: 'Check Hours + Service', color: 'yellow', load: 22 },
           { id: 'db', type: 'db', x: 590, y: 255, title: 'PostgreSQL GiST', sub: 'Lock + total_bookings++', color: 'purple' },
           { id: 'desk', type: 'laptop', x: 805, y: 175, w: 168, h: 64, title: 'Clinic Calendar', sub: 'Synced Automatically', color: 'green' },
@@ -263,8 +262,8 @@ window.DENTIST_LESSONS = [
         title: { en: 'Full In-Clinic Visit Flow (Arrival → Chair → Done)', ar: 'دورة الزيارة الكاملة داخل العيادة (الوصول ← الكرسي ← الإنهاء)' },
         body: {
           en: [
-            'On visit day: Reception clicks <code>Arrived</code> → patient enters <code>Today Live Queue</code> → Dentist calls patient and sees <strong>Allergies + Counters + Last 3 Visits</strong> in <code>&lt; 100 ms</code>.',
-            'When the dentist clicks <code>Finish Visit</code>, one atomic transaction saves the clinical note, increments lifetime counters once, recalculates downstream ETAs, and alerts the next patient.'
+            'On visit day: Reception clicks <code>Arrived</code> → patient enters <code>Today Live Queue</code> → Dentist opens chair screen showing <strong>Allergies + Counters + Last 3 Visits</strong> in <code>&lt; 100 ms</code>.',
+            'Clicking <code>Finish Visit</code> atomically saves the treatment note, updates lifetime counters once, recalculates live ETAs, and alerts the next patient.'
           ],
           ar: [
             'في يوم الموعد: يضغط الاستقبال "وصل" ← يدخل المريض الطابور الحي ← يفتحه الطبيب فيرى <strong>الحساسية والعدادات وآخر 3 زيارات</strong> في أقل من 100ms.',
@@ -306,51 +305,51 @@ window.DENTIST_LESSONS = [
         ]
       },
       {
-        shortLabel: { en: 'Roles & Security', ar: 'الأدوار والحماية' },
+        shortLabel: { en: 'Roles & Privacy', ar: 'الأدوار والخصوصية' },
         kind: 'database',
-        title: { en: 'End-to-End Role Permissions Enforced Inside PostgreSQL', ar: 'صلاحيات كل مستخدم مفروضة داخل نواة PostgreSQL' },
+        title: { en: '4 Clinic Roles Protected Inside PostgreSQL RLS', ar: 'صلاحيات أدوار العيادة الأربع محمية داخل PostgreSQL RLS' },
         body: {
           en: [
-            'Security never relies on hiding frontend buttons. Every query passes through <code>Supabase Auth JWT</code> carrying <code>role</code> and <code>clinic_id</code>, enforced by PostgreSQL <code>Row Level Security (RLS)</code>.',
-            'Patients see only their own bookings; Reception manages schedules & check-in; Dentists access clinical notes; SaaS Super Admin sees billing & resource telemetry with <strong>zero access to private medical notes</strong>.'
+            'Every query passes through <code>Supabase Auth JWT</code> carrying the user’s <code>role</code>, enforced directly by PostgreSQL <code>Row Level Security (RLS)</code>.',
+            'Patients see strictly their own profile & bookings; Reception manages schedules & check-in without modifying diagnoses; Dentists hold full clinical write access; Clinic Manager configures hours & monitors health.'
           ],
           ar: [
-            'الحماية لا تعتمد أبداً على إخفاء الأزرار في الواجهة — كل استعلام يمر عبر <code>JWT</code> يحمل الدور و<code>clinic_id</code> ومفروض بـ <code>PostgreSQL RLS</code>.',
-            'المريض يرى مواعيده فقط، الاستقبال يدير الطابور، الطبيب يفتح السجل الطبي، ومدير المنصة يرى الاشتراكات فقط <strong>دون وصول للملفات الطبية الخاصة</strong>.'
+            'يمر كل استعلام عبر <code>JWT</code> يحمل دور المستخدم، ومفروض داخل نواة PostgreSQL عبر <code>Row Level Security</code>.',
+            'المريض يرى مواعيده فقط، الاستقبال يدير الطابور دون تعديل التشخيص الطبي، الطبيب يملك الصلاحية الطبية الكاملة، ومدير العيادة يضبط ساعات العمل والمراقبة.'
           ]
         },
         callout: {
           type: 'warn',
           text: {
-            en: 'Strict Privacy Wall: Medical notes & diagnoses are accessible ONLY to authorized dentists within the exact matching clinic_id.',
-            ar: 'جدار خصوصية صارم: التشخيصات والملاحظات الطبية محصورة بالأطباء المخولين داخل نفس العيادة فقط.'
+            en: 'Strict Medical Privacy: Private diagnoses & dental treatment notes are writable ONLY by authorized dentist accounts inside PostgreSQL.',
+            ar: 'خصوصية طبية صارمة: التشخيصات والعلاجات محمية داخل قاعدة البيانات ولا يكتبها إلا حساب الطبيب المخوّل.'
           }
         },
         changes: [
-          { en: '5 Distinct Roles: Patient, Reception, Dentist, Clinic Admin, Super Admin', ar: '5 أدوار منفصلة بدقة لكل مستخدم في المنصة' },
-          { en: 'RLS InitPlan (SELECT auth.jwt()) = zero table-scan penalty', ar: 'سياسات RLS محسّنة بالـ InitPlan دون أي بطء' },
-          { en: 'Super Admin monitors quotas without viewing clinical records', ar: 'مدير الـ SaaS يراقب الاستهلاك دون الاطلاع على أسرار المرضى' }
+          { en: '4 Focused Clinic Roles (zero multi-tenant complexity)', ar: '4 أدوار واضحة داخل عيادتك (بلا تعقيد تعدد العيادات)' },
+          { en: 'RLS InitPlan (SELECT auth.uid()) keeps queries instant', ar: 'سياسات RLS محسّنة بالـ InitPlan بسرعة فائقة' },
+          { en: 'Patients can NEVER read another patient’s name or slot', ar: 'يستحيل على أي مريض رؤية اسم أو موعد مريض آخر' }
         ],
         hud: [
-          { label: 'AUTH', value: 'JWT + RLS', level: 'good' },
-          { label: 'TENANT WALL', value: 'clinic_id', level: 'good' },
-          { label: 'MEDICAL PRIVACY', value: 'Dentist Only', level: 'good' }
+          { label: 'AUTH', value: 'Role JWT + RLS', level: 'good' },
+          { label: 'ROLES', value: '4 Clean Roles', level: 'good' },
+          { label: 'MEDICAL NOTES', value: 'Dentist Only', level: 'good' }
         ],
         nodes: [
-          { id: 'r1', type: 'laptop', x: 145, y: 155, w: 174, h: 56, title: 'Patient Role', sub: 'Own profile & bookings', color: 'orange' },
-          { id: 'r2', type: 'laptop', x: 145, y: 245, w: 174, h: 56, title: 'Receptionist', sub: 'Clinic schedule & queue', color: 'green' },
-          { id: 'r3', type: 'laptop', x: 145, y: 335, w: 174, h: 56, title: 'Dentist Role', sub: 'Clinical notes + Last 3', color: 'blue' },
-          { id: 'r4', type: 'laptop', x: 145, y: 425, w: 174, h: 56, title: 'Super Admin', sub: 'Billing & Usage ONLY', color: 'purple' },
+          { id: 'r1', type: 'laptop', x: 145, y: 155, w: 174, h: 56, title: '1. Patient', sub: 'Own profile & bookings', color: 'orange' },
+          { id: 'r2', type: 'laptop', x: 145, y: 245, w: 174, h: 56, title: '2. Receptionist', sub: 'Schedule & live queue', color: 'green' },
+          { id: 'r3', type: 'laptop', x: 145, y: 335, w: 174, h: 56, title: '3. Dentist', sub: 'Clinical notes + Last 3', color: 'blue' },
+          { id: 'r4', type: 'laptop', x: 145, y: 425, w: 174, h: 56, title: '4. Clinic Manager', sub: 'Hours · KPIs · Health', color: 'purple' },
 
-          { id: 'rls', type: 'prism', x: 470, y: 290, w: 190, h: 120, title: 'PostgreSQL RLS', sub: 'JWT role + clinic_id', color: 'yellow', load: 14 },
-          { id: 'vault', type: 'db', x: 770, y: 290, title: 'Protected Tables', sub: 'Strict Row Isolation', color: 'purple' }
+          { id: 'rls', type: 'prism', x: 470, y: 290, w: 190, h: 120, title: 'PostgreSQL RLS', sub: 'auth.uid() + role', color: 'yellow', load: 14 },
+          { id: 'vault', type: 'db', x: 770, y: 290, title: 'Clinic Tables', sub: '6 Protected Tables', color: 'purple' }
         ],
         links: [
           { from: 'r1', to: 'rls', style: 'solid' },
           { from: 'r2', to: 'rls', style: 'solid' },
           { from: 'r3', to: 'rls', style: 'solid' },
           { from: 'r4', to: 'rls', style: 'dashed' },
-          { from: 'rls', to: 'vault', style: 'solid', label: 'Verified rows only' }
+          { from: 'rls', to: 'vault', style: 'solid', label: 'Authorized rows only' }
         ],
         packets: [
           { from: 'r1', to: 'rls', kind: 'req', count: 1, speed: 0.42 },
@@ -371,8 +370,8 @@ window.DENTIST_LESSONS = [
     folderName: { en: '02. Scheduling Engine', ar: '02. محرك المواعيد' },
     title: { en: 'Automated Zero-Conflict Scheduling Engine', ar: 'محرك المواعيد التلقائي الخالي من التعارض' },
     subtitle: {
-      en: 'Independent doctor work schedules, variable treatment durations, 1–4 week booking horizon, and PostgreSQL btree_gist atomic locks.',
-      ar: 'جداول مستقلة لكل طبيب، مدد علاجات متغيرة، حجز حتى شهر قادم، وقفل PostgreSQL الذري.'
+      en: 'Auto-managed work hours & breaks, variable dental durations, 1–4 week booking horizon, and PostgreSQL btree_gist atomic locks.',
+      ar: 'ساعات عمل واستراحات تدار تلقائياً، مدد علاجات متغيرة، حجز حتى شهر قادم، وقفل PostgreSQL الذري.'
     },
     tags: {
       en: [
@@ -388,13 +387,13 @@ window.DENTIST_LESSONS = [
     },
     learnGoals: {
       en: [
-        'Each dentist runs an independent calendar synced with real work hours & breaks',
+        'Calendar syncs automatically with dentist work hours, breaks & holidays',
         'Slots dynamically match exact dental treatment durations (10 / 15 / 30 / 45 min)',
         '100 simultaneous clicks on 10:00 AM yield strictly 1 booking & 99 clean retries',
-        'Cancelled slots automatically re-open immediately without manual cleanup'
+        'Cancelled slots automatically re-open immediately without manual work'
       ],
       ar: [
-        'كل طبيب يملك جدولاً مستقلاً متوافقاً تلقائياً مع ساعات عمله واستراحاته',
+        'توافق تلقائي مع ساعات عمل الطبيب والاستراحات والإجازات',
         'توليد الأوقات تلقائياً حسب مدة كل علاج (10 / 15 / 30 / 45 دقيقة)',
         '100 ضغطة متزامنة على 10:00 تمنح موعداً واحداً فقط وترفض 99 بأمان',
         'أي إلغاء يحرر الموعد تلقائياً ليصبح متاحاً فوراً للمرضى الآخرين'
@@ -407,25 +406,25 @@ window.DENTIST_LESSONS = [
         title: { en: 'Complete Scheduling Engine (Work Hours → Open Slots → Lock)', ar: 'البنية الكاملة لمحرك المواعيد (ساعات العمل ← الأوقات ← القفل)' },
         body: {
           en: [
-            'The Scheduling Engine combines three inputs per dentist: <code>doctor_schedules</code> (e.g. <code>08:00–18:00</code> + breaks), <code>service_types</code> (exact procedure minutes), and existing active rows in <code>appointments</code>.',
+            'The Scheduling Engine combines three inputs: <code>doctor_schedules</code> (e.g. <code>08:00–18:00</code> + breaks), <code>service_types</code> (exact procedure minutes), and existing active rows in <code>appointments</code>.',
             'Formula: <code>Open Slots = Work Hours − Breaks − Booked Active Ranges</code>, computed in <code>&lt; 5 ms</code> across a rolling <strong>1–4 week booking window</strong>.'
           ],
           ar: [
-            'يدمج محرك المواعيد 3 مدخلات لكل طبيب: ساعات العمل والاستراحات (<code>doctor_schedules</code>)، مدد العلاجات (<code>service_types</code>)، والحجوزات النشطة.',
+            'يدمج محرك المواعيد 3 مدخلات: ساعات العمل والاستراحات (<code>doctor_schedules</code>)، مدد العلاجات (<code>service_types</code>)، والحجوزات النشطة.',
             'المعادلة: <code>الأوقات المتاحة = ساعات العمل − الاستراحات − الحجوزات النشطة</code> وتُحسب في أقل من <code>5 ms</code> لأفق حجز يمتد من أسبوع إلى شهر.'
           ]
         },
         callout: {
           type: 'insight',
           text: {
-            en: 'Zero arbitrary time entry: users can ONLY book genuine contiguous gaps that fit the exact length of their selected dental procedure.',
+            en: 'Zero random time picking: users can ONLY book genuine contiguous gaps that fit the exact length of their selected dental procedure.',
             ar: 'لا إدخال لساعات عشوائية أبداً: لا يرى المريض إلا الفترات المتاحة فعلياً التي تكفي مدة علاجه المختار.'
           }
         },
         changes: [
-          { en: 'Independent calendar per doctor (never shared)', ar: 'تقويم مستقل تماماً لكل طبيب داخل العيادة' },
-          { en: 'Sub-5ms slot query via (clinic_id, doctor_id, start_time) index', ar: 'حساب الأوقات في أقل من 5ms بفضل الفهرس المركب' },
-          { en: 'Supports 1,500–6,000 bookings/mo per clinic seamlessly', ar: 'يدعم 1,500–6,000 حجز شهرياً للعيادة بسلاسة تامة' }
+          { en: 'Supports 1 dentist today or multiple chairs cleanly via doctor_id', ar: 'يدعم طبيباً واحداً اليوم أو عدة أطباء داخل العيادة بسهولة' },
+          { en: 'Sub-5ms slot query via (doctor_id, start_time) index', ar: 'حساب الأوقات في أقل من 5ms بفضل الفهرس المباشر' },
+          { en: 'Handles 1,500–6,000 bookings/month effortlessly', ar: 'يدير 1,500–6,000 حجز شهرياً بسهولة تامة' }
         ],
         hud: [
           { label: 'WORK DAY', value: '10h (600m)', level: 'good' },
@@ -468,8 +467,8 @@ window.DENTIST_LESSONS = [
         callout: {
           type: 'tip',
           text: {
-            en: 'Clinic Admin can tune any service duration anytime (e.g., 30m → 35m based on actual visit analytics) and all future slot generation updates automatically.',
-            ar: 'يمكن لمدير العيادة تعديل مدة أي علاج في أي وقت بناءً على متوسط الزمن الفعلي، فتتحدث كل المواعيد المستقبلية تلقائياً.'
+            en: 'Clinic Manager can adjust any treatment duration anytime (e.g., 30m → 35m based on actual visit times) and future slot generation adapts instantly.',
+            ar: 'يمكن تعديل مدة أي علاج في أي وقت بناءً على متوسط الزمن الفعلي، فتتحدث كل المواعيد المستقبلية تلقائياً.'
           }
         },
         changes: [
@@ -511,7 +510,7 @@ window.DENTIST_LESSONS = [
         title: { en: 'PostgreSQL btree_gist EXCLUDE Lock (100 Clicks → 1 Winner)', ar: 'قفل PostgreSQL الذري (100 حجز متزامن ← فائز واحد فقط)' },
         body: {
           en: [
-            'The final database enforces <code>EXCLUDE USING gist (doctor_id WITH =, tstzrange(start_time, end_time, \'[)\') WITH &&)</code> inside an ACID transaction.',
+            'The database enforces <code>EXCLUDE USING gist (doctor_id WITH =, tstzrange(start_time, end_time, \'[)\') WITH &&)</code> inside an ACID transaction.',
             'Even if <strong>100 patients click 10:00 AM in the exact same millisecond</strong>, PostgreSQL commits <code>1</code> winner in ~2 ms and bounces <code>99</code> with <code>409 SLOT_ALREADY_TAKEN</code> + next open slot suggestion.'
           ],
           ar: [
@@ -528,7 +527,7 @@ window.DENTIST_LESSONS = [
         },
         changes: [
           { en: '1 exact winner (201 Created) · 99 clean rejects (409)', ar: 'فائز واحد مؤكد (201) · 99 مرفوض بأمان (409)' },
-          { en: 'Independent of browser speed, retries, or multi-server load', ar: 'لا يتأثر بسرعة الإنترنت أو تعدد الخوادم أبداً' }
+          { en: 'Independent of internet speed, retries, or page reloads', ar: 'لا يتأثر بسرعة الإنترنت أو تحديث الصفحة أبداً' }
         ],
         hud: [
           { label: 'CONCURRENT TEST', value: '100 @ 10:00', level: 'good' },
@@ -644,11 +643,11 @@ window.DENTIST_LESSONS = [
         title: { en: 'Separated Architecture: Future Calendar vs Today Live Queue', ar: 'المعمارية المفصولة: التقويم المستقبلي مقابل الطابور الحي لليوم' },
         body: {
           en: [
-            'The final system strictly isolates <strong>Future Appointments (Days 2–30)</strong> from <strong>Today’s Live Queue</strong>.',
+            'The system strictly isolates <strong>Future Appointments (Days 2–30)</strong> from <strong>Today’s Live Queue</strong>.',
             'Only appointments happening today enter the live state machine (<code>booked → arrived → waiting → in_consultation → completed</code>) and connect to the real-time ETA engine.'
           ],
           ar: [
-            'يفصل النظام النهائي بصرامة بين <strong>المواعيد المستقبلية (الأيام 2–30)</strong> وبين <strong>طابور الانتظار الحي لليوم</strong>.',
+            'يفصل النظام بصرامة بين <strong>المواعيد المستقبلية (الأيام 2–30)</strong> وبين <strong>طابور الانتظار الحي لليوم</strong>.',
             'فقط مواعيد اليوم تدخل آلة الحالة الحية وتتصل بمحرك حساب وقت الانتظار والمزامنة اللحظية.'
           ]
         },
@@ -750,11 +749,11 @@ window.DENTIST_LESSONS = [
         title: { en: 'Scoped Realtime Broadcast (6 Recipients, Tiny Delta Signal)', ar: 'بث لحظي موجّه (6 مستلمين فقط بإشعار خفيف)' },
         body: {
           en: [
-            'Supabase Broadcast sends a tiny invalidation signal (<code>{ event: "queue.updated" }</code>) ONLY to 3 scoped rooms: <code>clinic:{id}:queue</code> (Reception/TV), <code>clinic:{id}:doctor:{id}</code> (Dentist), and <code>patient:{id}:status</code> (1 target patient).',
+            'Supabase Broadcast sends a tiny invalidation signal (<code>{ event: "queue.updated" }</code>) ONLY to 3 scoped rooms: <code>clinic:queue</code> (Reception/TV), <code>doctor:karim:room</code> (Dentist), and <code>patient:ali:status</code> (1 target patient).',
             'Never broadcasts full medical rows and never spams the 99 unrelated online patients — keeping Heavy <code>3x</code> usage at <code>135,000 / 2,000,000</code> messages (<code>6.8%</code>)!'
           ],
           ar: [
-            'يرسل Supabase Broadcast إشعاراً خفيفاً فقط إلى 3 قنوات معزولة: قناة الطابور للاستقبال، قناة الطبيب، وقناة المريض المعني فقط.',
+            'يرسل Supabase Broadcast إشعاراً خفيفاً فقط إلى 3 قنوات نظيفة: قناة الطابور للاستقبال، قناة الطبيب، وقناة المريض المعني فقط.',
             'لا يرسل أبداً الملفات الطبية عبر البث ولا يزعج الـ99 مريضاً الآخرين — فيبقى الاستهلاك الكثيف عند <code>6.8%</code> فقط من الحد المجاني!'
           ]
         },
@@ -776,8 +775,8 @@ window.DENTIST_LESSONS = [
         ],
         nodes: [
           { id: 'hub', type: 'prism', x: 185, y: 260, w: 184, h: 72, title: 'Realtime Broadcast', sub: 'event: queue.updated', color: 'green', load: 14 },
-          { id: 'ch1', type: 'laptop', x: 525, y: 155, w: 206, h: 62, title: 'clinic:A:queue', sub: 'Reception + TV (4)', color: 'blue' },
-          { id: 'ch2', type: 'laptop', x: 525, y: 260, w: 206, h: 62, title: 'clinic:A:doc:karim', sub: 'Dentist Chair (1)', color: 'green' },
+          { id: 'ch1', type: 'laptop', x: 525, y: 155, w: 206, h: 62, title: 'clinic:queue', sub: 'Reception + TV (4)', color: 'blue' },
+          { id: 'ch2', type: 'laptop', x: 525, y: 260, w: 206, h: 62, title: 'doctor:karim:room', sub: 'Dentist Chair (1)', color: 'green' },
           { id: 'ch3', type: 'laptop', x: 525, y: 365, w: 206, h: 62, title: 'patient:ali:status', sub: 'Target Patient (1)', color: 'orange' },
           { id: 'rest', type: 'crowd', x: 805, y: 260, w: 162, h: 70, title: '99 Other Users', sub: '0 messages sent', color: 'slab', dim: true }
         ],
@@ -810,8 +809,8 @@ window.DENTIST_LESSONS = [
         callout: {
           type: 'insight',
           text: {
-            en: '105 peak connections leaves 95 free slots (47.5% headroom) on Free pilot, and scales to 500+ on Supabase Pro.',
-            ar: '105 اتصالاً متزامناً يترك 95 اتصالاً احتياطياً في الخطة التجريبية، ويرتفع لـ 500+ على Supabase Pro.'
+            en: '105 peak connections leaves 95 free slots (47.5% headroom) on Free pilot, and scales to 500 on Supabase Pro.',
+            ar: '105 اتصالاً متزامناً يترك 95 اتصالاً احتياطياً في التجربة، ويرتفع لـ 500 على Supabase Pro.'
           }
         },
         changes: [
@@ -850,7 +849,7 @@ window.DENTIST_LESSONS = [
     folderCode: '04',
     folderColor: '#f0e9fa',
     folderName: { en: '04. Patient Memory', ar: '04. ملف المريض' },
-    title: { en: 'Instant Chair Profile, Schema & Keep-Last-3 Retention', ar: 'ملف المريض الفوري، الجداول، وسياسة آخر 3 زيارات' },
+    title: { en: 'Instant Chair Profile, 6-Table Schema & Keep-Last-3', ar: 'ملف المريض الفوري، الجداول الستة، وسياسة آخر 3 زيارات' },
     subtitle: {
       en: 'One-time patient registration, <100ms Dentist Chair recall ("what they have & last time"), permanent lifetime counters, and 85% DB reduction.',
       ar: 'تسجيل لمرة واحدة، عرض فوري للطبيب (<100ms)، عدادات حضور دائمة، وتقليص قاعدة البيانات بنسبة 85%.'
@@ -858,12 +857,12 @@ window.DENTIST_LESSONS = [
     tags: {
       en: [
         { label: 'Core Goal #2', tone: 'mint' },
-        { label: '85% Leaner DB', tone: 'sand' },
+        { label: '6 Clean Tables', tone: 'sand' },
         { label: '4 views', tone: 'violet' }
       ],
       ar: [
         { label: 'الهدف الرئيسي #2', tone: 'mint' },
-        { label: 'قاعدة أخف بـ 85%', tone: 'sand' },
+        { label: '6 جداول نظيفة', tone: 'sand' },
         { label: '4 عروض', tone: 'violet' }
       ]
     },
@@ -872,7 +871,7 @@ window.DENTIST_LESSONS = [
         'Patients enter personal details once; future bookings auto-link profile',
         'Dentist sees Medical Alerts + Lifetime Counters + Last 3 Visits in <100ms',
         'Idempotent stats_finalized trigger updates 5 counters strictly once',
-        'Keep-Last-3 policy cuts old rows 85% (~870 MB) + optional Cold Archive'
+        'Keep-Last-3 policy cuts old rows 85% (~871 MB) + optional Cold Archive'
       ],
       ar: [
         'يسجل المريض بياناته مرة واحدة ولا يعيد كتابتها في أي حجز قادم',
@@ -936,17 +935,17 @@ window.DENTIST_LESSONS = [
         }
       },
       {
-        shortLabel: { en: 'Database Schema', ar: 'جداول PostgreSQL' },
+        shortLabel: { en: '6-Table Schema', ar: 'الجداول الستة' },
         kind: 'database',
-        title: { en: 'Full Production Relational Schema (PostgreSQL)', ar: 'تصميم جداول PostgreSQL الإنتاجي الكامل' },
+        title: { en: 'Clean Single-Clinic Relational Schema (6 Core Tables)', ar: 'مخطط PostgreSQL نظيف لعيادة واحدة (6 جداول أساسية)' },
         body: {
           en: [
-            'Clean normalized schema built on Supabase Postgres best practices: <code>clinics</code> → <code>doctors</code> + <code>doctor_schedules</code> + <code>service_types</code> → <code>patients</code> → <code>appointments</code> → <code>consultations</code>.',
-            'Every table carries <code>clinic_id</code>, uses <code>TIMESTAMPTZ</code>, enforces <code>CHECK (end_time &gt; start_time)</code>, and leads composite indexes with <code>clinic_id</code>.'
+            'Super-clean single-clinic database: <code>doctors</code> + <code>doctor_schedules</code> + <code>service_types</code> + <code>patients</code> + <code>appointments</code> + <code>consultations</code> (plus 1-row <code>clinic_settings</code>).',
+            'Uses <code>TIMESTAMPTZ</code>, <code>CHECK (end_time &gt; start_time)</code>, targeted partial indexes for active queue & completed history, and zero multi-tenant join clutter.'
           ],
           ar: [
-            'مخطط علائقي نظيف وفق أفضل ممارسات PostgreSQL: جدول العيادات ← الأطباء والجداول وأنواع العلاجات ← المرضى ← المواعيد ← الاستشارات.',
-            'كل جدول يحمل <code>clinic_id</code> ويستخدم <code>TIMESTAMPTZ</code> وفهارس مركبة تبدأ بـ <code>clinic_id</code>.'
+            'قاعدة بيانات بسيطة وسريعة مخصصة لعيادتك: <code>doctors</code> + <code>doctor_schedules</code> + <code>service_types</code> + <code>patients</code> + <code>appointments</code> + <code>consultations</code>.',
+            'تستخدم <code>TIMESTAMPTZ</code> وفهارس جزئية دقيقة للطابور النشط وآخر 3 زيارات بدون أي أعمدة تعدد عيادات غير لازمة.'
           ]
         },
         callout: {
@@ -957,24 +956,23 @@ window.DENTIST_LESSONS = [
           }
         },
         changes: [
-          { en: '7 Core Tables + optional encrypted medical_archive', ar: '7 جداول أساسية + جدول أرشيف اختياري مشفر' },
-          { en: 'Composite & partial indexes keep every lookup sub-10ms', ar: 'فهارس مركبة وجزئية تجعل كل استعلام أقل من 10ms' }
+          { en: '6 Core Tables + 1-row clinic_settings (zero tenant bloat)', ar: '6 جداول أساسية + صف إعدادات واحد (بلا تعقيد إضافي)' },
+          { en: 'Targeted partial indexes keep every lookup sub-10ms', ar: 'فهارس جزئية تجعل كل استعلام أقل من 10ms' }
         ],
         hud: [
-          { label: 'CORE TABLES', value: '7 Tables', level: 'good' },
+          { label: 'CORE TABLES', value: '6 Tables', level: 'good' },
           { label: 'TIME TYPE', value: 'TIMESTAMPTZ', level: 'good' },
-          { label: 'INDEX PREFIX', value: 'clinic_id', level: 'good' }
+          { label: 'COMPLEXITY', value: 'Minimal', level: 'good' }
         ],
         nodes: [
-          { id: 'cl', type: 'db', x: 120, y: 260, title: 'clinics', sub: 'Tenant Root + Mode', color: 'purple' },
+          { id: 'cfg', type: 'db', x: 120, y: 260, title: 'clinic_settings', sub: '1 Row · Timezone/Mode', color: 'purple' },
           { id: 'dr', type: 'prism', x: 350, y: 165, w: 174, h: 62, title: 'doctors + schedules', sub: 'Work hours + Services', color: 'yellow' },
           { id: 'pt', type: 'prism', x: 350, y: 355, w: 174, h: 62, title: 'patients', sub: 'Alerts + 5 Counters', color: 'blue' },
           { id: 'ap', type: 'prism', x: 600, y: 260, w: 174, h: 68, title: 'appointments', sub: 'GiST + Future + Last 3', color: 'green' },
           { id: 'co', type: 'prism', x: 820, y: 260, w: 158, h: 68, title: 'consultations', sub: 'Tooth · Diag · Rx', color: 'orange' }
         ],
         links: [
-          { from: 'cl', to: 'dr', style: 'solid' },
-          { from: 'cl', to: 'pt', style: 'solid' },
+          { from: 'cfg', to: 'dr', style: 'dashed' },
           { from: 'dr', to: 'ap', style: 'solid' },
           { from: 'pt', to: 'ap', style: 'solid' },
           { from: 'ap', to: 'co', style: 'solid', label: '1:1' }
@@ -1034,12 +1032,12 @@ window.DENTIST_LESSONS = [
         title: { en: 'Bounded Keep-Last-3 Engine (-85% Rows) + Cold Archive Option', ar: 'محرك الاحتفاظ بآخر 3 زيارات (-85% صفوف) + الأرشيف البارد' },
         body: {
           en: [
-            'A nightly atomic <code>pg_cron</code> job ranks completed consultations with <code>ROW_NUMBER() OVER (PARTITION BY clinic_id, patient_id ORDER BY start_time DESC)</code>. Top 3 + all future bookings stay hot; rows <code>#4+</code> are pruned cleanly (cutting <code>200,000 → 30,000</code> rows = <strong>-85% / ~870 MB saved</strong>).',
-            'Each clinic configures <code>retention_mode</code>: <code>hard_delete_old</code> OR <code>archive_then_prune</code> (copies #4+ to encrypted Cold Archive first for legal medical compliance in Algeria).'
+            'A nightly atomic <code>pg_cron</code> job ranks completed consultations with <code>ROW_NUMBER() OVER (PARTITION BY patient_id ORDER BY start_time DESC)</code>. Top 3 + all future bookings stay hot; rows <code>#4+</code> are pruned cleanly (cutting <code>200,000 → 30,000</code> rows = <strong>-85% / ~871 MB saved</strong>).',
+            '<code>clinic_settings.retention_mode</code> lets your clinic choose <code>hard_delete_old</code> OR <code>archive_then_prune</code> (copies #4+ to encrypted Cold Archive first for legal compliance in Algeria).'
           ],
           ar: [
-            'مهمة ليلية ذرية بـ <code>pg_cron</code> تحتفظ بآخر 3 زيارات مكتملة + كل المواعيد المستقبلية وتنظّف الصفوف الأقدم — لتقلص <code>200,000 ← 30,000</code> صف (توفير <strong>85% / ~870MB</strong>).',
-            'تدعم كل عيادة خيار <code>retention_mode</code>: إما الحذف المباشر للأقدم أو النقل أولاً لأرشيف بارد مشفر لضمان الامتثال لقوانين حفظ الملفات الطبية في الجزائر.'
+            'مهمة ليلية ذرية بـ <code>pg_cron</code> تحتفظ بآخر 3 زيارات مكتملة + كل المواعيد المستقبلية وتنظّف الصفوف الأقدم — لتقلص <code>200,000 ← 30,000</code> صف (توفير <strong>85% / ~871MB</strong>).',
+            'يتيح إعداد <code>retention_mode</code> الاختيار بين الحذف المباشر للأقدم أو النقل أولاً لأرشيف بارد مشفر لضمان الامتثال لقوانين حفظ الملفات الطبية في الجزائر.'
           ]
         },
         callout: {
@@ -1050,7 +1048,7 @@ window.DENTIST_LESSONS = [
           }
         },
         changes: [
-          { en: '85% active historical row reduction (~870 MB at 10k pts × 20 visits)', ar: 'تقليل 85% من الصفوف النشطة (~870MB لـ 10 آلاف مريض × 20 زيارة)' },
+          { en: '85% active historical row reduction (~871 MB at 10k pts × 20 visits)', ar: 'تقليل 85% من الصفوف النشطة (~871MB لـ 10 آلاف مريض × 20 زيارة)' },
           { en: 'Consultations pruned before appointments in 1 atomic TX', ar: 'تنظيف الاستشارات ثم المواعيد في معاملة ذرية واحدة' },
           { en: 'Future bookings & lifetime counters NEVER touched', ar: 'المواعيد المستقبلية والعدادات الدائمة محمية 100%' }
         ],
@@ -1086,42 +1084,42 @@ window.DENTIST_LESSONS = [
   },
 
   /* ========================================================================
-     LAYER 05: HIGH-PERFORMANCE SHIELD, MULTI-TENANT SAAS & SCALING
+     LAYER 05: HIGH-PERFORMANCE SHIELD, CAPACITY & 3-YEAR OPERATIONS
      ======================================================================== */
   {
-    id: 'scale',
+    id: 'operations',
     folderCode: '05',
     folderColor: '#fee6cc',
-    folderName: { en: '05. Performance & Scale', ar: '05. الأداء والتوسع' },
-    title: { en: 'Performance Shield, Multi-Tenant RLS & Capacity Plan', ar: 'درع الأداء، عزل العيادات، وخطة السعة والتوسع' },
+    folderName: { en: '05. Performance & Ops', ar: '05. الأداء والتشغيل' },
+    title: { en: 'Performance Shield, Capacity & 3-Year Clinic Ops', ar: 'درع الأداء، محاكاة التحمّل، وتشغيل العيادة لسنوات' },
     subtitle: {
-      en: 'How the final system stays sub-100ms under busy human traffic, isolates 100+ clinics cleanly, and scales from Pilot ($0) to Pro ($25/mo) to Enterprise.',
-      ar: 'كيف يحافظ النظام على سرعة فائقة تحت الاستخدام المكثف، ويعزل مئات العيادات، ويتوسع من التجربة إلى الإنتاج التجاري.'
+      en: 'How your single dental clinic stays sub-100ms under heavy traffic, passes k6 stress tests, and runs cleanly for years on one $25/mo Pro plan.',
+      ar: 'كيف تحافظ عيادتك على سرعة فائقة تحت الضغط الكثيف، وتجتاز اختبارات k6، وتعمل باستقرار لسنوات على خطة Pro ($25/شهر).'
     },
     tags: {
       en: [
         { label: 'Verified Python Math', tone: 'mint' },
-        { label: '100+ Clinics Ready', tone: 'sand' },
+        { label: 'Pro $25/mo Ready', tone: 'sand' },
         { label: '4 views', tone: 'violet' }
       ],
       ar: [
         { label: 'حسابات Python مؤكدة', tone: 'mint' },
-        { label: 'جاهز لـ +100 عيادة', tone: 'sand' },
+        { label: 'جاهز لـ Pro $25/شهر', tone: 'sand' },
         { label: '4 عروض', tone: 'violet' }
       ]
     },
     learnGoals: {
       en: [
         '4-layer client shield cuts redundant human read traffic by ~70%',
-        'Single PostgreSQL DB + clinic_id RLS isolates 100+ clinics with zero leaks',
+        'k6 stress tests verify 100 concurrent slot clicks + 105 live connections',
         'Verified Python Heavy (3x) numbers fit cleanly inside Supabase Free pilot',
-        'Clear upgrade trigger: Supabase Pro ($25/mo) before live 24/7 commercial launch'
+        'One $25/mo Supabase Pro plan runs your clinic 24/7 with daily backups for years'
       ],
       ar: [
         'درع الواجهة رباعي الطبقات يقلص طلبات القراءة المتكررة بنسبة ~70%',
-        'قاعدة PostgreSQL واحدة بـ clinic_id + RLS تعزل أكثر من 100 عيادة بأمان',
-        'أرقام Python للعمل الكثيف (3x) تؤكد كفاية Free للتجربة والاختبار',
-        'خطة ترقية واضحة إلى Supabase Pro ($25/شهر) قبل الإطلاق التجاري 24/7'
+        'اختبارات k6 تتحقق من 100 حجز متزامن + 105 اتصالات حية قبل الإطلاق',
+        'أرقام Python للعمل الكثيف (3x) تؤكد كفاية Free لفترة التجربة والاختبار',
+        'خطة Supabase Pro ($25/شهر) تشغل عيادتك 24/7 بنسخ احتياطية يومية لسنوات'
       ]
     },
     steps: [
@@ -1131,8 +1129,8 @@ window.DENTIST_LESSONS = [
         title: { en: '4-Layer Client & Sync Performance Shield', ar: 'درع الأداء رباعي الطبقات لمنع الطلبات المهدرة' },
         body: {
           en: [
-            'The final frontend protects PostgreSQL and Bandwidth with 4 active layers: <code>TanStack Query Cache</code> (0 ms tab switches), <code>400ms Search Debounce</code> (1 query per search, not 5), <code>Cursor Pagination</code> (20 KB slices), and <code>Lazy Clinical Details</code>.',
-            'Result: heavy human activity stays at a calm <code>1.2x–1.5x</code> load instead of an uncached <code>5x</code> traffic spike!'
+            'The frontend protects PostgreSQL and Bandwidth with 4 active layers: <code>TanStack Query Cache</code> (0 ms tab switches), <code>400ms Search Debounce</code> (1 query per search, not 5), <code>Cursor Pagination</code> (~20 KB slices), and <code>Lazy Clinical Details</code>.',
+            'Result: busy staff clicking stays at a calm <code>1.2x–1.5x</code> load instead of an uncached <code>5x</code> traffic spike!'
           ],
           ar: [
             'تحمي الواجهة قاعدة البيانات والـ Bandwidth بـ 4 طبقات: <code>TanStack Query Cache</code> (تنقل فوري 0ms)، <code>Debounce 400ms</code> للبحث، <code>Cursor Pagination</code>، والتحميل الكسول للتفاصيل.',
@@ -1157,7 +1155,7 @@ window.DENTIST_LESSONS = [
           { label: 'TRAFFIC CUT', value: '5x -> 1.2x', level: 'good' }
         ],
         nodes: [
-          { id: 'u', type: 'crowd', x: 135, y: 260, w: 172, h: 70, title: 'Busy Staff & Pts', sub: 'Tabs · Search · Queue', color: 'orange' },
+          { id: 'u', type: 'crowd', x: 135, y: 260, w: 172, h: 70, title: 'Clinic Staff & Pts', sub: 'Tabs · Search · Queue', color: 'orange' },
           { id: 'c1', type: 'prism', x: 385, y: 170, w: 196, h: 64, title: 'TanStack Query Cache', sub: '0ms hits · staleTime', color: 'green', load: 20 },
           { id: 'c2', type: 'prism', x: 385, y: 260, w: 196, h: 64, title: '400ms Debounce', sub: '1 search query, not 5', color: 'blue', load: 16 },
           { id: 'c3', type: 'prism', x: 385, y: 350, w: 196, h: 64, title: 'Keyset + Lazy Load', sub: 'Compact ~20KB pages', color: 'yellow', load: 14 },
@@ -1178,58 +1176,53 @@ window.DENTIST_LESSONS = [
         ]
       },
       {
-        shortLabel: { en: 'Multi-Tenant SaaS', ar: 'تعدد العيادات' },
-        kind: 'database',
-        title: { en: 'Multi-Tenant SaaS Isolation & Zero-Rewrite Portability', ar: 'عزل مئات العيادات في قاعدة واحدة مع قابلية النقل مستقبلاً' },
+        shortLabel: { en: 'k6 & Health Monitor', ar: 'اختبار k6 والمراقبة' },
+        kind: 'scale',
+        title: { en: 'Pre-Launch k6 Stress Test & Built-In Clinic Health Monitor', ar: 'اختبار التحمل k6 ومراقبة صحة العيادة قبل الإطلاق' },
         body: {
           en: [
-            'One central PostgreSQL instance serves <code>Clinic A</code>, <code>Clinic B</code>, up to <code>100+ clinics</code> (`150,000+ appointments/month`) with rock-solid tenant isolation via <code>clinic_id</code> + PostgreSQL <code>RLS</code>.',
-            'Every table & index is keyed by <code>clinic_id</code>, so any enterprise dental network can later migrate to its own dedicated DB via <code>WHERE clinic_id = X</code> without rewriting app code!'
+            'Before going live, two automated <code>k6</code> tests validate the clinic end-to-end: (A) <code>100</code> simultaneous clicks on <code>10:00 AM</code> confirming 1 winner / 99 clean 409s, and (B) <code>100</code> online patients + <code>5</code> staff running 15 minutes at <code>p95 &lt; 250 ms</code>.',
+            'Inside Clinic Manager settings, a live Health HUD tracks <code>DB MB</code>, <code>Monthly Egress</code>, <code>Peak Connections</code>, and <code>Last Verified Backup</code>.'
           ],
           ar: [
-            'تخدم قاعدة PostgreSQL واحدة من عيادة واحدة حتى <code>+100 عيادة</code> (150,000+ موعد شهرياً) بعزل صارم عبر <code>clinic_id</code> و<code>RLS</code>.',
-            'وبفضل وجود <code>clinic_id</code> في كل جدول وفهرس، يمكن نقل أي عيادة ضخمة لقاعدة بيانات مستقلة لاحقاً دون إعادة كتابة التطبيق!'
+            'قبل الإطلاق الحقيقي، يثبت اختبارا <code>k6</code> صمود النظام: (أ) 100 نقرة متزامنة على 10:00 تؤكد فائزاً واحداً، و(ب) 100 مريض متصل + 5 موظفين بزمن استجابة أقل من 250ms.',
+            'وتعرض لوحة مدير العيادة يومياً: حجم القاعدة، نقل البيانات، ذروة الاتصالات، وآخر نسخة احتياطية ناجحة.'
           ]
         },
         callout: {
           type: 'insight',
           text: {
-            en: 'Single DB + RLS gives 100x lower hosting cost and 1-command schema migrations across all clinics while maintaining kernel-level privacy.',
-            ar: 'قاعدة واحدة مع RLS توفر تكاليف ضخمة وتجعل تحديثات النظام تتم بأمر واحد لكل العيادات مع أعلى درجات الأمان.'
+            en: 'Measure real traffic, never guess — alerting at 70% quota gives weeks of advance notice before any limit is ever reached.',
+            ar: 'القرارات مبنية على قياس فعلي — التنبيه عند 70% يمنحك أسابيع من الوقت قبل الاقتراب من أي حد.'
           }
         },
         changes: [
-          { en: 'Zero cross-clinic data visibility enforced by PostgreSQL', ar: 'استحالة تداخل بيانات العيادات بفرض من نواة PostgreSQL' },
-          { en: 'Portable architecture: extract huge clinic to own DB anytime', ar: 'قابلية نقل أي عيادة كبيرة لقاعدة مستقلة دون تعديل الكود' }
+          { en: 'Automated k6 100-user race test passes before UI launch', ar: 'اجتياز اختبار k6 لـ 100 مستخدم متزامن قبل الإطلاق' },
+          { en: 'Built-in Clinic Health panel tracks DB, Egress & Backups', ar: 'لوحة مراقبة مدمجة لحجم القاعدة والبيانات والنسخ الاحتياطية' }
         ],
         hud: [
-          { label: 'ISOLATION', value: 'Kernel RLS', level: 'good' },
-          { label: '100 CLINICS', value: '150k+ / mo', level: 'good' },
-          { label: 'PORTABLE', value: 'Zero Rewrite', level: 'good' }
+          { label: 'P95 LATENCY', value: '< 250 ms', level: 'good' },
+          { label: 'RACE TEST', value: '1 / 100 PASS', level: 'good' },
+          { label: 'ALERT RULE', value: '> 70% Quota', level: 'good' }
         ],
         nodes: [
-          { id: 'cA', type: 'prism', x: 155, y: 155, w: 184, h: 62, title: 'Clinic A (Pilot)', sub: 'clinic_id = aaa-111', color: 'green', load: 24 },
-          { id: 'cB', type: 'prism', x: 155, y: 260, w: 184, h: 62, title: 'Clinic B (Ortho)', sub: 'clinic_id = bbb-222', color: 'blue', load: 20 },
-          { id: 'cC', type: 'prism', x: 155, y: 365, w: 184, h: 62, title: 'Clinic C..100', sub: 'clinic_id = ccc-333', color: 'orange', load: 28 },
-          { id: 'db', type: 'db', x: 525, y: 260, title: 'PostgreSQL + RLS', sub: '1 DB · Strict Walls', color: 'purple' },
-          { id: 'sh', type: 'db', x: 805, y: 260, title: 'Dedicated DB', sub: 'Optional Enterprise', color: 'blue', dim: true }
+          { id: 'k6', type: 'crowd', x: 155, y: 260, w: 184, h: 72, title: 'k6 Stress Test', sub: '100 Pts + 5 Staff', color: 'orange' },
+          { id: 'api', type: 'prism', x: 460, y: 260, w: 190, h: 72, title: 'Clinic Backend', sub: 'p95 < 250ms · 0 Errors', color: 'green', load: 38 },
+          { id: 'hud', type: 'laptop', x: 775, y: 260, w: 186, h: 72, title: 'Manager Health HUD', sub: 'DB · Egress · Backups', color: 'blue' }
         ],
         links: [
-          { from: 'cA', to: 'db', style: 'solid', label: 'Tenant A only' },
-          { from: 'cB', to: 'db', style: 'solid', label: 'Tenant B only' },
-          { from: 'cC', to: 'db', style: 'solid', label: 'Tenant C only' },
-          { from: 'db', to: 'sh', style: 'off', label: 'Export clinic_id' }
+          { from: 'k6', to: 'api', style: 'solid', label: 'Simulate peak day' },
+          { from: 'api', to: 'hud', style: 'beat', label: 'Daily telemetry' }
         ],
         packets: [
-          { from: 'cA', to: 'db', kind: 'req', count: 1, speed: 0.44 },
-          { from: 'cB', to: 'db', kind: 'req', count: 1, speed: 0.44 },
-          { from: 'cC', to: 'db', kind: 'req', count: 1, speed: 0.44 }
+          { from: 'k6', to: 'api', kind: 'req', count: 3, speed: 0.48 },
+          { from: 'api', to: 'hud', kind: 'back', count: 2, speed: 0.45 }
         ]
       },
       {
-        shortLabel: { en: 'Capacity Telemetry', ar: 'محاكاة التحمّل' },
+        shortLabel: { en: 'Capacity Math', ar: 'محاكاة التحمّل' },
         kind: 'scale',
-        title: { en: 'Verified Capacity Math (Heavy 3x Load · 1 Pilot Clinic)', ar: 'أرقام التحمّل المؤكدة بـ Python (العمل الكثيف 3x لعيادة واحدة)' },
+        title: { en: 'Verified Capacity Math (Heavy 3x Load · Your Clinic)', ar: 'أرقام التحمّل المؤكدة بـ Python (العمل الكثيف 3x لعيادتك)' },
         body: {
           en: [
             'Verified via <code>simulations/capacity_simulation.py</code> for <code>50</code> treated patients/day, <code>200</code> bookings/day (24/7), <code>5</code> staff (24h open), and <code>100</code> concurrent patients online:',
@@ -1243,13 +1236,13 @@ window.DENTIST_LESSONS = [
         callout: {
           type: 'tip',
           text: {
-            en: 'A built-in Super Admin Usage Dashboard tracks live DB MB, Egress, Realtime messages, and Peak Connections daily — zero surprises.',
-            ar: 'لوحة مراقبة Super Admin تعرض يومياً حجم القاعدة والـ Egress والاتصالات — قرارات مبنية على قياس فعلي.'
+            en: 'Baseline 1x is only 492.6 MB/mo and Normal 1.5x is 738.9 MB/mo — massive margin even before upgrading to Pro’s 250 GB Egress!',
+            ar: 'الاستهلاك الأساسي 492.6MB فقط والعادي 738.9MB شهرياً — هامش أمان هائل مقارنة بـ 250GB في خطة Pro!'
           }
         },
         changes: [
           { en: 'Baseline 1x = 492.6 MB/mo · Normal 1.5x = 738.9 MB/mo', ar: 'الأساسي 1x = 492.6MB · العادي 1.5x = 738.9MB شهرياً' },
-          { en: 'Heavy 3x fits inside Free pilot quotas with wide headroom', ar: 'العمل الكثيف 3x يقع بأريحية داخل حدود التجربة' }
+          { en: 'Heavy 3x fits comfortably inside Free pilot quotas', ar: 'العمل الكثيف 3x يقع بأريحية داخل حدود التجربة' }
         ],
         hud: [
           { label: 'HEAVY OPS/MO', value: '151,200', level: 'good' },
@@ -1258,14 +1251,14 @@ window.DENTIST_LESSONS = [
           { label: 'CONNS PEAK', value: '105 / 200', level: 'good' }
         ],
         nodes: [
-          { id: 'sim', type: 'prism', x: 165, y: 260, w: 186, h: 72, title: 'Pilot Clinic (3x)', sub: '50 pts · 200 bk/day', color: 'yellow', load: 52 },
-          { id: 'k6', type: 'laptop', x: 435, y: 260, w: 184, h: 72, title: 'k6 + Admin HUD', sub: 'Real Load Telemetry', color: 'blue' }
+          { id: 'sim', type: 'prism', x: 165, y: 260, w: 186, h: 72, title: 'Your Clinic (3x)', sub: '50 pts · 200 bk/day', color: 'yellow', load: 52 },
+          { id: 'py', type: 'laptop', x: 435, y: 260, w: 184, h: 72, title: 'Python Simulator', sub: 'Reproducible Math', color: 'blue' }
         ],
         links: [
-          { from: 'sim', to: 'k6', style: 'beat', label: 'Live metrics + k6 test' }
+          { from: 'sim', to: 'py', style: 'beat', label: 'Verified exact ratios' }
         ],
         packets: [
-          { from: 'sim', to: 'k6', kind: 'back', count: 2, speed: 0.45 }
+          { from: 'sim', to: 'py', kind: 'back', count: 2, speed: 0.45 }
         ],
         card: {
           x: 565, y: 125, title: 'HEAVY 3X VS FREE QUOTA',
@@ -1279,44 +1272,44 @@ window.DENTIST_LESSONS = [
         }
       },
       {
-        shortLabel: { en: 'Go-Live Ladder', ar: 'سلم الإطلاق' },
+        shortLabel: { en: '3-Year Launch Plan', ar: 'خطة 3 سنوات' },
         kind: 'scale',
-        title: { en: 'Production Deployment Ladder (Pilot → Pro $25 → 100+ Clinics)', ar: 'خارطة الإطلاق الإنتاجي (تجربة ← Pro $25 ← +100 عيادة)' },
+        title: { en: 'Single-Clinic Go-Live & 3-Year Operations Plan', ar: 'خارطة الإطلاق وتشغيل عيادتك باستقرار لمدة 3 سنوات' },
         body: {
           en: [
-            '<strong>Stage 1 — Dev & Pilot ($0 Free):</strong> Build DB + GiST lock + RLS, pass the 100-user <code>k6</code> stress test, and observe 30 days of real pilot metrics.',
-            '<strong>Stage 2 — Live 24/7 Clinic ($25/mo Pro):</strong> Upgrade BEFORE commercial go-live to eliminate the 7-day idle pause and unlock <strong>8 GB DB, 250 GB Egress, Daily Backups + PITR</strong>. <strong>Stage 3 (100+ Clinics):</strong> Monthly date partitioning & optional dedicated clinic DBs.'
+            '<strong>Stage 1 — Build & Test ($0 Free):</strong> Build the 6-table DB + GiST lock + Role RLS, pass the 100-user <code>k6</code> test, and run a 30-day clinic pilot.',
+            '<strong>Stage 2 — Live 24/7 Clinic ($25/mo Pro):</strong> Upgrade BEFORE daily patient reliance to remove the 7-day idle pause and unlock <strong>8 GB DB, 250 GB Egress, Daily Backups + PITR</strong>. <strong>Stage 3 (Years 2–3):</strong> Keep-Last-3 pruning + optional Cold Archive keep the clinic fast for years on one $25/mo plan!'
           ],
           ar: [
-            '<strong>المرحلة 1 (التطوير والتجربة $0):</strong> بناء القاعدة وقفل GiST واجتياز اختبار <code>k6</code> لـ 100 مستخدم ومراقبة 30 يوماً.',
-            '<strong>المرحلة 2 (التشغيل التجاري Pro $25/شهر):</strong> الترقية قبل الاعتماد اليومي لضمان عدم التوقف 24/7 والنسخ الاحتياطية اليومية + PITR. <strong>المرحلة 3 (+100 عيادة):</strong> تقسيم الجداول شهرياً ونقل العيادات الكبرى عند الحاجة.'
+            '<strong>المرحلة 1 (التطوير والتجربة $0):</strong> بناء الجداول الستة وقفل GiST واجتياز اختبار <code>k6</code> لـ 100 مستخدم وتجربة 30 يوماً.',
+            '<strong>المرحلة 2 (التشغيل اليومي Pro $25/شهر):</strong> الترقية قبل الاعتماد اليومي لإلغاء التوقف بعد 7 أيام خمول وتفعيل <strong>8GB DB ونسخ احتياطية يومية + PITR</strong>. <strong>المرحلة 3 (السنوات 2–3):</strong> سياسة آخر 3 زيارات والأرشفة تحافظ على الأداء لسنوات على نفس خطة $25/شهر!'
           ]
         },
         callout: {
           type: 'warn',
           text: {
-            en: 'Production Rule: Never run a live clinic permanently on Supabase Free (no auto backups & 7-day inactivity pause). Always launch commercial clinics on Pro ($25/mo).',
-            ar: 'قاعدة ذهبية للإنتاج: لا تشغّل عيادة حقيقية بشكل دائم على الخطة المجانية (لا نسخ احتياطية وتوقف بعد 7 أيام خمول) — انطلق تجارياً على Pro.'
+            en: 'Production Rule: Never run a live clinic permanently on Supabase Free (no auto backups & 7-day inactivity pause). Always launch daily clinical operations on Pro ($25/mo).',
+            ar: 'قاعدة ذهبية للإنتاج: لا تشغّل العيادة الحقيقية بشكل دائم على الخطة المجانية (بلا نسخ احتياطية وتوقف بعد 7 أيام خمول) — انطلق فعلياً على Pro.'
           }
         },
         changes: [
           { en: 'Build DB & Atomic Scheduling Engine FIRST (Phase 1)', ar: 'ابدأ ببناء قاعدة البيانات ومحرك المواعيد الذري أولاً' },
           { en: 'Upgrade to Pro ($25/mo) for 24/7 SLA + Daily Backups + PITR', ar: 'الترقية إلى Pro ($25/شهر) تضمن استمرارية 24/7 ونسخاً احتياطية يومية' },
-          { en: 'Scales smoothly from 1 dental clinic to 100+ SaaS subscribers', ar: 'توسع سلس من عيادة واحدة إلى أكثر من 100 عيادة مشتركة' }
+          { en: 'One $25/mo plan comfortably powers your clinic for years', ar: 'خطة واحدة بـ $25/شهر تكفي عيادتك لسنوات طويلة بكل راحة' }
         ],
         hud: [
-          { label: 'STAGE 1 PILOT', value: 'Free $0', level: 'good' },
+          { label: 'STAGE 1 TEST', value: 'Free $0', level: 'good' },
           { label: 'STAGE 2 LIVE', value: 'Pro $25/mo', level: 'good' },
-          { label: 'STAGE 3 SAAS', value: '100+ Clinics', level: 'good' }
+          { label: 'YEARS 2–3', value: '8 GB Headroom', level: 'good' }
         ],
         nodes: [
           { id: 'st1', type: 'prism', x: 155, y: 315, w: 196, h: 72, title: '1. Pilot ($0 Free)', sub: 'Build + k6 100-User Test', color: 'green', load: 26 },
           { id: 'st2', type: 'prism', x: 460, y: 255, w: 204, h: 76, title: '2. Live ($25/mo Pro)', sub: '24/7 · Daily Backups · PITR', color: 'yellow', load: 34 },
-          { id: 'st3', type: 'db', x: 775, y: 195, title: '3. 100+ Clinics', sub: 'Partitioning + Dedicated DB', color: 'purple' }
+          { id: 'st3', type: 'db', x: 775, y: 195, title: '3. Years 2–3 Ops', sub: 'Keep-Last-3 + Cold Archive', color: 'purple' }
         ],
         links: [
-          { from: 'st1', to: 'st2', style: 'solid', label: 'Before Commercial Launch' },
-          { from: 'st2', to: 'st3', style: 'beat', label: 'Scale With Zero Rewrite' }
+          { from: 'st1', to: 'st2', style: 'solid', label: 'Before Clinic Go-Live' },
+          { from: 'st2', to: 'st3', style: 'beat', label: 'Steady $25/mo Ops' }
         ],
         packets: [
           { from: 'st1', to: 'st2', kind: 'back', count: 2, speed: 0.44 },

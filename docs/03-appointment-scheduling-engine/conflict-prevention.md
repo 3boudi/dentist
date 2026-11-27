@@ -72,7 +72,6 @@ Wrapping validation + insert + counter increment inside a single PostgreSQL RPC 
 
 ```sql
 CREATE OR REPLACE FUNCTION book_appointment(
-  p_clinic_id UUID,
   p_doctor_id UUID,
   p_patient_id UUID,
   p_service_type_id UUID,
@@ -90,7 +89,6 @@ BEGIN
   SELECT duration_minutes INTO v_duration_min
   FROM service_types
   WHERE id = p_service_type_id
-    AND clinic_id = p_clinic_id
     AND is_active = TRUE;
 
   IF v_duration_min IS NULL THEN
@@ -104,11 +102,11 @@ BEGIN
 
   -- 3. Atomic insert: PostgreSQL EXCLUDE constraint rejects any overlap (SQLSTATE 23P01)
   INSERT INTO appointments (
-    clinic_id, doctor_id, patient_id, service_type_id,
+    doctor_id, patient_id, service_type_id,
     start_time, end_time, status
   )
   VALUES (
-    p_clinic_id, p_doctor_id, p_patient_id, p_service_type_id,
+    p_doctor_id, p_patient_id, p_service_type_id,
     p_start_time, v_end_time, 'booked'
   )
   RETURNING id INTO v_appointment_id;
@@ -116,7 +114,7 @@ BEGIN
   -- 4. Increment patient's lifetime total_bookings atomically
   UPDATE patients
   SET total_bookings = total_bookings + 1
-  WHERE id = p_patient_id AND clinic_id = p_clinic_id;
+  WHERE id = p_patient_id;
 
   RETURN v_appointment_id;
 EXCEPTION

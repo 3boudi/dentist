@@ -20,8 +20,8 @@ Traditional dental clinics lose hours every day to two core operational problems
 | **2** | **Missing Patient Clinical Memory** | When a patient sits in the chair, the dentist wastes time asking *"What allergies do you have? What tooth did we treat last time?"* and patients repeat personal info on every booking. | **Instant Chair Profile + Last-3-Visits Memory:** Patients register once. The second they sit in the chair, the dentist sees **medical alerts**, **lifetime reliability stats** (attended, consulted, absent, cancelled), and their **last 3 completed visits & treatments** in under `100 ms` — while keeping the database ~85% lighter over time. |
 
 > [!TIP]
-> **Want to see the system animate step-by-step like [`designedtoscale.app`](https://designedtoscale.app/)?**
-> Open [`interactive-guide/index.html`](interactive-guide/index.html) locally (or enable GitHub Pages on this repository) for **5 interactive animated lessons** with live KPIs, packet animations, Light/Dark themes, and **English / العربية** support!
+> **Want to explore the final finished system visually like [`designedtoscale.app`](https://designedtoscale.app/)?**
+> Open [`interactive-guide/index.html`](interactive-guide/index.html) locally (or enable GitHub Pages on this repository) to inspect the **complete production architecture across 5 interactive layers (20 live views)** with animated flows, Light/Dark themes, and **English / العربية** support!
 
 ---
 
@@ -100,7 +100,7 @@ dentist/
 ├── README.md                                  # You are here — master visual hub
 ├── assets/diagrams/                           # 6 custom Designed-to-Scale SVG architecture diagrams
 ├── docs/                                      # 7 modular, separated documentation chapters
-├── interactive-guide/                         # 5-lesson interactive animated architecture explorer (EN / AR, Light / Dark)
+├── interactive-guide/                         # Final full-system interactive architecture explorer (5 layers, 20 views, EN/AR)
 └── simulations/capacity_simulation.py         # Reproducible Python capacity & retention calculator
 ```
 

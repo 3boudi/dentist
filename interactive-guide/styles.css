@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Dentist Clinic Smart Management System — Designed-to-Scale Design Tokens
-   Faithful warm archival paper + warm espresso dark mode + tactile ink lines
+   Dentist Clinic · Final System Architecture Explorer
+   Warm archival paper + warm espresso dark mode + tactile neo-brutalist UI
    ========================================================================== */
 
 :root {
@@ -42,6 +42,7 @@
   --blush-border: #ebbcb3;
   --blue-soft: #dfebf9;
   --orange-soft: #fee6cc;
+  --zone-bg: rgba(244, 235, 224, 0.58);
 
   --node-green-1: #e2f2d7;
   --node-green-2: #c5e3b4;
@@ -104,6 +105,7 @@
   --blush-border: #78423d;
   --blue-soft: #2d4057;
   --orange-soft: #573f28;
+  --zone-bg: rgba(48, 43, 37, 0.45);
 
   --node-green-1: #486436;
   --node-green-2: #334827;
@@ -140,7 +142,7 @@ html[dir="rtl"] body {
   font-size: 14px;
 }
 
-/* Prevent non-zero letter-spacing from breaking Arabic cursive joining */
+/* Preserve cursive Arabic joining — zero letter-spacing in RTL */
 html[dir="rtl"] *,
 html[dir="rtl"] .eyebrow,
 html[dir="rtl"] .brand__title,
@@ -152,7 +154,6 @@ html[dir="rtl"] .callout__label {
   text-transform: none;
 }
 
-/* Keep fractional counters (e.g. 27 / 30) left-to-right even in RTL */
 .tabular {
   font-variant-numeric: tabular-nums;
   direction: ltr;
@@ -197,10 +198,11 @@ html[dir="rtl"] .callout__label {
   font-weight: 800;
   letter-spacing: -0.03em;
 }
+html[dir="rtl"] .brand__title { font-family: var(--font-ar); font-size: 16px; }
 .brand__title mark {
   background: var(--green);
   color: var(--ink);
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 5px;
   border: 1.2px solid var(--ink);
 }
@@ -297,9 +299,9 @@ html[dir="rtl"] .callout__label {
 /* ==================== 3-COLUMN WORKBENCH ==================== */
 .workbench {
   display: grid;
-  grid-template-columns: 248px minmax(0, 1fr) 360px;
+  grid-template-columns: 244px minmax(0, 1fr) 356px;
   gap: 16px;
-  max-width: 1580px;
+  max-width: 1600px;
   margin: 0 auto;
   padding: 16px;
   align-items: start;
@@ -339,8 +341,8 @@ html[dir="rtl"] .callout__label {
   font-weight: 700;
 }
 .mod-folder {
-  width: 22px;
-  height: 18px;
+  width: 24px;
+  height: 19px;
   border-radius: 4px;
   border: 1.3px solid var(--ink);
   flex-shrink: 0;
@@ -352,12 +354,7 @@ html[dir="rtl"] .callout__label {
   font-weight: 800;
 }
 .mod-btn__meta { flex: 1; min-width: 0; }
-.mod-btn__title {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.25;
-}
+.mod-btn__title { display: block; font-size: 12px; font-weight: 700; line-height: 1.25; }
 .mod-btn__sub {
   display: block;
   font-family: var(--font-mono);
@@ -450,7 +447,7 @@ html[dir="rtl"] .callout__label {
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1.22;
 }
 .lesson-subtitle {
   margin: 5px 0 0;
@@ -483,7 +480,7 @@ html[dir="rtl"] .callout__label {
 .stage {
   position: relative;
   background: var(--stage-bg);
-  min-height: 455px;
+  min-height: 495px;
   overflow: hidden;
   border-bottom: 1.4px solid var(--line);
 }
@@ -492,8 +489,8 @@ html[dir="rtl"] .callout__label {
   display: block;
   width: 100%;
   height: auto;
-  min-height: 440px;
-  direction: ltr; /* Always keep architecture diagrams LTR even in Arabic RTL mode */
+  min-height: 485px;
+  direction: ltr;
 }
 
 .grid-line { stroke: var(--grid-stroke); }
@@ -518,7 +515,7 @@ html[dir="rtl"] .callout__label {
   border-radius: 8px;
   padding: 5px 10px 5px 13px;
   box-shadow: var(--pop-shadow);
-  min-width: 102px;
+  min-width: 104px;
   overflow: hidden;
   animation: chipPop 0.22s ease;
 }
@@ -529,7 +526,7 @@ html[dir="rtl"] .callout__label {
   top: 0;
   bottom: 0;
   width: 4.5px;
-  background: var(--muted);
+  background: var(--good);
 }
 .hud-chip[data-level="good"]::before { background: var(--good); }
 .hud-chip[data-level="warn"]::before { background: var(--warn); }
@@ -546,7 +543,7 @@ html[dir="rtl"] .callout__label {
 .hud-chip__val {
   display: block;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -610,33 +607,46 @@ html[dir="rtl"] .callout__label {
 }
 .legend-dot--sq { border-radius: 2px; }
 
-/* SVG Entity & Link Classes */
-.link--solid { stroke: var(--ink); stroke-width: 1.9; fill: none; }
-.link--dashed { stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 5, 4.5; fill: none; }
+/* SVG Entity, Zone & Link Classes */
+.zone-box {
+  fill: var(--zone-bg);
+  stroke: var(--line-strong);
+  stroke-width: 1.3;
+  stroke-dasharray: 5, 4;
+}
+.zone-lbl {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  fill: var(--muted);
+}
+.link--solid { stroke: var(--ink); stroke-width: 1.8; fill: none; }
+.link--dashed { stroke: var(--ink); stroke-width: 1.7; stroke-dasharray: 5, 4.5; fill: none; }
 .link--off { stroke: #9c9487; stroke-width: 1.5; stroke-dasharray: 4, 5; fill: none; opacity: 0.7; }
-.link--beat { stroke: #3fa456; stroke-width: 2.2; stroke-dasharray: 2, 5.5; stroke-linecap: round; fill: none; }
-.link--cut { stroke: #c0392b; stroke-width: 2.1; stroke-dasharray: 6, 5; fill: none; }
+.link--beat { stroke: #3fa456; stroke-width: 2.1; stroke-dasharray: 2.2, 5.2; stroke-linecap: round; fill: none; }
+.link--cut { stroke: #c0392b; stroke-width: 2; stroke-dasharray: 6, 5; fill: none; }
 
 .svg-text-title {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
   fill: var(--ink);
 }
 .svg-text-sub {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 600;
   fill: var(--ink-2);
 }
 .svg-pill-text {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 700;
   fill: var(--ink);
 }
 
-/* ==================== HORIZONTAL TIMELINE STEPPER ==================== */
+/* ==================== BOTTOM VIEW SELECTOR (4 VIEWS) ==================== */
 .stepper-wrap {
   padding: 13px 18px 16px;
   background: var(--sheet);
@@ -658,58 +668,53 @@ html[dir="rtl"] .callout__label {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 6px;
-  position: relative;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
 }
 .step-dot-btn {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
   width: 100%;
-  background: transparent;
-  border: none;
-  padding: 2px;
+  background: var(--card);
+  border: 1.3px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 7px 10px;
   cursor: pointer;
   color: var(--ink);
   font-family: inherit;
-  position: relative;
+  text-align: start;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.step-dot-btn:hover { border-color: var(--ink); }
+.step-dot-btn.is-done { background: var(--green-soft); border-color: var(--green-border); }
+.step-dot-btn.is-current {
+  background: var(--green);
+  border: 1.5px solid var(--ink);
+  box-shadow: var(--pop-shadow);
+  transform: translateY(-1px);
 }
 .step-circle {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: var(--card-2);
-  border: 1.4px solid var(--line-strong);
+  border: 1.3px solid var(--ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
-  transition: transform 0.14s ease, background 0.14s ease;
-}
-.step-dot-btn.is-done .step-circle {
-  background: var(--green-soft);
-  border-color: var(--ink);
-}
-.step-dot-btn.is-current .step-circle {
-  background: var(--green);
-  border: 1.6px solid var(--ink);
-  box-shadow: var(--pop-shadow);
-  transform: scale(1.1);
+  flex-shrink: 0;
 }
 .step-lbl {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  color: var(--muted);
-  text-align: center;
   line-height: 1.2;
 }
-.step-dot-btn.is-current .step-lbl { color: var(--ink); }
 
-/* ==================== RIGHT NARRATIVE RAIL ==================== */
+/* ==================== RIGHT SPEC & GOALS RAIL ==================== */
 .rail {
   position: sticky;
   top: 66px;
@@ -741,10 +746,11 @@ html[dir="rtl"] .callout__label {
   border-radius: 6px;
   border: 1.2px solid var(--ink);
 }
-.stage-pill--problem { background: var(--blush-tile); color: var(--bad-ink); }
-.stage-pill--technique { background: var(--blue-soft); color: var(--ink); }
-.stage-pill--insight { background: var(--violet); color: var(--ink); }
-.stage-pill--recap { background: var(--ink); color: var(--paper); }
+.stage-pill--system { background: var(--green); color: var(--ink); }
+.stage-pill--flow { background: var(--blue-soft); color: var(--ink); }
+.stage-pill--database { background: var(--violet); color: var(--ink); }
+.stage-pill--sync { background: var(--sand); color: var(--ink); }
+.stage-pill--scale { background: var(--ink); color: var(--paper); }
 
 .step-card__title {
   margin: 0 0 10px;
@@ -815,7 +821,7 @@ html[dir="rtl"] .step-card__body p { font-size: 13.5px; }
   line-height: 1.48;
 }
 
-/* WHAT CHANGED Diff List */
+/* SYSTEM GUARANTEES List */
 .changes {
   border-top: 1.2px solid var(--line);
   padding-top: 10px;
@@ -841,18 +847,17 @@ html[dir="rtl"] .step-card__body p { font-size: 13.5px; }
   height: 18px;
   border-radius: 5px;
   border: 1.2px solid var(--ink);
+  background: var(--green);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
   flex-shrink: 0;
 }
-.change-badge--add { background: var(--green); }
-.change-badge--mod { background: var(--sand); }
 
-/* Step Footer Nav */
+/* Footer Nav */
 .step-nav {
   display: flex;
   gap: 8px;
@@ -868,10 +873,7 @@ html[dir="rtl"] .step-card__body p { font-size: 13.5px; }
   border: 1.5px solid var(--ink);
   transition: transform 0.1s ease;
 }
-.nav-btn--back {
-  background: var(--card);
-  color: var(--ink);
-}
+.nav-btn--back { background: var(--card); color: var(--ink); }
 .nav-btn--back:disabled { opacity: 0.45; cursor: not-allowed; }
 .nav-btn--next {
   flex: 1;
@@ -899,7 +901,7 @@ html[dir="rtl"] .step-card__body p { font-size: 13.5px; }
   font-size: 9.5px;
 }
 
-/* YOU'LL LEARN Card */
+/* GOALS SOLVED Card */
 .learn-list {
   list-style: none;
   margin: 9px 0 0;
@@ -913,16 +915,15 @@ html[dir="rtl"] .step-card__body p { font-size: 13.5px; }
   align-items: flex-start;
   gap: 8px;
   font-size: 11.8px;
-  color: var(--muted);
-  transition: color 0.18s ease;
+  color: var(--ink);
 }
-.learn-item.is-checked { color: var(--ink); }
 .learn-box {
   width: 17px;
   height: 17px;
   border-radius: 5px;
-  border: 1.3px solid var(--line-strong);
-  background: var(--card);
+  border: 1.3px solid var(--ink);
+  background: var(--good);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -931,14 +932,9 @@ html[dir="rtl"] .step-card__body p { font-size: 13.5px; }
   flex-shrink: 0;
   margin-top: 1px;
 }
-.learn-item.is-checked .learn-box {
-  background: var(--good);
-  border-color: var(--ink);
-  color: #ffffff;
-}
 
 /* ==================== RESPONSIVE ==================== */
-@media (max-width: 1220px) {
+@media (max-width: 1240px) {
   .workbench { grid-template-columns: 220px minmax(0, 1fr); }
   .rail { grid-column: 1 / -1; position: static; display: grid; grid-template-columns: 1.4fr 1fr; }
 }
@@ -947,7 +943,7 @@ html[dir="rtl"] .step-card__body p { font-size: 13.5px; }
   .workbench { grid-template-columns: 1fr; }
   .sidebar { position: static; }
   .rail { grid-template-columns: 1fr; }
-  .stepper { grid-template-columns: repeat(3, 1fr); row-gap: 10px; }
+  .stepper { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

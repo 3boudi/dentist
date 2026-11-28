@@ -1,691 +1,594 @@
 /* ==========================================================================
-   Dentist Clinic — Complete Single-Canvas Master Blueprint Data
-   ALL 20 architectural units, 5 zones, exact links, SQL/channels/tools,
-   and 6 live interactive scenarios in ONE single unified diagram.
+   Solo Dentist Clinic — Illustrated 2.5D System Design Master Blueprint Data
+   Spacious 1920 x 1040 canvas · 14 authentic 2.5D hardware/software symbols
+   across 5 airy lanes · Explicit port-to-port links · 6 live clinical/HW
+   scenarios · Rich EN/AR Click-to-Inspect SQL & Fixed Hardware specs.
    ========================================================================== */
 
 window.ClinicBlueprint = {
+  VIEWBOX: { w: 1920, h: 1040 },
+
   UI: {
     en: {
-      brand: 'Dentist Clinic · <mark>One Master System</mark>',
+      brand: 'Solo Dentist Clinic · <mark>Real System Design</mark>',
       langBtn: 'العربية',
       resetBtn: 'Reset',
-      controlsHead: 'CAPACITY & SYSTEM CONTROLS',
-      scenariosHead: 'LIVE SYSTEM SCENARIOS',
-      planLbl: 'HOSTING PLAN',
-      slidersHead: 'WORKLOAD & CAPACITY',
-      togglesHead: 'ARCHITECTURE SWITCHES',
-      limitsHead: 'LIVE LIMITS & HEALTH',
-      advisorHead: 'WHAT BREAKS & WHAT TO CHANGE',
+      controlsToggle: 'Controls',
+      rightToggle: 'Limits & Inspector',
+      focusOn: 'Focus Canvas',
+      focusOff: 'Exit Focus',
+      controlsHead: 'SOLO CLINIC & HARDWARE CONTROLS',
+      scenariosHead: 'LIVE CLINICAL & HARDWARE SCENARIOS',
+      hwBudgetLbl: 'FIXED SERVER HARDWARE BUDGET ($0)',
+      clinicStateLbl: 'CLINIC EMERGENCY SWITCH',
+      stateActive: '✅ ACTIVE · Accepting Requests',
+      stateFrozen: '🚨 EMERGENCY FROZEN · Priority Hold',
+      slidersHead: 'SOLO DENTIST WORKLOAD',
+      togglesHead: 'OPTIMIZATION & RETENTION SWITCHES',
+      limitsHead: 'FIXED HARDWARE TELEMETRY',
+      advisorHead: 'LIMITS & $0 ENGINEERING FIXES',
       inspectorHead: 'CLICKED UNIT DEEP INSPECTOR',
-      inspectorHint: 'Click any of the 20 units on the diagram to inspect its exact tools, SQL, metrics & limits.',
-      allHealthy: 'ALL SYSTEM LIMITS HEALTHY',
-      warnLimits: 'WARNING: APPROACHING LIMITS',
-      badLimits: 'BOTTLENECK DETECTED — ACTION REQUIRED',
-      noFixesNeeded: 'Everything is running inside safe thresholds! Try raising capacity sliders or triggering "Stress / Break Limits" to explore system boundaries.',
+      allHealthy: 'ALL FIXED HARDWARE LIMITS HEALTHY',
+      warnLimits: 'WARNING: APPROACHING HARDWARE CEILING',
+      badLimits: 'LIMIT / FREEZE ALERT — ACTION AVAILABLE',
+      noFixesNeeded: 'Every fixed hardware resource (500 MB Disk, 500 MB RAM, 5 GB Bandwidth, 1 GB Vault, 200 Sockets, 2M Msgs) is comfortably green! Try Emergency Freeze, EWMA Learning, or Hardware Limit Stress.',
       replay: 'Replay',
       pause: 'Pause',
       play: 'Play',
       fit: 'Fit',
-      expand: 'Expand',
-      collapse: 'Panels',
-      stageHint: 'Click any of the 20 units to inspect · Scroll to zoom · Drag to pan · Press F to expand',
+      stageHint: 'Click any illustrated unit to inspect SQL & limits · Scroll to zoom · Drag to pan · Keys: C Controls · I Limits · F Focus',
       docsLink: '← Markdown Docs',
       hud: {
-        chair: 'CHAIR LOAD',
-        db: 'DB YR 1→3',
-        egress: 'EGRESS/MO',
+        chair: 'CHAIR CAP',
+        disk: 'DB DISK',
+        bw: 'BANDWIDTH',
+        socks: 'SOCKETS',
         rt: 'RT MSGS',
-        conns: 'CONNS',
-        storage: 'STORAGE'
+        vault: 'VAULT'
       },
       labels: {
-        treatedPerDay: 'Treated Patients / Day',
-        bookingsPerDay: '24/7 Bookings / Day',
-        onlinePatients: 'Online Patients (Peak)',
-        staffOnline: 'Clinic Staff Screens (24h)',
-        workHours: 'Work Day Hours',
-        doctors: 'Dentists / Chairs',
-        patientBase: 'Patient Base (Retention)',
+        maxPatientsPerDay: 'Daily Patient Cap (1 Chair)',
+        bookingsPerDay: '24/7 Booking Requests / Day',
+        onlinePatients: 'Online Browsers (Peak)',
+        workHours: 'Solo Dentist Work Hours',
+        learnedDurationMin: 'EWMA Learned Avg Duration',
+        patientBase: 'Patient Base (Keep-Last-3)',
         trafficMode: 'Human Interaction Load',
-        cacheShield: 'TanStack Cache + 400ms Debounce',
+        cacheShield: 'RAM Cache + 400ms Debounce',
         realtimeScope: 'Realtime Broadcast Scope',
+        socketPolicy: 'WebSocket Connection Policy',
         retention: 'Visit Retention Policy',
-        filesMode: 'Medical Files / X-Rays'
+        filesMode: 'Medical Files / Dental X-Rays',
+        zeroCostOps: '$0 Keep-Alive Ping + pg_dump'
       },
       opts: {
         normal: 'Normal (1.5x)',
-        heavy: 'Heavy (3.0x)',
-        on: 'ON (Protected)',
-        off: 'OFF (5x Storm!)',
-        scoped: 'Scoped (Staff+1)',
-        global: 'Global (All Online!)',
-        keep3_archive: 'Last 3 + Cold Archive',
-        keep3_delete: 'Last 3 + Hard Delete',
-        keep_all: 'Keep ALL History',
-        none: 'Text Only (0 KB)',
-        docs: 'PDFs (200 KB/visit)',
-        xrays: 'X-Rays (2 MB/visit)'
+        heavy: 'Heavy Safety Margin (3.0x)',
+        on: 'ON (-70% Reads)',
+        off: 'OFF (5x Query Storm!)',
+        scoped: 'Scoped (Dentist+Desk+1 Pt)',
+        global: 'Global (All Browsers!)',
+        today_only: 'Today Queue Only (Low Sockets)',
+        all_browsers: 'All 24/7 Browsers (High!)',
+        keep3_archive: 'Keep Last 3 + Cold Archive',
+        keep3_delete: 'Keep Last 3 + Hard Delete',
+        keep_all: 'Keep ALL History (Bloats DB!)',
+        none: 'Text Only · 0 KB (Offline X-Rays)',
+        compressed: 'Compressed Notes · 100 KB',
+        xrays: 'Raw Dental X-Rays · 2 MB!',
+        ops_on: 'ON (No 7d Sleep + Nightly Backup)',
+        ops_off: 'OFF (7d Pause Risk + 0 Backups!)'
       },
       legend: {
-        req: 'API request',
-        back: 'live push / reply',
-        write: 'atomic DB write',
-        kill: 'blocked (409) / overload'
+        req: 'booking / query',
+        back: 'approve / live push',
+        write: 'atomic SQL / EWMA',
+        swap: 'counter-offer / shift',
+        kill: 'blocked (409 / freeze)'
       }
     },
     ar: {
-      brand: 'نظام عيادة الأسنان · <mark>المخطط الشامل الواحد</mark>',
+      brand: 'عيادة طبيب الأسنان الواحد · <mark>تصميم النظام الحي</mark>',
       langBtn: 'English',
       resetBtn: 'إعادة ضبط',
-      controlsHead: 'التحكم في السعة وإعدادات النظام',
-      scenariosHead: 'الحالات الحية للنظام (اختبر أي حالة)',
-      planLbl: 'خطة الاستضافة',
-      slidersHead: 'حجم العمل والسعة (غيّر لترى الحدود)',
-      togglesHead: 'مفاتيح المعمارية والأدوات',
-      limitsHead: 'القياسات الحية وحدود النظام',
-      advisorHead: 'ماذا ينهار؟ وماذا تغيّر بالضبط؟',
+      controlsToggle: 'التحكم',
+      rightToggle: 'الحدود والتفاصيل',
+      focusOn: 'تركيز الرسم',
+      focusOff: 'إنهاء التركيز',
+      controlsHead: 'تحكم العيادة وحدود الخادم الثابت',
+      scenariosHead: 'السيناريوهات الحية للعيادة والعتاد',
+      hwBudgetLbl: 'حدود عتاد الخادم الثابت ($0)',
+      clinicStateLbl: 'مفتاح طوارئ العيادة',
+      stateActive: '✅ مفتوحة · تستقبل الطلبات',
+      stateFrozen: '🚨 مجمّدة للطوارئ · حفظ الأولوية',
+      slidersHead: 'حجم عمل الطبيب الواحد',
+      togglesHead: 'مفاتيح التحسين والأداء ($0)',
+      limitsHead: 'القياسات الحية لحدود العتاد',
+      advisorHead: 'الحدود الفيزيائية وحلول التحسين ($0)',
       inspectorHead: 'تفاصيل الوحدة المختارة من الرسم',
-      inspectorHint: 'اضغط على أي وحدة من الـ 20 وحدة داخل الرسم لمعرفة أدواتها الدقيقة وجداولها وحدودها.',
-      allHealthy: 'النظام يعمل بأمان كامل ضمن كل الحدود',
-      warnLimits: 'تحذير: الاقتراب من حدود بعض الموارد',
-      badLimits: 'اختناق مكتشف — يلزم تعديل فوري!',
-      noFixesNeeded: 'كل قياسات النظام خضراء ومستقرة! جرّب رفع شرائط السعة أو تفعيل "اختبار كسر الحدود" لترى أين يختنق النظام وماذا تغيّر.',
+      allHealthy: 'جميع موارد الخادم الثابت آمنة وخضراء',
+      warnLimits: 'تحذير: الاقتراب من سقف بعض الموارد',
+      badLimits: 'تنبيه اختناق أو تجميد — يوجد إجراء متاح!',
+      noFixesNeeded: 'كل حدود الخادم الثابت (قرص 500MB، ذاكرة 500MB، نقل 5GB، ملفات 1GB، 200 اتصال، 2M رسالة) خضراء وآمنة! جرّب سيناريو الطوارئ أو تعلم المدة EWMA أو اختبار الضغط.',
       replay: 'إعادة',
       pause: 'إيقاف',
       play: 'تشغيل',
       fit: 'ملاءمة',
-      expand: 'ملء العرض',
-      collapse: 'إظهار القوائم',
-      stageHint: 'اضغط على أي وحدة من الـ 20 للتفاصيل · عجلة الفأرة للتكبير · اسحب للتحريك · اضغط F للتوسيع',
+      stageHint: 'اضغط على أي وحدة مرسومة لقراءة الـ SQL والحدود · عجلة الفأرة للتكبير · اسحب للتحريك · المفاتيح: C للتحكم · I للحدود · F للتركيز',
       docsLink: 'ملفات التوثيق الكاملة →',
       hud: {
-        chair: 'ضغط الكرسي',
-        db: 'القاعدة 1→3س',
-        egress: 'النقل/شهر',
-        rt: 'رسائل البث',
-        conns: 'الاتصالات',
-        storage: 'التخزين'
+        chair: 'سقف الكرسي',
+        disk: 'القرص',
+        bw: 'النقل/شهر',
+        socks: 'الاتصالات',
+        rt: 'البث/شهر',
+        vault: 'الملفات'
       },
       labels: {
-        treatedPerDay: 'المرضى المعالجون يومياً',
-        bookingsPerDay: 'الحجوزات اليومية (24/7)',
-        onlinePatients: 'المرضى المتصلون بالتزامن',
-        staffOnline: 'شاشات العيادة (مفتوحة 24س)',
-        workHours: 'ساعات العمل اليومية',
-        doctors: 'عدد الأطباء / الكراسي',
-        patientBase: 'قاعدة المرضى (لحساب التوفير)',
-        trafficMode: 'كثافة التفاعل البشري',
-        cacheShield: 'درع الكاش + تأخير البحث 400ms',
+        maxPatientsPerDay: 'السقف اليومي للمرضى (كرسي واحد)',
+        bookingsPerDay: 'طلبات الحجز اليومية (24/7)',
+        onlinePatients: 'المتصفحون المتصلون بالتزامن',
+        workHours: 'ساعات عمل الطبيب يومياً',
+        learnedDurationMin: 'متوسط مدة العلاج المتعلَّم (EWMA)',
+        patientBase: 'قاعدة المرضى (لحساب آخر 3)',
+        trafficMode: 'هامش كثافة التفاعل البشري',
+        cacheShield: 'كاش الذاكرة + تأخير 400ms',
         realtimeScope: 'نطاق البث اللحظي Realtime',
-        retention: 'سياسة حفظ السجلات الطبية',
-        filesMode: 'الملفات والصور (أشعة الأسنان)'
+        socketPolicy: 'سياسة اتصالات WebSocket',
+        retention: 'سياسة الاحتفاظ بالسجلات',
+        filesMode: 'الملفات والصور (أشعة الأسنان)',
+        zeroCostOps: 'مهام $0: منع السبات + نسخ pg_dump'
       },
       opts: {
         normal: 'عادي (1.5x)',
-        heavy: 'كثيف (3.0x)',
-        on: 'مفعّل (محمي)',
-        off: 'معطّل (ضغط 5x!)',
-        scoped: 'موجّه (الطاقم + 1)',
-        global: 'عام (كل المتصلين!)',
-        keep3_archive: 'آخر 3 + أرشيف مشفر',
+        heavy: 'هامش أمان عالٍ (3.0x)',
+        on: 'مفعّل (خفض القراءة 70%)',
+        off: 'معطّل (عاصفة طلبات 5x!)',
+        scoped: 'موجّه (الطبيب + الاستقبال + 1)',
+        global: 'عام (لكل المتصفحين!)',
+        today_only: 'مرضى اليوم فقط (اتصالات قليلة)',
+        all_browsers: 'كل المتصفحين 24/7 (استهلاك عالٍ!)',
+        keep3_archive: 'آخر 3 + أرشيف مضغوط',
         keep3_delete: 'آخر 3 + حذف نهائي',
-        keep_all: 'حفظ الكل بلا حذف',
-        none: 'نصوص فقط (0 KB)',
-        docs: 'وثائق PDF (200KB)',
-        xrays: 'أشعة أسنان (2MB)'
+        keep_all: 'حفظ الكل (يملأ قرص 500MB!)',
+        none: 'نصوص فقط · 0KB (الأشعة محلياً)',
+        compressed: 'وثائق مضغوطة · 100KB',
+        xrays: 'أشعة أسنان خام · 2MB!',
+        ops_on: 'مفعّل (Ping يومي + نسخ مشفر)',
+        ops_off: 'معطّل (خطر سبات 7 أيام وبلا نسخ!)'
       },
       legend: {
-        req: 'طلب API',
-        back: 'رد / بث لحظي',
-        write: 'كتابة ذرية / قفل DB',
-        kill: 'رفض تعارض (409) / اختناق'
+        req: 'طلب حجز / قراءة',
+        back: 'موافقة / بث لحظي',
+        write: 'كتابة SQL / تعلم EWMA',
+        swap: 'تبديل وقت / ترحيل',
+        kill: 'حظر (409 / تجميد طوارئ)'
       }
     }
   },
 
-  /* ==================== 5 ARCHITECTURAL ZONES ON ONE COMPACT 1560x880 CANVAS ==================== */
+  /* ==================== 5 SPACIOUS ARCHITECTURAL LANES (1920 x 1040) ==================== */
   ZONES: [
-    { id: 'z1', x: 18,  y: 18, w: 270, h: 842, color: 'orange', label: { en: '1 · CLINIC INTERFACES (4 ROLES)', ar: '1 · واجهات العيادة (4 أدوار)' } },
-    { id: 'z2', x: 306, y: 18, w: 266, h: 842, color: 'yellow', label: { en: '2 · NEXT.JS SHIELD & AUTH', ar: '2 · درع الأداء والحماية' } },
-    { id: 'z3', x: 590, y: 18, w: 326, h: 842, color: 'green',  label: { en: '3 · THREE CORE ENGINES', ar: '3 · المحركات الثلاثة الأساسية' } },
-    { id: 'z4', x: 934, y: 18, w: 312, h: 842, color: 'purple', label: { en: '4 · POSTGRESQL (6 CORE TABLES)', ar: '4 · قاعدة POSTGRESQL (6 جداول)' } },
-    { id: 'z5', x: 1264,y: 18, w: 278, h: 842, color: 'blue',   label: { en: '5 · REALTIME, JOBS & BACKUPS', ar: '5 · البث والمهام والنسخ' } }
+    { id: 'z1', x: 20,   y: 54, w: 274, h: 964, label: '1 · SOLO CLINIC DEVICES' },
+    { id: 'z2', x: 354,  y: 54, w: 274, h: 964, label: '2 · CACHE & PRIVACY SHIELD' },
+    { id: 'z3', x: 688,  y: 54, w: 616, h: 964, label: '3 · SMART ENGINE: APPROVAL · EWMA · EMERGENCY · QUEUE' },
+    { id: 'z4', x: 1364, y: 54, w: 248, h: 964, label: '4 · POSTGRESQL & VAULT' },
+    { id: 'z5', x: 1666, y: 54, w: 234, h: 964, label: '5 · REALTIME & $0 OPS' }
   ],
 
-  /* ==================== ALL 20 SYSTEM UNITS IN ONE UNIFIED MASTER CANVAS ==================== */
+  /* ==================== 14 ILLUSTRATED 2.5D SYSTEM DESIGN OBJECTS ==================== */
   NODES: [
-    // ZONE 1 — 4 CLINIC PORTALS (x=153)
+    // LANE 1 — SOLO CLINIC DEVICES (x = 157)
     {
-      id: 'p_web', zone: 'z1', type: 'laptop', x: 153, y: 125, w: 240, h: 132, color: 'orange',
+      id: 'patient_app', zone: 'z1', symbol: 'phone_browser', x: 157, y: 218, w: 220, h: 178, color: 'orange',
       title: 'Patient Portal (24/7)',
-      sub: 'Next.js Web + Mobile',
-      bullets: ['Register ONCE (auto profile)', 'Pick valid open slot 1–4 wks', 'Live ETA + Cancel/Reschedule'],
-      badge: 'ROLE: patient',
+      sub: 'Pick Issue + Open Slot',
+      badge: 'PATIENT APP',
       spec: {
-        role: { en: '24/7 Self-Service Patient Booking & Status Portal', ar: 'بوابة المريض للحجز ومتابعة الدور 24/7' },
-        goal: { en: 'Eliminates phone bottlenecks, repetitive forms, and blind clinic waiting.', ar: 'يلغي فوضى الهاتف، إعادة كتابة البيانات، والانتظار العشوائي في العيادة.' },
-        tools: 'Next.js · Supabase Auth · Scoped WebSocket (patient:{id}:status)',
+        role: { en: '24/7 Patient Web & Mobile Booking Portal', ar: 'بوابة المريض على الهاتف والويب 24/7' },
+        goal: { en: 'Patient registers once, chooses their dental problem/treatment, requests a valid free slot, and receives approval, counter-offer, or live ETA.', ar: 'يسجل المريض مرة واحدة، يختار مشكلته السنية، يطلب وقتاً متاحاً، ويتلقى الموافقة أو الوقت البديل أو موعد الدخول الحي.' },
+        tools: 'Next.js Static CDN (0 KB DB Egress) · Today-Only WebSocket',
+        sqlOrSchema: 'SELECT treatment_id, active_duration_min FROM treatments;\nRPC: request_appointment(patient_id, treatment_id, slot_start, symptom_note)',
         details: {
-          en: 'Patients register their profile once, pick only valid open intervals matching their dental treatment duration, receive instant atomic confirmation at any hour (even 3:00 AM), and watch live ETA updates from home.',
-          ar: 'يسجل المريض بياناته مرة واحدة، يرى فقط الأوقات المتاحة فعلياً لنوع علاجه، يحصل على تأكيد فوري حتى الساعة 3 صباحاً، ويتابع وقت دخوله من المنزل.'
+          en: 'Before seeing slots, the patient selects their dental issue from the clinic catalog (e.g. Checkup, Filling, Root Canal). The portal computes open times using the dentist’s EWMA learned duration, blocks requests immediately if Emergency Freeze is active, and lets the patient accept or decline dentist counter-offers in 1 tap.',
+          ar: 'قبل عرض الأوقات، يختار المريض نوع مشكلته السنية من قائمة العيادة. يحسب النظام الأوقات بالمدة المتعلَّمة فعلياً للطبيب، ويُظهر إشعار التجميد فوراً عند الطوارئ، ويتيح قبول أو رفض الوقت البديل بنقرة واحدة.'
         },
-        limitNote: { en: 'Only opens a Realtime socket on the DAY of the visit so future-week browsers use 0 live connections.', ar: 'يفتح اتصال WebSocket في يوم الزيارة فقط حتى لا تستهلك الحجوزات المستقبلية اتصالات حية.' }
+        limitNote: { en: 'Static UI loads from CDN (0 KB DB bandwidth). Live sockets open ONLY on the day of the appointment.', ar: 'واجهة الموقع تُحمّل من CDN بصفر استهلاك لرصيد القاعدة، واتصال البث يُفتح في يوم الزيارة فقط.' }
       }
     },
     {
-      id: 'r_desk', zone: 'z1', type: 'laptop', x: 153, y: 318, w: 240, h: 132, color: 'green',
-      title: 'Receptionist Desk',
-      sub: '24h Open Clinic Screen',
-      bullets: ['Sees overnight 24/7 bookings', '1-Click Check-In -> Live Queue', '400ms debounced patient search'],
-      badge: 'ROLE: receptionist',
+      id: 'dentist_ws', zone: 'z1', symbol: 'workstation', x: 157, y: 525, w: 220, h: 178, color: 'blue',
+      title: 'Solo Dentist Chair',
+      sub: 'Approve · Treat · Recall',
+      badge: '1 SOLO DOCTOR',
       spec: {
-        role: { en: 'Front Desk Schedule & Waiting-Room Controller', ar: 'لوحة موظفة الاستقبال وإدارة الطابور' },
-        goal: { en: 'Replaces paper notebooks and stops endless "who is next?" questions.', ar: 'يستبدل الدفاتر الورقية ويوقف فوضى أسئلة من سيدخل بعد ذلك.' },
-        tools: 'Next.js · TanStack Query · Broadcast (clinic:queue)',
+        role: { en: 'Single Dentist Owner Dashboard & Chairside Memory', ar: 'لوحة الطبيب الواحد وشاشة كرسي العلاج الفورية' },
+        goal: { en: 'Everything for ONE solo dentist: approve/counter-propose bookings, see allergies + 5 counters + Last 3 Visits in <100ms, set Daily Cap, and hit Emergency Freeze.', ar: 'كل شيء لطبيب واحد: قبول أو اقتراح وقت بديل للحجوزات، عرض الحساسية وآخر 3 زيارات في أقل من 100ms، ضبط السقف اليومي، وزر الطوارئ.' },
+        tools: 'Next.js Chair UI · Indexed Top-3 Query · dentist:chair Channel',
+        sqlOrSchema: 'Chair Read (<100ms): patients(alerts, 5 counters) + last 3 consultations\nFinish Visit -> completed_at - started_at -> EWMA Learner!',
         details: {
-          en: 'All overnight bookings appear cleanly at 08:00 AM. Clicking Arrived transitions a patient into Today Live Queue; reception cannot modify private doctor diagnoses.',
-          ar: 'كل الحجوزات الليلية تظهر مرتبة صباحاً. نقرة "وصل" تنقل المريض إلى الطابور الحي فوراً، دون صلاحية لتعديل التشخيص الطبي.'
+          en: 'Strictly designed for ONE dentist (zero multi-doctor clutter). When the dentist taps "Start Visit" and "Finish Visit", the exact elapsed minutes feed the EWMA Duration Learner automatically while incrementing the patient’s permanent attendance counters.',
+          ar: 'مصمم بدقة لطبيب واحد فقط بدون تعقيد تعدد الأطباء. عند نقر "بدء العلاج" ثم "إنهاء الزيارة"، تُغذّى الدقائق الفعلية تلقائياً لمحرك تعلّم المدة EWMA وتُحدَّث عدادات المريض الدائمة.'
         },
-        limitNote: { en: 'Idle WebSocket open 24h consumes 0 polling requests/sec.', ar: 'بقاء الشاشة مفتوحة 24 ساعة عبر WebSocket يستهلك 0 طلبات Polling.' }
+        limitNote: { en: 'Physical limit = (Work Hours − 45m break) ÷ EWMA Avg Duration. Daily Cap prevents overbooking.', ar: 'الحد الفيزيائي = (ساعات العمل − 45 د راحة) ÷ متوسط مدة العلاج، والسقف اليومي يحمي الجدول من الامتلاء.' }
       }
     },
     {
-      id: 'd_chair', zone: 'z1', type: 'laptop', x: 153, y: 512, w: 240, h: 132, color: 'blue',
-      title: 'Dentist Chair View',
-      sub: 'Instant <100ms Clinical UI',
-      bullets: ['⚠ Red Allergies Banner on top', '5 Lifetime Counters (Att/Abs)', 'Last 3 Visits + Tooth/Tx Notes'],
-      badge: 'ROLE: dentist',
+      id: 'desk_screen', zone: 'z1', symbol: 'tablet_desk', x: 157, y: 845, w: 220, h: 178, color: 'green',
+      title: 'Reception Desk',
+      sub: 'Optional Check-In Tablet',
+      badge: 'OPTIONAL DESK',
       spec: {
-        role: { en: 'Chairside Clinical Workspace ("What they have & Last Time")', ar: 'شاشة كرسي الطبيب (ماذا لديه وماذا عالجنا آخر مرة)' },
-        goal: { en: 'Gives the dentist full patient context in <2 seconds and saves new treatment notes in 1 click.', ar: 'يمنح الطبيب القصة الطبية كاملة في ثانيتين ويحفظ العلاج الجديد بنقرة واحدة.' },
-        tools: 'Next.js · Indexed Top-3 Read · Broadcast (doctor:{id}:room)',
+        role: { en: 'Optional Receptionist Check-In & Waiting Room Screen', ar: 'شاشة الاستقبال الاختيارية وتسجيل الوصول' },
+        goal: { en: 'Marks arrived patients into Today Live Queue with 1 tap and answers walk-ins — strictly without access to private clinical diagnoses.', ar: 'تنقل المريض الواصل إلى طابور اليوم بنقرة واحدة دون أي صلاحية لقراءة التشخيصات السرية.' },
+        tools: 'Next.js Tablet View · 400ms Debounced Search · clinic:queue',
+        sqlOrSchema: 'RLS: receptionist -> READ/UPDATE appointments.status, DENIED consultations',
         details: {
-          en: 'Shows medical/allergy warnings, lifetime attendance reliability, last 3 completed consultations (tooth #, diagnosis, treatment), upcoming bookings, and next patient waiting at door.',
-          ar: 'يعرض التنبيهات الطبية والحساسية، عدادات الحضور والغياب، آخر 3 زيارات (السن، التشخيص، العلاج)، الحجوزات القادمة، والمريض التالي.'
+          en: 'A solo dentist can run completely alone OR add 1 receptionist screen. The screen stays open all day over 1 idle WebSocket (0 polling), checks patients in, and displays live ETA shifts.',
+          ar: 'يمكن للطبيب العمل وحده تماماً أو إضافة شاشة استقبال واحدة تبقى مفتوحة طوال اليوم عبر اتصال WebSocket واحد بصفر طلبات متكررة.'
         },
-        limitNote: { en: 'Monitor chair utilization: >95% (>50 pts on 1 chair/10h) requires a 2nd dentist/chair or longer hours.', ar: 'راقب ضغط الكرسي: تجاوز 95% (أكثر من 50 مريضاً على كرسي واحد في 10س) يتطلب إضافة كرسي/طبيب ثانٍ.' }
-      }
-    },
-    {
-      id: 'admin', zone: 'z1', type: 'laptop', x: 153, y: 710, w: 240, h: 132, color: 'purple',
-      title: 'Clinic Manager Panel',
-      sub: 'Schedules, KPIs & Quotas',
-      bullets: ['Set work hours, breaks & mins', 'Avg real visit & wait analytics', 'Live DB, Egress & Backup HUD'],
-      badge: 'ROLE: clinic_manager',
-      spec: {
-        role: { en: 'Operations Settings, Analytics & Resource Monitor', ar: 'إدارة ساعات العمل والإحصائيات ومراقبة الموارد' },
-        goal: { en: 'Gives clinic leadership exact timing metrics and early warning before any cloud quota is hit.', ar: 'يمنح إدارة العيادة متوسط مدة الاستشارات الفعلي وتنبيهاً مبكراً قبل امتلاء أي مورد.' },
-        tools: 'PostgreSQL Views · pg_database_size() · Backup Timestamp Check',
-        details: {
-          en: 'Controls working hours, holidays, treatment durations (10/15/30/45m), retention policy mode, and tracks real daily DB MB, Bandwidth, Connections, and No-Show rates.',
-          ar: 'يتحكم بساعات العمل، مدد العلاجات، سياسة الحفظ، ويراقب حجم القاعدة والـ Egress والاتصالات ومعدل الغياب يومياً.'
-        },
-        limitNote: { en: 'Triggers alerts at 70% of any Supabase quota so upgrades happen smoothly before problems.', ar: 'يرسل تنبيهاً عند 70% من أي حد حتى تتم الترقية بهدوء قبل حدوث أي توقف.' }
+        limitNote: { en: 'Uses only 1 WebSocket connection and 0 polling requests while idle.', ar: 'تستهلك اتصالاً واحداً فقط وصفر طلبات Polling أثناء السكون.' }
       }
     },
 
-    // ZONE 2 — NEXT.JS PERFORMANCE SHIELD & AUTH (x=437)
+    // LANE 2 — EDGE CACHE & SECURITY SHIELD (x = 491)
     {
-      id: 'cache', zone: 'z2', type: 'prism', x: 439, y: 125, w: 236, h: 132, color: 'green',
-      title: 'TanStack Query Cache',
-      sub: 'Client RAM Cache Layer',
-      bullets: ['~70% reads served at 0ms', 'Stops 5x human tab-click storm', 'Surgical invalidate on RT ping'],
-      badge: '5x -> 1.2x–1.5x',
+      id: 'cache_chip', zone: 'z2', symbol: 'cache_chip', x: 491, y: 340, w: 220, h: 184, color: 'green',
+      title: 'RAM Cache + 400ms',
+      sub: 'TanStack (-70% Reads)',
+      badge: 'BANDWIDTH SHIELD',
       spec: {
-        role: { en: 'In-Memory Client Data Cache (Stale-While-Revalidate)', ar: 'طبقة الكاش الذكية في ذاكرة المتصفح' },
-        goal: { en: 'Eliminates redundant database reads when staff jump rapidly between clinic tabs.', ar: 'يمنع إعادة تحميل قاعدة البيانات عند تنقل الموظفين السريع بين الصفحات.' },
-        tools: '@tanstack/react-query · staleTime: 60s–5m · Query Key Invalidation',
+        role: { en: 'Client RAM Cache, 400ms Search Debounce & Keyset Paging', ar: 'كاش الذاكرة، تأخير البحث 400ms والترقيم السريع' },
+        goal: { en: 'Protects the fixed 5 GB/month bandwidth & 500 MB RAM budget by eliminating ~70% of redundant reads.', ar: 'يحمي رصيد النقل الثابت 5GB شهرياً وذاكرة 500MB عبر إلغاء ~70% من الاستعلامات المكررة.' },
+        tools: '@tanstack/react-query (staleTime 60s–5m) · 400ms Debounce · Keyset Cursor',
+        sqlOrSchema: 'WHERE (start_time, id) < ($1, $2) ORDER BY start_time DESC LIMIT 25',
         details: {
-          en: 'Caches schedule grids, service lists, and patient summaries locally. Switching tabs costs 0 ms and 0 KB of Egress. Invalidated surgically ONLY when a scoped Realtime Broadcast arrives.',
-          ar: 'يخزّن الجداول والخدمات وملخصات المرضى مؤقتاً. العودة لأي صفحة تكلف 0ms و0KB، ولا يُعاد الجلب إلا عند وصول إشعار بث لحظي.'
+          en: 'Caches treatment lists, daily schedules, and patient summaries locally in browser RAM. Invalidated surgically ONLY when a Scoped Broadcast signal arrives. Typing a patient name fires 1 SQL query instead of 5.',
+          ar: 'يخزن قائمة العلاجات والجداول وملخصات المرضى في ذاكرة المتصفح ولا يعيد الجلب إلا عند وصول إشعار بث لحظي. البحث يرسل استعلاماً واحداً بدلاً من خمسة.'
         },
-        limitNote: { en: 'Turning this OFF multiplies requests & Egress to 5x — immediately threatening the 5 GB Free Egress limit!', ar: 'تعطيله يضاعف الطلبات والـ Egress إلى 5 أضعاف ويهدد حد 5GB المجاني فوراً!' }
+        limitNote: { en: 'CRITICAL for fixed 5 GB bandwidth: turning this OFF multiplies reads & egress to 5x!', ar: 'أساسي لحماية سقف 5GB الثابت: تعطيله يضاعف الطلبات والنقل إلى 5 أضعاف فوراً!' }
       }
     },
     {
-      id: 'debounce', zone: 'z2', type: 'prism', x: 439, y: 318, w: 236, h: 132, color: 'blue',
-      title: 'Debounce + Paging + Lazy',
-      sub: 'Bandwidth Optimizer',
-      bullets: ['400ms search debounce (5->1)', 'Keyset cursor paging (~20KB)', 'Lazy-load deep visit details'],
-      badge: 'EGRESS SHIELD',
+      id: 'shield_gate', zone: 'z2', symbol: 'shield_gate', x: 491, y: 710, w: 220, h: 184, color: 'yellow',
+      title: 'Auth & Privacy Shield',
+      sub: 'JWT + PostgreSQL RLS',
+      badge: 'KERNEL SECURITY',
       spec: {
-        role: { en: 'Search Debounce, Keyset Pagination & Lazy Clinical Loader', ar: 'تأخير البحث 400ms، الترقيم بالمؤشر، والتحميل الكسول' },
-        goal: { en: 'Keeps every API payload tiny (~5–20 KB) and prevents full-table scans.', ar: 'يبقي كل استجابة صغيرة جداً (~5–20KB) ويمنع جلب آلاف الصفوف دفعة واحدة.' },
-        tools: '400ms Debounce · WHERE (start_time, id) < ($1, $2) LIMIT 25',
+        role: { en: 'Supabase Auth JWT + PostgreSQL Row-Level Security Gate', ar: 'بوابة المصادقة JWT وجدار خصوصية PostgreSQL RLS' },
+        goal: { en: 'Guarantees patients only ever read their own records, receptionists never read clinical diagnoses, and only the solo dentist writes treatments.', ar: 'يضمن أن كل مريض يرى ملفه فقط، والاستقبال لا يرى التشخيص الطبي، والطبيب وحده يكتب السجلات.' },
+        tools: 'Supabase Auth (50k MAU) · InitPlan (SELECT auth.uid()) RLS',
+        sqlOrSchema: 'CREATE POLICY patient_own ON appointments\n  USING (patient_id = (SELECT id FROM patients WHERE auth_user_id = (SELECT auth.uid())));',
         details: {
-          en: 'Typing "Ahmed" fires 1 SQL query instead of 5. Patient directories load 25 rows/page using keyset cursors (never slow OFFSET). Patient profiles load header + counters first.',
-          ar: 'كتابة "أحمد" ترسل استعلاماً واحداً بدلاً من 5. قائمة المرضى تجلب 25 صفاً فقط بالصفحة، وملف المريض يفتح بالملخص أولاً.'
+          en: 'Three clean solo-clinic roles: `dentist` (owner), optional `receptionist`, and `patient`. Wrapping auth calls in `(SELECT auth.uid())` gives InitPlan performance with zero per-row penalty.',
+          ar: 'ثلاثة أدوار بسيطة لعيادة الطبيب الواحد: الطبيب المالك، الاستقبال (اختياري)، والمريض. تغليف auth.uid() داخل SELECT يلغي أي بطء إضافي.'
         },
-        limitNote: { en: 'Static HTML/JS/CSS shell is served from Vercel/CDN (0 KB Supabase Egress).', ar: 'ملفات الموقع الثابتة تُخدم من CDN/Vercel (0 KB من رصيد Supabase).' }
-      }
-    },
-    {
-      id: 'auth', zone: 'z2', type: 'prism', x: 439, y: 512, w: 236, h: 132, color: 'yellow',
-      title: 'Supabase Auth (JWT)',
-      sub: 'Identity & Session Gate',
-      bullets: ['Role stamped in signed JWT', 'Links auth_user_id -> patient', '50k Free / 100k Pro MAU'],
-      badge: 'SECURITY GATE',
-      spec: {
-        role: { en: 'Authentication & Role-Stamped JWT Issuer', ar: 'بوابة المصادقة وإصدار رموز JWT بالأدوار' },
-        goal: { en: 'Authenticates patients & clinic staff securely so PostgreSQL RLS enforces medical privacy.', ar: 'يتحقق من هوية المرضى والطاقم ليفرض PostgreSQL صلاحيات كل دور بدقة.' },
-        tools: 'Supabase Auth · JWT Claims (role) · auth.uid()',
-        details: {
-          en: 'Handles patient sign-up/login (one-time registration linked to patients.auth_user_id) and staff logins with signed roles: patient, receptionist, dentist, clinic_manager.',
-          ar: 'يدير تسجيل المرضى لمرة واحدة وربطهم بملفاتهم الدائمة، ويمرر الدور الموقّع لكل طلب نحو قاعدة البيانات.'
-        },
-        limitNote: { en: 'Even at 200 new bookings/day, max MAU is ≤ 6,005/mo (12% of 50,000 Free quota).', ar: 'حتى مع 200 حجز جديد يومياً، أقصى مستخدمين نشطين شهرياً ~6,005 فقط (12% من حد 50,000).' }
-      }
-    },
-    {
-      id: 'backoff', zone: 'z2', type: 'prism', x: 439, y: 710, w: 236, h: 132, color: 'slab',
-      title: 'Wi-Fi Backoff & Resync',
-      sub: 'Connection Resilience',
-      bullets: ['Exponential: 1s->2s->4s->30s', 'Jitter prevents reconnect flood', '1 clean state resync on return'],
-      badge: 'RESILIENCE',
-      spec: {
-        role: { en: 'Exponential Backoff Reconnection & Offline Recovery', ar: 'إعادة الاتصال المتدرجة ومقاومة تقطع الإنترنت' },
-        goal: { en: 'Keeps clinic screens calm during unstable Wi-Fi without self-DDoSing the API.', ar: 'يحمي الخادم من طوفان الطلبات عند انقطاع وعودة إنترنت العيادة.' },
-        tools: 'Backoff 1s -> 2s -> 4s -> 8s -> 30s + Random Jitter',
-        details: {
-          en: 'When clinic Wi-Fi drops, open dashboards pause gracefully, wait exponentially increasing intervals with jitter, reconnect their WebSocket cleanly, and fetch 1 compact delta resync.',
-          ar: 'عند انقطاع الإنترنت، تتوقف الشاشات بهدوء ثم تعيد الاتصال بتدرج زمني عشوائي وتجلب تحديثاً واحداً للحالة.'
-        },
-        limitNote: { en: 'Test with Scenario "Wi-Fi Drop" above to see graceful recovery live.', ar: 'اختبر حالة "انقطاع Wi-Fi" بالأعلى لترى آلية التعافي مباشرة.' }
+        limitNote: { en: 'Even 400 bookings/day uses ≤ 12,000 MAU — comfortably below the 50,000 MAU ceiling.', ar: 'حتى 400 طلب يومياً يستهلك أقل من 12,000 مستخدم نشط شهرياً مقابل حد 50,000.' }
       }
     },
 
-    // ZONE 3 — THREE CORE PRODUCTION ENGINES (x=751)
+    // LANE 3 — SMART SCHEDULING, APPROVAL, EWMA, EMERGENCY & QUEUE (x = 816 & x = 1176 -> 140px inner corridor!)
     {
-      id: 'e_sched', zone: 'z3', type: 'prism', x: 753, y: 162, w: 296, h: 204, color: 'yellow',
-      title: 'ENGINE 1 · Scheduling Engine',
-      sub: 'Future Horizon: 1–4 Weeks (24/7)',
-      bullets: [
-        'Work Hours (08:00–18:00) − Breaks',
-        'Variable Services: 10 / 15 / 30 / 45m',
-        'Open Slots computed in <5 ms',
-        'book_appointment() Atomic RPC',
-        '100 clicks @ 10:00 -> 1 Win / 99 (409)',
-        'Cancel instantly re-opens slot'
-      ],
-      badge: 'ZERO CONFLICTS',
+      id: 'api_server', zone: 'z3', symbol: 'server_rack', x: 816, y: 218, w: 220, h: 178, color: 'yellow',
+      title: 'Slot & Daily Cap API',
+      sub: 'Work Hours + Cap Lock',
+      badge: 'CAP + SLOT API',
       spec: {
-        role: { en: 'Core Engine #1 — Automated Zero-Conflict Scheduling', ar: 'المحرك الأول — الجدولة التلقائية بدون أي تداخل' },
-        goal: { en: 'Eliminates random booking times and makes double-bookings physically impossible.', ar: 'ينهي المواعيد العشوائية ويجعل تداخل حجزين مستحيلاً فيزيائياً.' },
-        tools: 'book_appointment() PL/pgSQL · btree_gist EXCLUDE · tstzrange [)',
+        role: { en: 'Automated Open-Slot Generator & Atomic Daily Cap Enforcer', ar: 'مولّد الأوقات المتاحة وحارس السقف اليومي للمرضى' },
+        goal: { en: 'Computes real open slots from solo work hours, breaks, planned days-off, EWMA durations, and enforces `max_patients_per_day` atomically.', ar: 'يحسب الأوقات الفارغة بدقة من ساعات العمل والراحات والإجازات والمدد المتعلَّمة، ويمنع تجاوز السقف اليومي ذرياً.' },
+        tools: 'PL/pgSQL request_appointment() · pg_advisory_xact_lock(date)',
+        sqlOrSchema: 'PERFORM pg_advisory_xact_lock(hashtext(p_day::text));\nIF booking_frozen THEN RAISE EXCEPTION \'CLINIC_FROZEN\'; END IF;\nIF active_count >= max_patients_per_day THEN RAISE EXCEPTION \'DAILY_CAP_REACHED\'; END IF;',
         details: {
-          en: 'Generates valid open slots strictly from doctor_schedules minus breaks minus active booked ranges fitting service_types.duration_minutes. Commits inside an ACID transaction guarded by PostgreSQL GiST exclusion lock.',
-          ar: 'يولّد الأوقات المتاحة تلقائياً من ساعات العمل مطروحاً منها الاستراحات والحجوزات، ويؤكد الحجز داخل معاملة ذرية محمية بقيد GiST.'
+          en: 'Checks `dentist_settings.booking_frozen`, planned `calendar_overrides` (days off), and locks the calendar day with `pg_advisory_xact_lock` so concurrent requests can never surpass `max_patients_per_day` or collide on the same time slot.',
+          ar: 'يتحقق أولاً من عدم تجميد العيادة ومن أيام الإجازة المخططة، ثم يقفل اليوم بقفل pg_advisory_xact_lock حتى يستحيل تجاوز السقف اليومي أو حدوث تعارض.'
         },
-        limitNote: { en: 'Handles 1,000+ bookings/day easily on PostgreSQL; main limit is physical dentist chair minutes.', ar: 'يتحمل أكثر من 1,000 حجز يومياً بسهولة؛ الحد الحقيقي هو دقائق عمل الطبيب الفعلية.' }
+        limitNote: { en: 'Uses Transaction Pooler so burst requests never exhaust the ~60 direct PostgreSQL connections.', ar: 'يعمل عبر Transaction Pooler حتى لا تستنزف الذروات الـ 60 اتصالاً المباشر.' }
       }
     },
     {
-      id: 'e_queue', zone: 'z3', type: 'prism', x: 753, y: 440, w: 296, h: 204, color: 'green',
-      title: 'ENGINE 2 · Live Queue Engine',
-      sub: 'Today ONLY (Strictly Separated!)',
-      bullets: [
-        'Days 2–30 stay OFF live stream',
-        '7 States: booked -> arrived -> wait',
-        '-> in_chair -> completed / absent',
-        'Dynamic ETA = Rem Chair + Ahead',
-        'Auto-shifts on +15m overrun',
-        'Triggers "Leave Home Now" push'
-      ],
-      badge: 'LIVE DYNAMIC ETA',
+      id: 'approval_gate', zone: 'z3', symbol: 'approval_gate', x: 816, y: 525, w: 220, h: 180, color: 'purple',
+      title: 'Approval & Counter-Offer',
+      sub: 'Accept · Swap · Decline',
+      badge: 'DOCTOR GATE',
       spec: {
-        role: { en: 'Core Engine #2 — Today’s Live Waiting Room & ETA Engine', ar: 'المحرك الثاني — طابور الانتظار الحي وحساب ETA الديناميكي' },
-        goal: { en: 'Empties overcrowded waiting rooms by updating real wait times live and alerting patients at home.', ar: 'يُفرغ قاعة الانتظار المزدحمة عبر تحديث الأوقات لحظياً وتنبيه المرضى قبل مغادرة المنزل.' },
-        tools: '7-State Lifecycle · arrived_at/started_at/completed_at · Broadcast',
+        role: { en: 'Doctor Approval & Atomic Counter-Proposal Workflow', ar: 'بوابة موافقة الطبيب واقتراح وقت بديل ذرياً' },
+        goal: { en: 'Gives the solo dentist full control over every incoming request: Accept (`confirmed`), Propose Another Free Slot (`counter_proposed`), or Decline (`rejected`).', ar: 'تمنح الطبيب تحكماً كاملاً بكل طلب: قبول فوري، اقتراح وقت متاح آخر بتبديل ذري في معاملة واحدة، أو رفض وتحرير الوقت.' },
+        tools: 'accept_appointment() · counter_propose_appointment() · decline_appointment()',
+        sqlOrSchema: 'pending_approval (GiST Held) -> confirmed | rejected (Released)\n  | counter_proposed (Atomic Release Old + Lock New Slot) -> Patient Accepts!',
         details: {
-          en: 'Strictly separated from future appointments. Whenever a chair runs long, finishes early, or a patient is absent, ETA recalculates immediately and pushes scoped updates to staff + affected patient.',
-          ar: 'مفصول تماماً عن المواعيد المستقبلية. عند أي تأخير أو إنهاء مبكر أو غياب، يعيد حساب وقت الانتظار ويرسل إشعاراً فورياً.'
+          en: 'When a patient submits a request, `btree_gist` holds the requested slot so nobody else steals it while pending. If the dentist prefers a different open time, `counter_propose_appointment()` atomically swaps the slot lock in 1 transaction and notifies the patient instantly.',
+          ar: 'يحجز القفل GiST الوقت المطلوب مؤقتاً حتى يراجعه الطبيب. وإذا اقترح الطبيب وقتاً متاحاً آخر، تُحرر الدالة الوقت القديم وتقفل الجديد في معاملة ذرية واحدة وتبلغ المريض فوراً.'
         },
-        limitNote: { en: 'Must stay scoped to TODAY’s patients — subscribing future-week patients explodes Realtime connections!', ar: 'يجب حصره بمرضى اليوم فقط — إشراك مرضى الأسبوع القادم يستهلك اتصالات Realtime بسرعة!' }
+        limitNote: { en: 'Atomic slot swap guarantees zero double-booking even if two requests compete for the counter-offered time.', ar: 'التبديل الذري يضمن استحالة التداخل حتى لو تنافس طلبان على الوقت البديل المقترح.' }
       }
     },
     {
-      id: 'e_mem', zone: 'z3', type: 'prism', x: 753, y: 718, w: 296, h: 204, color: 'blue',
-      title: 'ENGINE 3 · Patient Memory',
-      sub: 'Instant Recall + Bounded DB',
-      bullets: [
-        'Chair Card loads in <100ms O(1)',
-        'Medical Alerts + 5 Counters (20B)',
-        'Hot Last 3 Visits + Future Slots',
-        'finalize_stats() Idempotent Trigger',
-        'Nightly pg_cron ROW_NUMBER() > 3',
-        '-85% old rows (~871MB @ 10k pts)'
-      ],
-      badge: '85% LIGHTER DB',
+      id: 'emergency_switch', zone: 'z3', symbol: 'emergency_switch', x: 816, y: 845, w: 220, h: 178, color: 'red',
+      title: 'Emergency Freeze Switch',
+      sub: 'Freeze -> Priority Shift',
+      badge: 'PAUSE / RESUME',
       spec: {
-        role: { en: 'Core Engine #3 — Instant Clinical Recall & Bounded Retention', ar: 'المحرك الثالث — ذاكرة المريض الفورية وتقليص القاعدة 85%' },
-        goal: { en: 'Answers "what do they have & what did we do last time?" in <100ms while preventing multi-year DB bloat.', ar: 'يجيب عن حالة المريض وآخر علاج في أقل من 100ms مع منع تضخم قاعدة البيانات عبر السنين.' },
-        tools: 'patients 5 Counters · stats_finalized · pg_cron ROW_NUMBER() > 3',
+        role: { en: '1-Click 🚨 Emergency Freeze & Priority Auto-Reschedule Engine', ar: 'زر 🚨 تجميد الطوارئ ومحرك الترحيل التلقائي حسب الأولوية' },
+        goal: { en: 'Lets the solo dentist pause the clinic immediately during any personal/family emergency — freezing all new bookings and auto-shifting paused patients in exact priority order when he returns.', ar: 'يمكّن الطبيب من إيقاف العيادة بضغطة زر عند أي طارئ، تجميد كل الحجوزات الجديدة، ثم ترحيل المرضى تلقائياً حسب أولويتهم عند العودة.' },
+        tools: 'trigger_emergency_freeze() · resume_from_emergency(p_resume_at)',
+        sqlOrSchema: 'PHASE 1: booking_frozen=TRUE; status=\'paused_by_emergency\' (ORDER BY original_start_time)\nPHASE 2: Resume -> Cascade earliest open slots respecting Daily Cap + EWMA + GiST!',
         details: {
-          en: 'Keeps all future bookings + last 3 completed visits hot for O(1) chair reads, preserves permanent lifetime attendance counters, and archives/prunes rows #4+ cleanly inside 1 transaction.',
-          ar: 'يُبقي كل المواعيد المستقبلية وآخر 3 زيارات مكتملة ساخنة، ويحفظ عدادات الحضور مدى الحياة، ويؤرشف أو يحذف ما قبل آخر 3 في معاملة واحدة.'
+          en: 'Phase 1 freezes all new online bookings and alerts affected patients: "Clinic paused — your priority spot is saved; no new time is issued until the dentist returns." Phase 2 (when dentist clicks ✅ Resume) atomically places every paused visit into the earliest valid open slot, marks confirmed, and sends a 1-tap "Need another time?" option.',
+          ar: 'المرحلة 1 تجمد الحجوزات الجديدة وتطمئن المرضى بحفظ أولويتهم دون منح وقت عشوائي. المرحلة 2 عند ضغط "✅ استئناف العمل" توزعهم ذرياً على أقرب أوقات صالحة مع احترام السقف اليومي والمدد المتعلَّمة وإشعار فوري.'
         },
-        limitNote: { en: 'Switching to "Keep ALL History" grows hot tables 3.5x faster; Cold Archive keeps 85% DB savings + legal safety!', ar: 'اختيار "حفظ الكل" يضخم القاعدة 3.5x أسرع؛ الأرشيف البارد يمنحك نفس توفير الـ85% مع أمان قانوني.' }
-      }
-    },
-
-    // ZONE 4 — POSTGRESQL 6-TABLE DATABASE CORE (x=1089)
-    {
-      id: 'tbl_sched', zone: 'z4', type: 'prism', x: 1090, y: 112, w: 280, h: 116, color: 'yellow',
-      title: 'doctors · schedules · services',
-      sub: 'Work Rules & Durations',
-      bullets: ['doctor_id · day_of_week · breaks', 'service_types (10/15/30/45 min)'],
-      badge: '3 CONFIG TABLES',
-      spec: {
-        role: { en: 'Doctor Calendars, Breaks & Dental Treatment Durations', ar: 'جداول الأطباء، ساعات العمل، الاستراحات ومدد العلاجات' },
-        goal: { en: 'Single authoritative source for valid work windows and official treatment lengths.', ar: 'المصدر الرسمي الوحيد لأوقات العمل ومدد كل علاج.' },
-        tools: 'UNIQUE(doctor_id, day_of_week) · CHECK(work_end > work_start)',
-        details: {
-          en: 'Stores each dentist’s weekly schedule, protected break windows, holiday overrides, and official service durations so the client can never forge appointment lengths.',
-          ar: 'يخزن جدول كل طبيب واستراحاته وإجازاته ومدد الخدمات الرسمية حتى لا يتمكن المتصفح من تمرير مدة غير صحيحة.'
-        },
-        limitNote: { en: 'Tiny config tables (<50 KB total) cached aggressively in TanStack Query.', ar: 'جداول صغيرة جداً (<50KB) تُخزّن بقوة في الكاش.' }
+        limitNote: { en: 'Test live by clicking Controls -> Emergency Switch or Scenario #5 above!', ar: 'جرّبه الآن من لوحة التحكم ← مفتاح الطوارئ أو من السيناريو رقم 5 بالأعلى!' }
       }
     },
     {
-      id: 'tbl_patients', zone: 'z4', type: 'prism', x: 1090, y: 266, w: 280, h: 122, color: 'blue',
-      title: 'patients (Profile + Stats)',
-      sub: 'One-Time Registration Row',
-      bullets: ['auth_user_id UK · medical_alerts', '5 Counters: total/att/cons/abs/can'],
-      badge: '20 BYTES STATS',
+      id: 'ewma_learner', zone: 'z3', symbol: 'brain_learner', x: 1176, y: 340, w: 220, h: 184, color: 'blue',
+      title: 'Adaptive Duration AI',
+      sub: 'EWMA Learns Your Speed',
+      badge: 'SELF-LEARNING',
       spec: {
-        role: { en: 'Persistent Patient Profiles, Allergies & Lifetime Counters', ar: 'ملفات المرضى الدائمة، التنبيهات الطبية وعدادات الالتزام' },
-        goal: { en: 'Zero re-typing on future bookings and O(1) lifetime attendance metrics.', ar: 'لا إعادة لكتابة البيانات أبداً وقراءة فورية لإحصائيات الحضور والغياب.' },
-        tools: 'idx_patients_full_name · idx_patients_phone · CHECK(count >= 0)',
+        role: { en: 'Self-Learning Treatment Duration Engine (EWMA · O(1))', ar: 'محرك تعلّم مدد العلاجات الذاتي (EWMA · O(1))' },
+        goal: { en: 'Learns this exact solo dentist’s real speed per dental procedure from completed visits so future slots and live ETAs stay eerily accurate.', ar: 'يتعلّم السرعة الحقيقية لهذا الطبيب في كل نوع علاج من الزيارات المكتملة ليجعل المواعيد وأوقات الانتظار دقيقة تلقائياً.' },
+        tools: 'treatments(initial_duration_min, learned_avg_min, completed_samples) · Trigger',
+        sqlOrSchema: 'actual = EXTRACT(EPOCH FROM (completed_at - started_at))/60\nIF actual BETWEEN 3 AND 2.5*old THEN\n  learned_avg = 0.80 * old + 0.20 * actual; -- O(1), 0 extra rows!',
         details: {
-          en: 'Holds personal identity, critical medical_alerts (allergies/conditions), and 5 integer counters (~200 KB total for 10,000 patients) that NEVER shrink when old visits are pruned.',
-          ar: 'يحتوي على الهوية، التنبيهات الطبية الحساسة، و5 عدادات رقمية (~200KB لـ 10 آلاف مريض) لا تنقص أبداً عند التنظيف.'
+          en: 'Starts from the dentist’s initial seed estimate (`initial_duration_min`). Uses exact running mean for visits 1–10, then Exponential Weighted Moving Average (`0.80·old + 0.20·actual`) with outlier clamping (`< 3m` or `> 2.5×`). Rounds up to 5-min slot blocks once `completed_samples >= 5`.',
+          ar: 'يبدأ بالتقدير الأولي الذي يضعه الطبيب، ويحسب المتوسط الدقيق لأول 10 زيارات ثم المتوسط المتحرك الأسي (80% قديم + 20% فعلي) مع تجاهل القيم الشاذة، ويقرّب لأقرب 5 دقائق بعد 5 زيارات مكتملة.'
         },
-        limitNote: { en: 'Returning patients reuse their row — avoiding duplicate accounts and cutting DB growth.', ar: 'المرضى العائدون يستخدمون نفس الصف مما يمنع التكرار ويقلل حجم القاعدة.' }
+        limitNote: { en: 'O(1) constant time & 0 extra storage rows — costs 0 bytes on your 500 MB database disk!', ar: 'يعمل بزمن ثابت O(1) وصفر صفوف إضافية — لا يستهلك بايتاً واحداً من قرص 500MB!' }
       }
     },
     {
-      id: 'tbl_appts', zone: 'z4', type: 'db', x: 1090, y: 428, w: 280, h: 128, color: 'purple',
-      title: 'appointments [GiST Lock]',
-      sub: 'EXCLUDE USING gist (0% Overlap)',
-      bullets: ['tstzrange(start,end,"[)") WITH &&', 'Partial Live Queue + Last-3 Index'],
-      badge: 'ATOMIC CORE',
+      id: 'queue_pipe', zone: 'z3', symbol: 'queue_pipe', x: 1176, y: 710, w: 220, h: 184, color: 'green',
+      title: 'Today Live Queue Pipe',
+      sub: 'Today Only · Dynamic ETA',
+      badge: 'LIVE QUEUE + ETA',
       spec: {
-        role: { en: 'Core Appointments Table with PostgreSQL GiST Non-Overlap Lock', ar: 'جدول المواعيد الأساسي المحمي بقفل GiST لمنع التداخل' },
-        goal: { en: 'Physically guarantees zero double-bookings and tracks every visit timestamp.', ar: 'يضمن فيزيائياً استحالة حجز موعدين متداخلين ويسجل توقيتات الزيارة بدقة.' },
-        tools: 'EXCLUDE USING gist · WHERE status NOT IN (cancelled, absent) · stats_finalized',
+        role: { en: 'Today-Only Live Waiting Queue & EWMA-Powered Dynamic ETA', ar: 'طابور الانتظار الحي لليوم فقط وحساب ETA المتكيّف' },
+        goal: { en: 'Strictly separated from Days 2–30 bookings — tracks patients in real time and shifts ETAs automatically whenever a visit runs early or long.', ar: 'مفصول تماماً عن حجوزات الأيام القادمة — يحسب وقت الانتظار الفعلي بالمدد المتعلَّمة وينبه المرضى قبل مغادرة المنزل.' },
+        tools: 'Partial Index WHERE status IN (arrived,waiting,in_consultation) · EWMA ETA',
+        sqlOrSchema: 'ETA(patient_k) = Remaining(in_chair) + SUM(EWMA active_duration_min of patients 1..k-1)',
         details: {
-          en: 'Stores all future bookings, today’s live queue rows (indexed via partial WHERE status IN arrived/waiting/in_consultation), and each patient’s last 3 completed appointments.',
-          ar: 'يحفظ كل المواعيد المستقبلية، وطابور اليوم بفهرس جزئي سريع، وآخر 3 مواعيد مكتملة لكل مريض.'
+          en: 'Tracks `confirmed -> arrived -> waiting -> in_consultation -> completed / absent`. Uses the dentist’s EWMA learned duration for every waiting patient ahead so the "Leave Home Now" push notification arrives at the right minute.',
+          ar: 'يتابع حالات اليوم لحظياً ويجمع المدة المتعلَّمة (EWMA) لكل مريض متقدم في الطابور لإرسال تنبيه "غادر المنزل الآن" في الوقت المثالي.'
         },
-        limitNote: { en: 'Main driver of DB growth; Keep-Last-3 cuts historical rows by 85%!', ar: 'أكبر جدول نمواً في القاعدة؛ سياسة آخر 3 زيارات تقلص صفوفه القديمة بنسبة 85%!' }
-      }
-    },
-    {
-      id: 'tbl_consults', zone: 'z4', type: 'prism', x: 1090, y: 594, w: 280, h: 122, color: 'orange',
-      title: 'consultations (Last 3 Hot)',
-      sub: 'Dentist-Only Clinical Notes',
-      bullets: ['tooth_or_area · diagnosis · treatment', 'idx_consultations_patient_recent'],
-      badge: 'HOT 3-ROW CAP',
-      spec: {
-        role: { en: 'Clinical Visit Records (Tooth, Diagnosis, Treatment, Notes)', ar: 'سجلات الاستشارات الطبية (السن، التشخيص، العلاج، الملاحظات)' },
-        goal: { en: 'Powers the Dentist Chair "What did we do last time?" panel in <100ms.', ar: 'يغذي قسم "ماذا فعلنا آخر مرة؟" في شاشة الطبيب خلال أقل من 100ms.' },
-        tools: '1:1 appointment_id UK · RLS Dentist Write-Only · Keep-Last-3 Window',
-        details: {
-          en: 'Strict 1-to-1 link with completed appointments. Capped at the 3 most recent visits per patient in the hot table (older rows archived/pruned nightly).',
-          ar: 'مرتبط 1:1 بكل موعد مكتمل ومحصور بآخر 3 زيارات ساخنة لكل مريض (مع أرشفة/تنظيف الأقدم ليلاً).'
-        },
-        limitNote: { en: '~2 KB/row + 1.5x index overhead; pruning >3 saves ~500+ MB per 10k patients.', ar: '~2KB لكل صف مع الفهارس؛ تنظيف الأقدم من 3 يوفر أكثر من 500MB لكل 10 آلاف مريض.' }
-      }
-    },
-    {
-      id: 'tbl_rls', zone: 'z4', type: 'prism', x: 1090, y: 758, w: 280, h: 118, color: 'green',
-      title: 'clinic_settings + Role RLS',
-      sub: 'Kernel Security & Config',
-      bullets: ['1 Row: Africa/Algiers · retention', 'InitPlan (SELECT auth.uid()) RLS'],
-      badge: 'DB PRIVACY WALL',
-      spec: {
-        role: { en: 'Single-Clinic Settings & PostgreSQL Kernel RLS Enforcement', ar: 'إعدادات العيادة وجدار حماية RLS داخل نواة PostgreSQL' },
-        goal: { en: 'Enforces patient privacy and legal retention mode directly inside the database.', ar: 'يفرض خصوصية المرضى وسياسة الاحتفاظ القانونية داخل قاعدة البيانات مباشرة.' },
-        tools: 'ENABLE ROW LEVEL SECURITY · (SELECT auth.jwt() ->> role)',
-        details: {
-          en: 'Stores clinic timezone & retention_mode (archive_then_prune / hard_delete_old / keep_all) and enforces InitPlan RLS policies with zero per-row overhead.',
-          ar: 'يحفظ توقيت العيادة ووضع الاحتفاظ (أرشفة ثم تنظيف / حذف / حفظ الكل) ويطبق سياسات RLS السريعة.'
-        },
-        limitNote: { en: 'Zero extra query latency when JWT checks are wrapped inside (SELECT ...).', ar: 'صفر بطء إضافي بفضل تغليف فحص JWT داخل (SELECT ...).' }
+        limitNote: { en: 'Keeping future-week patients OFF this pipe keeps WebSocket sockets ~85% below the 200 ceiling!', ar: 'إبقاء حجوزات الأيام القادمة خارج هذا الأنبوب يبقي اتصالات البث أقل بـ 85% من حد 200!' }
       }
     },
 
-    // ZONE 5 — REALTIME, JOBS, ARCHIVE & BACKUPS (x=1402)
+    // LANE 4 — POSTGRESQL & OBJECT VAULT (FIXED HARDWARE) (x = 1488)
     {
-      id: 'rt_hub', zone: 'z5', type: 'prism', x: 1403, y: 128, w: 248, h: 138, color: 'green',
-      title: 'Realtime Broadcast',
-      sub: 'Scoped Event Channels',
-      bullets: ['clinic:queue (Reception+TV)', 'doctor:{id}:room (Dentist)', 'patient:{id}:status (1 Pt)'],
-      badge: '6 RECIPIENTS/EV',
+      id: 'pg_db', zone: 'z4', symbol: 'db_cylinder', x: 1488, y: 340, w: 212, h: 214, color: 'purple',
+      title: 'PostgreSQL Core',
+      sub: '500 MB Disk · GiST Lock',
+      badge: '500MB · 500MB RAM',
       spec: {
-        role: { en: 'Supabase Realtime Broadcast (Scoped Low-Bandwidth Sync)', ar: 'بث Supabase Realtime الموجّه منخفض الاستهلاك' },
-        goal: { en: 'Syncs every screen in <300ms with 0 polling and 94% fewer messages than global broadcast.', ar: 'يزامن كل الشاشات في أقل من 300ms بصفر Polling ورسائل أقل بـ 94%.' },
-        tools: 'Supabase Broadcast · 200 Free / 500 Pro Peak Conns · 2M / 5M Msgs',
+        role: { en: 'Solo-Dentist PostgreSQL Core (6 Tables + GiST Non-Overlap Lock)', ar: 'قلب قاعدة البيانات PostgreSQL (6 جداول + قفل GiST)' },
+        goal: { en: 'Physically prevents double-bookings (`btree_gist`), enforces Daily Cap (`pg_advisory_xact_lock`), stores EWMA stats, and keeps Last 3 visits hot in <100ms.', ar: 'يمنع التداخل فيزيائياً (GiST)، يفرض السقف اليومي، يحفظ متوسطات EWMA، ويبقي آخر 3 زيارات ساخنة في أقل من 100ms.' },
+        tools: '500 MB Disk · 500 MB RAM · 2 Shared ARM vCPU · Transaction Pooler (60 direct)',
+        sqlOrSchema: '6 Solo Tables (NO multi-doctor table!):\n1. dentist_settings (1 row: hours, daily cap, booking_frozen)\n2. calendar_overrides (days off, special cap)\n3. treatments (initial_min, learned_avg_min, samples)\n4. patients (alerts + 5 lifetime counters = 20 bytes)\n5. appointments (EXCLUDE USING gist tstzrange \'[)\' WITH &&)\n6. consultations (hot Last 3 window)',
         details: {
-          en: 'Pushes tiny invalidation signals (never raw medical records) ONLY to clinic staff + the 1 affected patient. Idle connections cost 0 API requests.',
-          ar: 'يبث إشارات تحديث خفيفة جداً فقط للطاقم والمريض المعني، ولا يرسل أي بيانات طبية حساسة عبر البث.'
+          en: 'All 6 tables are streamlined for 1 solo dentist. Single-chair GiST exclusion guarantees 0% overlapping bookings even if 100 patients click the exact same millisecond. Keep-Last-3 pruning keeps hot disk cleanly under 500 MB for 3+ years.',
+          ar: 'ستة جداول نظيفة ومخصصة لطبيب واحد فقط. قيد GiST يضمن صفر تداخل حتى مع 100 نقرة في نفس الميلي ثانية، وسياسة آخر 3 زيارات تبقي القاعدة تحت 500MB لسنوات.'
         },
-        limitNote: { en: 'Watch BOTH Peak Connections (200 Free) AND Global vs Scoped mode (Global blows 2M msgs!).', ar: 'راقب ذروة الاتصالات (200 في Free) وتأكد دائماً من تفعيل البث الموجّه وليس العام!' }
+        limitNote: { en: 'Hard Physical Ceiling: 500 MB Disk (keep hot data ≤ 350 MB) & 500 MB RAM. Keep-Last-3 + Cache are mandatory.', ar: 'السقف الفيزيائي الثابت: قرص 500MB (الآمن ≤ 350MB) وذاكرة 500MB — سياسة آخر 3 والكاش ضروريان.' }
       }
     },
     {
-      id: 'edge_jobs', zone: 'z5', type: 'prism', x: 1403, y: 320, w: 248, h: 132, color: 'blue',
-      title: 'Edge Jobs + pg_cron',
-      sub: 'Automated Background Ops',
-      bullets: ['24h SMS/Push Booking Alert', 'Smart "Leave Home" Push', '02:00 AM Retention Job'],
-      badge: '500K FREE / MO',
+      id: 'storage_vault', zone: 'z4', symbol: 'storage_bucket', x: 1488, y: 740, w: 212, h: 184, color: 'orange',
+      title: 'Object Vault (1 GB)',
+      sub: 'Text 0 GB · Cold Archive',
+      badge: '1 GB HARD CAP',
       spec: {
-        role: { en: 'Automated Reminders, Arrival Alerts & Nightly Maintenance', ar: 'التذكيرات التلقائية، تنبيهات الحضور، والمهام الليلية' },
-        goal: { en: 'Reduces patient no-shows and runs nightly Keep-Last-3 pruning hands-free.', ar: 'يقلل نسبة غياب المرضى ويشغل تنظيف السجلات ليلاً تلقائياً.' },
-        tools: 'Supabase Edge Functions · pg_cron (0 2 * * *)',
+        role: { en: '1 GB Fixed Object Storage Vault & Compressed Cold Archive', ar: 'مخزن الملفات الثابت (1 GB) والأرشيف البارد المضغوط' },
+        goal: { en: 'Holds gzip-compressed historical clinical archives (#4+ visits) while keeping raw dental X-rays off the 1 GB cloud budget.', ar: 'يحفظ الأرشيف الطبي المضغوط للزيارات الأقدم من 3 مع إبقاء صور الأشعة الثقيلة خارج رصيد 1GB.' },
+        tools: '1 GB Object Storage · Gzip JSON Archive · Offline Local X-Rays',
+        sqlOrSchema: 'Text-only + Gzip Archive: ~0.02 GB/yr (2% of 1 GB!)\nRaw 2 MB X-Rays: ~17.8 GB/yr -> fills 1 GB vault in ~20 days!',
         details: {
-          en: 'Sends automated booking reminders, triggers "leave for the clinic now" notifications when a patient’s live ETA reaches ~20 min, and runs the transactional Keep-Last-3 job at 02:00 AM.',
-          ar: 'يرسل تذكير المواعيد، وينبه المريض قبل 20 دقيقة من دوره، ويشغل مهمة الاحتفاظ بآخر 3 زيارات الساعة 02:00 فجراً.'
+          en: 'On a strict 1 GB storage + 5 GB bandwidth hardware budget, dental X-rays must stay offline on the clinic workstation (or external drive), while PostgreSQL stores text notes, tooth numbers, and diagnoses (0 KB file bloat!).',
+          ar: 'ضمن ميزانية 1GB تخزين و5GB نقل، تبقى صور الأشعة الثقيلة محلياً في حاسوب العيادة، بينما تحفظ القاعدة النصوص وأرقام الأسنان والتشخيص بحجم شبه صفري.'
         },
-        limitNote: { en: 'Uses <15,000 invocations/mo vs 500,000 Free Edge Function limit (<3%).', ar: 'يستهلك أقل من 15,000 استدعاء شهرياً مقارنة بحد 500,000 المجاني (<3%).' }
+        limitNote: { en: 'Try switching "Medical Files" to Raw X-Rays (2 MB) to watch the 1 GB Vault turn crimson!', ar: 'جرّب تحويل خيار الملفات إلى "أشعة 2MB" لترى كيف يمتلئ مخزن 1GB خلال أيام!' }
+      }
+    },
+
+    // LANE 5 — REALTIME BROADCAST & $0 AUTOMATION (x = 1783)
+    {
+      id: 'rt_tower', zone: 'z5', symbol: 'broadcast_tower', x: 1783, y: 340, w: 202, h: 196, color: 'green',
+      title: 'Broadcast Tower',
+      sub: '200 Socks · 2M Msgs',
+      badge: 'SCOPED SIGNAL',
+      spec: {
+        role: { en: 'Scoped Realtime Broadcast Tower (200 Sockets · 2M Msgs/mo)', ar: 'برج البث اللحظي الموجّه (200 اتصال · 2M رسالة/شهر)' },
+        goal: { en: 'Pushes instant <300ms updates for approvals, counter-offers, live queue shifts, and Emergency Freeze alerts with zero polling.', ar: 'يبث تحديثات الموافقة والوقت البديل والطابور وحالة الطوارئ في أقل من 300ms بصفر Polling.' },
+        tools: 'clinic:queue · dentist:chair · patient:{id}:status (3 recipients/ev)',
+        sqlOrSchema: 'Broadcast Payload (~180 B): { event: "COUNTER_OFFER" | "ETA_SHIFT" | "EMERGENCY_FREEZE" }',
+        details: {
+          en: 'Sends tiny invalidation events ONLY to the Solo Dentist + optional Reception Desk + the 1 affected patient (3 recipients/event instead of 80+!). Never transmits raw medical notes over WebSockets.',
+          ar: 'يرسل إشارات خفيفة جداً فقط للطبيب والاستقبال والمريض المعني (3 مستقبلين بدل 80+)، ولا يبث أي بيانات طبية حساسة أبداً.'
+        },
+        limitNote: { en: 'Fixed Ceilings: 200 concurrent sockets & 2,000,000 msgs/mo. Scoped + Today-Only keeps usage <15%!', ar: 'السقف الثابت: 200 اتصال و2M رسالة/شهر. البث الموجّه + مرضى اليوم يبقون الاستهلاك تحت 15%!' }
       }
     },
     {
-      id: 'storage_arc', zone: 'z5', type: 'db', x: 1403, y: 514, w: 248, h: 132, color: 'purple',
-      title: 'Cold Archive & Files',
-      sub: 'Legal Vault + X-Ray Storage',
-      bullets: ['Encrypted #4+ Clinical Vault', 'Text: 0 GB · X-Rays -> R2!'],
-      badge: '1GB FREE / 100GB PRO',
+      id: 'cron_worker', zone: 'z5', symbol: 'cron_worker', x: 1783, y: 740, w: 202, h: 184, color: 'blue',
+      title: 'Cron & $0 Automation',
+      sub: 'Last-3 · Ping · pg_dump',
+      badge: '500K / MO · $0',
       spec: {
-        role: { en: 'Encrypted Legal Cold Archive & Optional Dental File Storage', ar: 'الأرشيف البارد المشفر وتخزين الملفات والأشعة' },
-        goal: { en: 'Preserves legally required old records outside hot PostgreSQL and isolates heavy dental X-rays.', ar: 'يحفظ السجلات الطبية القديمة قانونياً خارج الجداول الساخنة ويعزل صور الأشعة الثقيلة.' },
-        tools: 'Encrypted Archive · Optional Cloudflare R2 ($0 Egress) + WebP',
+        role: { en: 'pg_cron + $0 GitHub Actions Keep-Alive, Backups & Reminders', ar: 'مهام pg_cron وأتمتة $0 لمنع السبات والنسخ الاحتياطي' },
+        goal: { en: 'Solves the 2 operational limits of fixed $0 hosting automatically: daily keep-alive ping (no 7-day sleep) + nightly encrypted `pg_dump` backup + Keep-Last-3 pruning.', ar: 'يحل قيدي الخادم المجاني بـ $0: نبضة يومية تمنع سبات الـ 7 أيام + نسخ pg_dump مشفر ليلاً + تنظيف آخر 3 زيارات + التذكيرات.' },
+        tools: 'pg_cron (02:00 AM) · Edge Reminders (500k/mo) · GitHub Actions ($0)',
+        sqlOrSchema: '0 2 * * * -> prune_keep_last_3() (-85% old rows)\n0 3 * * * -> GitHub Actions: pg_dump | gpg -> Private Backup\n0 6 * * * -> GitHub Actions: SELECT 1 health ping (Prevents 7d pause!)',
         details: {
-          en: 'Text-only clinics use ~0 GB Storage. If you later upload 2 MB dental X-rays, offload images to Cloudflare R2 ($0 egress) so clinic bandwidth stays cheap.',
-          ar: 'بالنصوص فقط الاستهلاك ~0GB. إذا أضفت صور أشعة 2MB لاحقاً، انقلها إلى Cloudflare R2 (صفر رسوم Egress).'
+          en: 'Runs nightly Keep-Last-3 archive/pruning, sends 24h booking & "Leave Home Now" reminders (~8,760 calls/mo vs 500,000 ceiling), and executes free GitHub Actions jobs for zero-sleep uptime and encrypted external backups.',
+          ar: 'يشغل تنظيف آخر 3 زيارات ليلاً، ويرسل تذكيرات المواعيد (أقل من 2% من سقف 500k)، وينفذ مهام GitHub Actions مجاناً لمنع السبات وحفظ نسخ مشفرة خارجياً.'
         },
-        limitNote: { en: 'Try switching "Medical Files" slider to X-Rays (2 MB) to see why R2 offload matters!', ar: 'جرّب تغيير "الملفات والصور" إلى "أشعة أسنان 2MB" لترى متى تحتاج Cloudflare R2 فوراً!' }
-      }
-    },
-    {
-      id: 'backups', zone: 'z5', type: 'prism', x: 1403, y: 710, w: 248, h: 132, color: 'yellow',
-      title: 'Backups, PITR & 24/7 SLA',
-      sub: 'Disaster Recovery Shield',
-      bullets: ['Free: 7d pause · 0 auto-bk', 'Pro $25: Daily + PITR + 24/7', 'Quarterly restore drill'],
-      badge: 'PRO REQUIRED LIVE',
-      spec: {
-        role: { en: 'Automated Daily Backups, Point-in-Time Recovery & Zero Pause', ar: 'النسخ الاحتياطية اليومية، الاستعادة اللحظية، وضمان 24/7' },
-        goal: { en: 'Guarantees patient data can never be lost and 3:00 AM bookings never hit a paused database.', ar: 'يضمن عدم ضياع بيانات المرضى أبداً وعدم توقف الحجز الليلي.' },
-        tools: 'Supabase Pro ($25/mo) · Daily Backups · PITR · External pg_dump',
-        details: {
-          en: 'Supabase Free is ideal for building & testing, but pauses after 7 idle days and includes no automated backups. Switching to Pro ($25/mo) before live clinic launch activates 24/7 uptime + Daily Backups + PITR.',
-          ar: 'الخطة المجانية ممتازة للتطوير والتجربة، لكنها تتوقف بعد 7 أيام خمول وبلا نسخ تلقائية. الترقية إلى Pro ($25/شهر) قبل الإطلاق تضمن الاستمرارية والنسخ اليومي.'
-        },
-        limitNote: { en: 'Always glows AMBER/RED while Plan = Free to remind you before going live!', ar: 'يضيء باللون التحذيري طالما الخطة Free كتذكير واضح قبل الإطلاق الحقيقي!' }
+        limitNote: { en: 'Zero paid plan needed: keep "$0 Keep-Alive + pg_dump" enabled to stay 100% protected!', ar: 'لا حاجة لخطة مدفوعة: إبقاء مهام $0 مفعّلة يحمي العيادة 100%!' }
       }
     }
   ],
 
-  /* ==================== FULL CONNECTIVITY GRAPH ==================== */
+  /* ==================== EXPLICIT PORT-TO-PORT ROUTING GRAPH ==================== */
   LINKS: [
-    // Portals -> Shield & Auth
-    { id: 'l_p_cache', from: 'p_web', to: 'cache', style: 'solid' },
-    { id: 'l_p_auth',  from: 'p_web', to: 'auth', style: 'dashed' },
-    { id: 'l_r_cache', from: 'r_desk', to: 'cache', style: 'solid' },
-    { id: 'l_r_deb',   from: 'r_desk', to: 'debounce', style: 'solid' },
-    { id: 'l_d_deb',   from: 'd_chair', to: 'debounce', style: 'solid' },
-    { id: 'l_d_auth',  from: 'd_chair', to: 'auth', style: 'dashed' },
-    { id: 'l_a_auth',  from: 'admin', to: 'auth', style: 'solid' },
-    { id: 'l_r_back',  from: 'r_desk', to: 'backoff', style: 'dashed' },
+    // Lane 1 -> Lane 2 (116px open corridor!)
+    { id: 'l_p_cache',  from: 'patient_app', fromPort: 'right',    to: 'cache_chip',       toPort: 'leftTop', style: 'solid',  label: 'Slots / Req',  labelT: 0.45 },
+    { id: 'l_p_auth',   from: 'patient_app', fromPort: 'rightBot', to: 'shield_gate',      toPort: 'leftTop', style: 'dashed' },
+    { id: 'l_d_cache',  from: 'dentist_ws',  fromPort: 'rightTop', to: 'cache_chip',       toPort: 'leftBot', style: 'solid',  label: 'Chair Cache',  labelT: 0.56 },
+    { id: 'l_d_auth',   from: 'dentist_ws',  fromPort: 'rightBot', to: 'shield_gate',      toPort: 'left',    style: 'solid',  label: 'Chair Auth',   labelT: 0.48 },
+    { id: 'l_r_auth',   from: 'desk_screen', fromPort: 'right',    to: 'shield_gate',      toPort: 'leftBot', style: 'dashed', label: 'Check-In',     labelT: 0.50 },
 
-    // Shield -> 3 Core Engines
-    { id: 'l_c_sched', from: 'cache', to: 'e_sched', style: 'solid', label: 'Slots / Book' },
-    { id: 'l_c_queue', from: 'cache', to: 'e_queue', style: 'beat',  label: 'Queue State' },
-    { id: 'l_d_mem',   from: 'debounce', to: 'e_mem', style: 'solid', label: 'Search / Chair' },
-    { id: 'l_a_sched', from: 'auth', to: 'e_sched', style: 'dashed' },
-    { id: 'l_a_mem',   from: 'auth', to: 'e_mem', style: 'dashed' },
-    { id: 'l_b_queue', from: 'backoff', to: 'e_queue', style: 'dashed', label: 'Resync' },
+    // Lane 2 -> Lane 3A (110px open corridor!)
+    { id: 'l_c_api',    from: 'cache_chip',  fromPort: 'rightTop', to: 'api_server',       toPort: 'left',    style: 'solid',  label: 'Cap + Slots',  labelT: 0.48 },
+    { id: 'l_c_app',    from: 'cache_chip',  fromPort: 'rightBot', to: 'approval_gate',    toPort: 'leftTop', style: 'solid',  label: 'Review Req',   labelT: 0.52 },
+    { id: 'l_s_app',    from: 'shield_gate', fromPort: 'rightTop', to: 'approval_gate',    toPort: 'leftBot', style: 'dashed' },
+    { id: 'l_s_emg',    from: 'shield_gate', fromPort: 'rightBot', to: 'emergency_switch', toPort: 'left',    style: 'dashed', label: 'Owner Only',   labelT: 0.50 },
 
-    // 3 Engines -> PostgreSQL Tables
-    { id: 'l_es_ts',   from: 'e_sched', to: 'tbl_sched', style: 'solid', label: 'Work Hours' },
-    { id: 'l_es_ta',   from: 'e_sched', to: 'tbl_appts', style: 'solid', label: 'Atomic GiST' },
-    { id: 'l_eq_ta',   from: 'e_queue', to: 'tbl_appts', style: 'solid', label: 'Live Status' },
-    { id: 'l_em_tp',   from: 'e_mem',   to: 'tbl_patients', style: 'solid', label: '5 Counters' },
-    { id: 'l_em_tc',   from: 'e_mem',   to: 'tbl_consults', style: 'solid', label: 'Last 3 Hot' },
-    { id: 'l_em_rls',  from: 'e_mem',   to: 'tbl_rls', style: 'dashed', label: 'Role RLS' },
+    // Lane 3A <-> Lane 3B (88px horizontal & 140px+ vertical open corridors!)
+    { id: 'l_api_app',  from: 'api_server',       fromPort: 'bottom',   to: 'approval_gate', toPort: 'top',     style: 'solid', label: 'GiST Hold',    labelT: 0.50 },
+    { id: 'l_ewma_api', from: 'ewma_learner',     fromPort: 'leftTop',  to: 'api_server',    toPort: 'right',   style: 'beat',  label: 'Learned Min',  labelT: 0.50 },
+    { id: 'l_app_q',    from: 'approval_gate',    fromPort: 'right',    to: 'queue_pipe',    toPort: 'leftTop', style: 'solid', label: 'Day Queue',    labelT: 0.50 },
+    { id: 'l_ewma_q',   from: 'ewma_learner',     fromPort: 'bottom',   to: 'queue_pipe',    toPort: 'top',     style: 'beat',  label: 'Live ETA',     labelT: 0.50 },
+    { id: 'l_emg_q',    from: 'emergency_switch', fromPort: 'right',    to: 'queue_pipe',    toPort: 'leftBot', style: 'swap',  label: 'Freeze / Shift', labelT: 0.50 },
 
-    // PostgreSQL -> Realtime, Jobs, Archive & Backups
-    { id: 'l_ta_rt',   from: 'tbl_appts', to: 'rt_hub', style: 'beat', label: 'Delta Ping' },
-    { id: 'l_ta_job',  from: 'tbl_appts', to: 'edge_jobs', style: 'dashed', label: '24h / ETA' },
-    { id: 'l_tc_arc',  from: 'tbl_consults', to: 'storage_arc', style: 'dashed', label: 'Archive #4+' },
-    { id: 'l_rls_bk',  from: 'tbl_rls', to: 'backups', style: 'dashed', label: 'Daily / PITR' }
+    // Lane 3B -> Lane 4 (103px open corridor!)
+    { id: 'l_ewma_db',  from: 'ewma_learner', fromPort: 'right',    to: 'pg_db',         toPort: 'leftTop', style: 'solid',  label: 'EWMA O(1)',    labelT: 0.50 },
+    { id: 'l_q_db',     from: 'queue_pipe',   fromPort: 'rightTop', to: 'pg_db',         toPort: 'leftBot', style: 'solid',  label: 'Atomic SQL',   labelT: 0.52 },
+    { id: 'l_db_vault', from: 'pg_db',        fromPort: 'bottom',   to: 'storage_vault', toPort: 'top',     style: 'dashed', label: 'Archive #4+',  labelT: 0.50 },
+
+    // Lane 4 -> Lane 5 (86px open corridor!)
+    { id: 'l_db_rt',    from: 'pg_db',         fromPort: 'rightTop', to: 'rt_tower',    toPort: 'left',    style: 'beat',   label: 'Scoped Ping',  labelT: 0.50 },
+    { id: 'l_db_cron',  from: 'pg_db',         fromPort: 'rightBot', to: 'cron_worker', toPort: 'leftTop', style: 'dashed', label: 'Last-3 / Dump', labelT: 0.52 },
+    { id: 'l_v_cron',   from: 'storage_vault', fromPort: 'right',    to: 'cron_worker', toPort: 'leftBot', style: 'dashed', label: '$0 Backup',    labelT: 0.50 },
+
+    // Clean Top Return Bus Highway (y = 26 above all 5 lanes — zero crossings!)
+    { id: 'l_rt_bus',   from: 'rt_tower',      fromPort: 'top',      to: 'patient_app', toPort: 'top',     style: 'beat',   label: 'Scoped <300ms Push -> Dentist · Desk · Today Patient', busY: 26 }
   ],
 
-  /* ==================== 6 LIVE INTERACTIVE SYSTEM SCENARIOS ==================== */
+  /* ==================== 6 LIVE INTERACTIVE CLINICAL & HARDWARE SCENARIOS ==================== */
   SCENARIOS: [
     {
       id: 'normal',
       icon: '●',
-      label: { en: '24/7 Live Clinic', ar: 'عمل العيادة 24/7' },
+      label: { en: 'Normal Solo Clinic', ar: 'عمل العيادة الطبيعي' },
       banner: {
-        en: 'All 20 units working together: 24/7 bookings, live queue sync, instant chair recall, and nightly retention.',
-        ar: 'كل الوحدات الـ20 تعمل بتناغم: حجوزات 24/7، مزامنة الطابور، شاشة الطبيب الفورية، والحفظ الذكي.'
+        en: 'All 14 illustrated hardware units running smoothly on fixed $0 limits: Patient picks treatment -> Doctor approves -> Live Queue -> EWMA learns real speed -> Scoped Broadcast.',
+        ar: 'كل الوحدات الـ14 تعمل بسلاسة ضمن حدود الخادم الثابت ($0): المريض يختار العلاج ← الطبيب يوافق ← طابور اليوم ← EWMA يتعلم سرعتك ← بث موجّه.'
       },
-      configPatch: null,
+      configPatch: { clinicFrozen: false },
       highlightNodes: null,
       packets: [
-        { from: 'p_web', to: 'cache', kind: 'req', count: 1, speed: 0.44 },
-        { from: 'cache', to: 'e_sched', kind: 'req', count: 1, speed: 0.44 },
-        { from: 'e_sched', to: 'tbl_appts', kind: 'write', count: 1, speed: 0.44 },
-        { from: 'r_desk', to: 'cache', kind: 'req', count: 1, speed: 0.4 },
-        { from: 'e_queue', to: 'tbl_appts', kind: 'write', count: 1, speed: 0.42 },
-        { from: 'tbl_appts', to: 'rt_hub', kind: 'back', count: 2, speed: 0.48 },
-        { from: 'rt_hub', to: 'r_desk', kind: 'back', count: 1, speed: 0.25 },
-        { from: 'd_chair', to: 'debounce', kind: 'req', count: 1, speed: 0.44 },
-        { from: 'e_mem', to: 'tbl_consults', kind: 'back', count: 1, speed: 0.46 },
-        { from: 'tbl_consults', to: 'storage_arc', kind: 'write', count: 1, speed: 0.3 }
+        { link: 'l_p_cache', kind: 'req', count: 1, speed: 0.45 },
+        { link: 'l_c_api',   kind: 'req', count: 1, speed: 0.45 },
+        { link: 'l_api_app', kind: 'write', count: 1, speed: 0.45 },
+        { link: 'l_app_q',   kind: 'back', count: 1, speed: 0.45 },
+        { link: 'l_ewma_api',kind: 'write', count: 1, speed: 0.38 },
+        { link: 'l_q_db',    kind: 'write', count: 1, speed: 0.45 },
+        { link: 'l_db_rt',   kind: 'back', count: 2, speed: 0.48 },
+        { link: 'l_rt_bus',  kind: 'back', count: 2, speed: 0.24 },
+        { link: 'l_db_cron', kind: 'write', count: 1, speed: 0.30 }
+      ]
+    },
+    {
+      id: 'counter_offer',
+      icon: '🔄',
+      label: { en: 'Doctor Counter-Proposes', ar: 'اقتراح الطبيب لوقت بديل' },
+      banner: {
+        en: 'Patient requests 16:00 (held via GiST) -> Dentist taps "Propose 10:30" -> PostgreSQL atomically releases 16:00 & locks 10:30 -> Scoped Broadcast alerts Patient to 1-tap Confirm!',
+        ar: 'المريض يطلب 16:00 (محجوز بـ GiST) ← الطبيب يقترح 10:30 ← PostgreSQL يحرر 16:00 ويقفل 10:30 ذرياً ← إشعار فوري للمريض للتأكيد بنقرة!'
+      },
+      configPatch: { clinicFrozen: false },
+      highlightNodes: ['patient_app', 'dentist_ws', 'cache_chip', 'api_server', 'approval_gate', 'queue_pipe', 'pg_db', 'rt_tower'],
+      packets: [
+        { link: 'l_p_cache', kind: 'req', count: 2, speed: 0.50 },
+        { link: 'l_c_api',   kind: 'req', count: 2, speed: 0.50 },
+        { link: 'l_d_cache', kind: 'swap', count: 2, speed: 0.48 },
+        { link: 'l_c_app',   kind: 'swap', count: 2, speed: 0.48 },
+        { link: 'l_app_q',   kind: 'swap', count: 2, speed: 0.48 },
+        { link: 'l_q_db',    kind: 'write', count: 2, speed: 0.48 },
+        { link: 'l_db_rt',   kind: 'back', count: 2, speed: 0.54 }
       ]
     },
     {
       id: 'race100',
       icon: '⚡',
-      label: { en: '100 Click 10:00 AM', ar: '100 ضغطة على 10:00' },
+      label: { en: '100 Click Same Slot', ar: '100 ضغطة على نفس الوقت' },
       banner: {
-        en: 'RACE CONDITION TEST: 100 patients click 10:00 AM simultaneously -> PostgreSQL btree_gist commits 1 winner (~2ms) and cleanly rejects 99 with 409!',
-        ar: 'اختبار التصادم: 100 مريض يضغطون على 10:00 في نفس اللحظة ← قفل btree_gist يؤكد 1 فائز فقط ويرفض 99 بأمان (409)!'
+        en: '100 patients click 10:00 AM at the exact same millisecond: pg_advisory_xact_lock checks Daily Cap + PostgreSQL btree_gist locks 1 winner (pending_approval) and rejects 99 with HTTP 409!',
+        ar: '100 مريض يضغطون على 10:00 في نفس الميلي ثانية: القفل يتحقق من السقف اليومي وbtree_gist يحجز لفائز واحد فقط ويرفض 99 برمز 409!'
       },
-      configPatch: null,
-      highlightNodes: ['p_web', 'cache', 'auth', 'e_sched', 'tbl_sched', 'tbl_appts', 'rt_hub'],
+      configPatch: { clinicFrozen: false },
+      highlightNodes: ['patient_app', 'cache_chip', 'api_server', 'approval_gate', 'queue_pipe', 'pg_db'],
       packets: [
-        { from: 'p_web', to: 'cache', kind: 'req', count: 4, speed: 0.62 },
-        { from: 'cache', to: 'e_sched', kind: 'req', count: 4, speed: 0.62 },
-        { from: 'e_sched', to: 'tbl_appts', kind: 'write', count: 2, speed: 0.56 },
-        { from: 'e_sched', to: 'tbl_appts', kind: 'kill', count: 3, speed: 0.52, bounce: true },
-        { from: 'tbl_appts', to: 'rt_hub', kind: 'back', count: 2, speed: 0.5 }
+        { link: 'l_p_cache', kind: 'req', count: 4, speed: 0.72 },
+        { link: 'l_c_api',   kind: 'req', count: 4, speed: 0.72 },
+        { link: 'l_api_app', kind: 'write', count: 1, speed: 0.52 },
+        { link: 'l_c_api',   kind: 'kill', count: 4, speed: 0.78, bounce: true }
       ]
     },
     {
-      id: 'delay15',
-      icon: '⏱',
-      label: { en: '+15m Root Canal Delay', ar: 'تأخر علاج 15 دقيقة' },
+      id: 'ewma_learn',
+      icon: '🧠',
+      label: { en: 'EWMA Duration Learning', ar: 'تعلّم مدة العلاج (EWMA)' },
       banner: {
-        en: 'DYNAMIC QUEUE RIPPLE: Chair #1 runs +15m long -> Live Queue recalculates downstream ETAs -> Scoped Broadcast pushes updated ETA to Reception & "Leave Later" alert to Patient #4 at home.',
-        ar: 'تحديث ديناميكي فوري: تأخر علاج العصب 15 دقيقة ← الطابور يعيد حساب الأوقات ← البث الموجّه يحدث الاستقبال وينبه المريض #4 في منزله.'
+        en: 'Root Canal finishes in 38m vs initial 30m -> EWMA updates learned_avg_min = 0.80×30 + 0.20×38 = 31.6m -> Slot Engine rounds to 35m & Today Live Queue ETAs auto-calibrate in O(1)!',
+        ar: 'علاج عصب استغرق 38 د بدل 30 د ← EWMA يحدث المتوسط (0.8×30 + 0.2×38 = 31.6 د) ← المواعيد القادمة وطابور اليوم يتكيّفان تلقائياً بزمن O(1)!'
       },
-      configPatch: null,
-      highlightNodes: ['d_chair', 'r_desk', 'p_web', 'cache', 'e_queue', 'tbl_appts', 'rt_hub', 'edge_jobs'],
+      configPatch: { clinicFrozen: false, learnedDurationMin: 20 },
+      highlightNodes: ['dentist_ws', 'shield_gate', 'ewma_learner', 'api_server', 'queue_pipe', 'pg_db', 'rt_tower'],
       packets: [
-        { from: 'd_chair', to: 'debounce', kind: 'req', count: 1, speed: 0.46 },
-        { from: 'e_queue', to: 'tbl_appts', kind: 'write', count: 2, speed: 0.48 },
-        { from: 'tbl_appts', to: 'rt_hub', kind: 'back', count: 3, speed: 0.55 },
-        { from: 'tbl_appts', to: 'edge_jobs', kind: 'back', count: 2, speed: 0.5 },
-        { from: 'rt_hub', to: 'p_web', kind: 'back', count: 2, speed: 0.34 },
-        { from: 'rt_hub', to: 'r_desk', kind: 'back', count: 2, speed: 0.34 }
+        { link: 'l_d_auth',   kind: 'write', count: 2, speed: 0.48 },
+        { link: 'l_ewma_db',  kind: 'write', count: 2, speed: 0.50 },
+        { link: 'l_ewma_api', kind: 'back', count: 2, speed: 0.50 },
+        { link: 'l_ewma_q',   kind: 'back', count: 2, speed: 0.50 },
+        { link: 'l_q_db',     kind: 'write', count: 1, speed: 0.46 },
+        { link: 'l_db_rt',    kind: 'back', count: 2, speed: 0.50 }
       ]
     },
     {
-      id: 'chair21',
-      icon: '🦷',
-      label: { en: 'Visit #21 + Keep-Last-3', ar: 'زيارة #21 + آخر 3' },
+      id: 'emergency',
+      icon: '🚨',
+      label: { en: 'Emergency Freeze -> Resume', ar: 'تجميد الطوارئ ← الترحيل' },
       banner: {
-        en: 'CLINICAL MEMORY FLOW: Dentist opens chair card (<100ms) -> saves Visit #21 -> finalize_stats() increments counters once -> nightly pg_cron moves Visit #18 to Cold Archive (-85% hot rows!).',
-        ar: 'مسار السجل الطبي: الطبيب يفتح الملف (<100ms) ← يحفظ الزيارة #21 ← العدادات تزيد +1 ذرياً ← المهمة الليلية تؤرشف الزيارة #18 (توفير 85%)!'
+        en: '🚨 EMERGENCY ACTIVE: Dentist tapped Pause -> ALL new bookings blocked immediately, uncompleted visits moved to Priority Hold Queue (no new time yet). Click "✅ Resume Work" in Limits panel to auto-shift!',
+        ar: '🚨 وضع الطوارئ مفعّل: تم تجميد الحجوزات الجديدة فوراً ونقل المرضى المتبقين لقائمة الأولوية بلا وقت جديد بعد. اضغط "✅ استئناف العمل" لترحيلهم تلقائياً!'
       },
-      configPatch: null,
-      highlightNodes: ['d_chair', 'debounce', 'e_mem', 'tbl_patients', 'tbl_appts', 'tbl_consults', 'edge_jobs', 'storage_arc'],
+      configPatch: { clinicFrozen: true },
+      highlightNodes: ['patient_app', 'dentist_ws', 'shield_gate', 'cache_chip', 'api_server', 'emergency_switch', 'queue_pipe', 'pg_db', 'rt_tower'],
       packets: [
-        { from: 'd_chair', to: 'debounce', kind: 'req', count: 2, speed: 0.48 },
-        { from: 'debounce', to: 'e_mem', kind: 'req', count: 2, speed: 0.48 },
-        { from: 'e_mem', to: 'tbl_patients', kind: 'write', count: 2, speed: 0.48 },
-        { from: 'e_mem', to: 'tbl_consults', kind: 'write', count: 2, speed: 0.48 },
-        { from: 'tbl_consults', to: 'storage_arc', kind: 'write', count: 2, speed: 0.42 }
-      ]
-    },
-    {
-      id: 'wifi',
-      icon: '📡',
-      label: { en: 'Clinic Wi-Fi Drop', ar: 'انقطاع Wi-Fi' },
-      banner: {
-        en: 'RESILIENCE TEST: Clinic internet drops -> Backoff layer pauses gracefully (1s -> 2s -> 4s + jitter) -> zero server flood -> single clean state resync when Wi-Fi returns.',
-        ar: 'اختبار مقاومة الانقطاع: توقف الإنترنت ← طبقة Backoff تنتظر بتدرج ذكي (1s ← 2s ← 4s) ← صفر إغراق للخادم ← مزامنة واحدة نظيفة عند العودة.'
-      },
-      configPatch: null,
-      highlightNodes: ['r_desk', 'd_chair', 'backoff', 'e_queue', 'tbl_appts', 'rt_hub'],
-      packets: [
-        { from: 'r_desk', to: 'backoff', kind: 'kill', count: 2, speed: 0.38, bounce: true },
-        { from: 'backoff', to: 'e_queue', kind: 'back', count: 2, speed: 0.34 },
-        { from: 'tbl_appts', to: 'rt_hub', kind: 'back', count: 1, speed: 0.38 }
+        { link: 'l_p_cache', kind: 'kill', count: 3, speed: 0.72, bounce: true },
+        { link: 'l_s_emg',   kind: 'kill', count: 2, speed: 0.55 },
+        { link: 'l_emg_q',   kind: 'swap', count: 3, speed: 0.48 },
+        { link: 'l_q_db',    kind: 'swap', count: 2, speed: 0.46 },
+        { link: 'l_db_rt',   kind: 'back', count: 2, speed: 0.50 }
       ]
     },
     {
       id: 'stress',
       icon: '🔥',
-      label: { en: 'Stress / Break Limits', ar: 'اختبار كسر الحدود' },
+      label: { en: 'Hardware Limit Stress', ar: 'اختبار ضغط حدود العتاد' },
       banner: {
-        en: 'LIMIT BREAKER PRESET APPLIED: 90 patients/day, 500 bookings/day, 230 online patients, Cache OFF, Global Broadcast, X-Rays ON on Free tier! Inspect RED nodes & click 1-Click Fixes on the right!',
-        ar: 'تفعيل ضغط كسر الحدود: 90 مريضاً/يوم، 500 حجز، 230 متصلاً، كاش معطّل، بث عام، وأشعة 2MB على Free! شاهد الوحدات الحمراء واضغط أزرار الحل الفوري!'
+        en: '🔥 STRESS TEST: Cache OFF + Global Broadcast + All-Browsers Sockets + Keep ALL History + Raw 2 MB X-Rays + 45 pts/day -> Watch exact fixed hardware units glow RED & apply $0 fixes!',
+        ar: '🔥 اختبار الضغط: تعطيل الكاش + بث عام + كل المتصفحين + حفظ الكل + أشعة 2MB + 45 مريضاً ← شاهد أي وحدات عتاد تنهار وطبّق الحلول الهندسية ($0)!'
       },
       configPatch: {
-        plan: 'free',
-        treatedPerDay: 90,
-        bookingsPerDay: 500,
-        onlinePatients: 230,
-        staffOnline: 8,
-        doctors: 1,
+        clinicFrozen: false,
+        maxPatientsPerDay: 45,
+        bookingsPerDay: 240,
+        onlinePatients: 220,
+        learnedDurationMin: 16,
         cacheShield: false,
         realtimeScope: 'global',
+        socketPolicy: 'all_browsers',
         retention: 'keep_all',
         filesMode: 'xrays',
-        trafficMode: 'heavy'
+        zeroCostOps: false
       },
       highlightNodes: null,
       packets: [
-        { from: 'p_web', to: 'cache', kind: 'kill', count: 4, speed: 0.65 },
-        { from: 'cache', to: 'e_sched', kind: 'kill', count: 3, speed: 0.62 },
-        { from: 'e_sched', to: 'tbl_appts', kind: 'kill', count: 3, speed: 0.6 },
-        { from: 'tbl_appts', to: 'rt_hub', kind: 'kill', count: 4, speed: 0.68 },
-        { from: 'tbl_consults', to: 'storage_arc', kind: 'kill', count: 3, speed: 0.55 }
+        { link: 'l_p_cache',  kind: 'kill', count: 4, speed: 0.85 },
+        { link: 'l_c_api',    kind: 'kill', count: 3, speed: 0.85 },
+        { link: 'l_q_db',     kind: 'kill', count: 3, speed: 0.85 },
+        { link: 'l_db_vault', kind: 'kill', count: 3, speed: 0.82 },
+        { link: 'l_db_rt',    kind: 'kill', count: 4, speed: 0.90 }
       ]
     }
   ]

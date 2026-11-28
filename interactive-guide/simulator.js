@@ -1,66 +1,46 @@
 /* ==========================================================================
-   Dentist Clinic Smart Management System — Real-Time Capacity Physics Engine
-   Matches `simulations/capacity_simulation.py` accurately and dynamically
-   computes every limit, node load %, bottleneck, and concrete fix prescription.
+   Solo Dentist Clinic Smart Management System — Fixed Hardware Physics Engine
+   Strictly 1 Solo Dentist (1 Chair, 1 Calendar) running on Fixed Disposable
+   Server Hardware Limits (500 MB Disk · 500 MB RAM · 5 GB Egress · 1 GB Vault
+   · 200 Sockets · 2M RT Msgs · 500k Compute · 50k MAU). Zero paid upsells.
+   Matches `simulations/capacity_simulation.py` 1:1.
    ========================================================================== */
 
 window.ClinicSimulator = (function () {
-  const PLANS = {
-    free: {
-      id: 'free',
-      priceLabel: { en: '$0 / mo (Supabase Free)', ar: '$0 / شهر (Supabase Free)' },
-      dbMb: 500,
-      egressGb: 5.0,
-      rtMsgsMo: 2_000_000,
-      rtConns: 200,
-      storageGb: 1.0,
-      mau: 50_000,
-      autoBackups: false,
-      idlePauseDays: 7,
-      r2Offload: false
+  const FIXED_HARDWARE = {
+    label: {
+      en: 'Fixed Hardware ($0 Budget)',
+      ar: 'عتاد خادم ثابت (ميزانية $0)'
     },
-    pro: {
-      id: 'pro',
-      priceLabel: { en: '$25 / mo (Supabase Pro)', ar: '$25 / شهر (Supabase Pro)' },
-      dbMb: 8_192,
-      egressGb: 250.0,
-      rtMsgsMo: 5_000_000,
-      rtConns: 500,
-      storageGb: 100.0,
-      mau: 100_000,
-      autoBackups: true,
-      idlePauseDays: 0,
-      r2Offload: false
-    },
-    pro_r2: {
-      id: 'pro_r2',
-      priceLabel: { en: '$35–$45 / mo (Pro + R2 CDN)', ar: '$35–$45 / شهر (Pro + R2 CDN)' },
-      dbMb: 16_384,
-      egressGb: 500.0,
-      rtMsgsMo: 10_000_000,
-      rtConns: 1_000,
-      storageGb: 1_000.0,
-      mau: 250_000,
-      autoBackups: true,
-      idlePauseDays: 0,
-      r2Offload: true
-    }
+    dbDiskMb: 500,          // Hard DB disk cap (350 MB safe working zone)
+    dbSafeMb: 350,
+    ramMb: 500,             // 500 MB RAM · 2 Shared ARM vCPU · ~60 direct conns
+    vcpu: '2 Shared ARM',
+    directConns: 60,
+    egressGb: 5.0,          // 5 GB / month dynamic API bandwidth (static CDN = 0 KB)
+    storageGb: 1.0,         // 1 GB object file storage
+    rtConns: 200,           // 200 peak concurrent WebSocket sockets
+    rtMsgsMo: 2_000_000,    // 2,000,000 Realtime messages / month
+    computeCallsMo: 500_000,// 500,000 edge/serverless compute calls / month
+    mau: 50_000,            // 50,000 Monthly Active Users
+    idleSleepDays: 7        // Solved at $0 via daily GitHub Actions health ping
   };
 
   const DEFAULT_CONFIG = {
-    plan: 'free',              // 'free' | 'pro' | 'pro_r2'
-    treatedPerDay: 50,         // 10..180
-    bookingsPerDay: 200,       // 20..1000
-    onlinePatients: 100,       // 5..450
-    staffOnline: 5,            // 1..25
-    workHours: 10,             // 4..16
-    doctors: 1,                // 1..5
-    patientBase: 10000,        // 1000..30000 (historical simulation size)
-    trafficMode: 'heavy',      // 'normal' (1.5x) | 'heavy' (3.0x)
-    cacheShield: true,         // true (TanStack Query + 400ms Debounce) | false (5x uncached)
-    realtimeScope: 'scoped',   // 'scoped' (staff+1) | 'global' (all online)
+    maxPatientsPerDay: 25,     // 10..70 (Solo dentist daily patient cap!)
+    bookingsPerDay: 120,       // 10..400 (24/7 requests incl. pending/counter/cancelled)
+    onlinePatients: 80,        // 5..250 (peak concurrent browsers)
+    workHours: 10,             // 4..14 (single solo dentist workday minus 45m break)
+    learnedDurationMin: 15,    // 8..45 (EWMA self-learned avg visit duration)
+    patientBase: 10000,        // 1000..25000 (Keep-Last-3 benchmark population)
+    clinicFrozen: false,       // false = ACTIVE | true = EMERGENCY FROZEN (Priority Hold)
+    trafficMode: 'heavy',      // 'normal' (1.5x) | 'heavy' (3.0x safety margin)
+    cacheShield: true,         // true (TanStack Query + 400ms Debounce) | false (5x storm)
+    realtimeScope: 'scoped',   // 'scoped' (dentist + desk + 1 pt = 3) | 'global' (all!)
+    socketPolicy: 'today_only',// 'today_only' (today queue only) | 'all_browsers'
     retention: 'keep3_archive',// 'keep3_archive' | 'keep3_delete' | 'keep_all'
-    filesMode: 'none'          // 'none' | 'docs' (200KB) | 'xrays' (2MB)
+    filesMode: 'none',         // 'none' (0 KB) | 'compressed' (100 KB) | 'xrays' (2 MB)
+    zeroCostOps: true          // true ($0 Daily Ping + Nightly Encrypted pg_dump) | false
   };
 
   function clamp(n, min, max) {
@@ -73,282 +53,339 @@ window.ClinicSimulator = (function () {
     return 'good';
   }
 
+  /**
+   * Adaptive Treatment Duration EWMA Learner (O(1) per completed visit).
+   * - Samples 1..10: exact running mean
+   * - Samples >10:   0.80 * oldAvg + 0.20 * actualMin
+   * - Outlier guard: ignores < 3 min or > 2.5x current average
+   * - Slot duration: rounded UP to nearest 5 min (after >= 5 samples)
+   */
+  function computeEwmaStep(oldAvg, actualMin, completedSamples) {
+    if (actualMin < 3 || actualMin > oldAvg * 2.5) {
+      return {
+        ignoredOutlier: true,
+        nextAvg: oldAvg,
+        nextSamples: completedSamples,
+        slotMinutes: Math.ceil(oldAvg / 5) * 5
+      };
+    }
+    const nextSamples = completedSamples + 1;
+    const nextAvg = nextSamples <= 10
+      ? ((oldAvg * completedSamples) + actualMin) / nextSamples
+      : (0.80 * oldAvg) + (0.20 * actualMin);
+    return {
+      ignoredOutlier: false,
+      nextAvg: Number(nextAvg.toFixed(1)),
+      nextSamples,
+      slotMinutes: Math.ceil(nextAvg / 5) * 5
+    };
+  }
+
   function simulate(cfg) {
-    const plan = PLANS[cfg.plan] || PLANS.free;
+    const hw = FIXED_HARDWARE;
     const daysMo = 30;
     const daysYr = 365;
+    const staffScreens = 2; // 1 Solo Dentist Chair + 1 optional Reception Desk
 
-    // 1. Chair & Schedule Capacity (Clinical Time Physics)
-    // Avg real dental appointment ~12 min baseline (mix of 10m follow-ups, 15m checkups, 30m root canals)
-    const totalWorkMins = cfg.doctors * cfg.workHours * 60;
-    const breakMins = cfg.doctors * 45; // 45 min breaks/sterilization per chair
+    // 1. Solo Dentist Chair Capacity & Daily Cap Physics
+    const totalWorkMins = cfg.workHours * 60;
+    const breakMins = 45; // sterilization & lunch window
     const usableMins = Math.max(60, totalWorkMins - breakMins);
-    const avgMinutesAvailable = usableMins / Math.max(1, cfg.treatedPerDay);
-    const requiredMins = cfg.treatedPerDay * 12; // 12 min realistic dental blend
+    const requiredMins = cfg.maxPatientsPerDay * cfg.learnedDurationMin;
     const chairUtilPct = (requiredMins / usableMins) * 100;
+    const maxSafePatientsForDay = Math.max(1, Math.floor((usableMins * 0.90) / Math.max(5, cfg.learnedDurationMin)));
 
-    // 2. Baseline Daily Logical Backend Actions & Dynamic JSON Egress (Turn 18 exact model)
-    // Scaled proportionally to bookingsPerDay (ref 200), treatedPerDay (ref 50), staffOnline (ref 5)
-    const bScale = cfg.bookingsPerDay / 200;
-    const tScale = cfg.treatedPerDay / 50;
-    const sScale = cfg.staffOnline / 5;
+    // Emergency Freeze state: blocks new bookings & holds remaining visits in priority queue
+    const emergencyPausedCount = cfg.clinicFrozen ? Math.max(4, Math.round(cfg.maxPatientsPerDay * 0.65)) : 0;
 
-    // Patient dynamic JSON actions (excluding 0 KB static CDN page shell)
-    const patientOpsDay = Math.round(1420 * bScale);
-    const patientKbDay = (200 * 3 + 200 * 20 + 200 * 5 + 200 * 8 + 400 * 10 + 20 * 5) * bScale; // 11,300 KB at 200 bookings
+    // 2. Daily Logical Backend Actions & Dynamic JSON Bandwidth (Static CDN shell = 0 KB)
+    const bScale = cfg.bookingsPerDay / 120;
+    const tScale = cfg.maxPatientsPerDay / 25;
 
-    // Clinic staff actions
-    const clinicOpsDay = Math.round((10 * sScale) + (150 * sScale) + (100 * tScale));
-    const clinicKbDay = (5 * 3 + 5 * 100 + 50 * 50 + 50 * 20 + 50 * 20) * sScale + (50 * 5 + 50 * 5) * tScale; // 5,515 KB at ref
+    // Patient requests (120/day baseline):
+    // Static shell (0 KB), auth (3 KB), catalog+slots (20 KB), submit pending (5 KB),
+    // approval/counter-offer view (8 KB), status/ETA check 2x (10 KB), counter-reply/cancel (15 * 5 KB)
+    const patientOpsDay = Math.round((120 + 120 + 120 + 120 + 120 + 240 + 15) * bScale); // 855 at ref
+    const patientKbDay = (120 * 3 + 120 * 20 + 120 * 5 + 120 * 8 + 240 * 10 + 15 * 5) * bScale; // 6,795 KB at ref
 
-    const baseOpsDay = patientOpsDay + clinicOpsDay; // 1,680 at default
-    const baseMbDay = (patientKbDay + clinicKbDay) / 1024; // 16.42 MB/day at default
+    // Solo Dentist + optional Receptionist (2 screens):
+    // login (2*3), bootstrap (2*80), approval/counter-offer review (120*6*bScale),
+    // schedule view (30*40), search (25*15*tScale), queue+consult+EWMA finish (50*5*tScale), live queue (30*15)
+    const clinicOpsDay = Math.round(2 + 2 + (120 * bScale) + 30 + (25 * tScale) + (50 * tScale) + 30); // 259 at ref
+    const clinicKbDay = (2 * 3 + 2 * 80) + (120 * 6 * bScale) + (30 * 40) + (25 * 15 * tScale) + (50 * 5 * tScale) + (30 * 15); // 3,161 KB at ref
 
-    // Traffic multiplier: if cacheShield is OFF -> jumps to 5.0x human click storm!
+    const baseOpsDay = patientOpsDay + clinicOpsDay; // 1,114 at default
+    const baseMbDay = (patientKbDay + clinicKbDay) / 1024; // 9.72 MB/day at default
+
+    // Traffic multiplier: Cache OFF explodes to 5.0x uncached click storm
     const mult = !cfg.cacheShield ? 5.0 : (cfg.trafficMode === 'heavy' ? 3.0 : 1.5);
     const opsDay = Math.round(baseOpsDay * mult);
     const opsMo = opsDay * daysMo;
-    const opsYr = opsDay * daysYr;
-
-    // Dynamic JSON egress (MB/month)
     const jsonEgressMoMb = baseMbDay * mult * daysMo;
 
-    // File / X-Ray Storage & File Egress impact
-    const fileKbPerVisit = cfg.filesMode === 'xrays' ? 2048 : cfg.filesMode === 'docs' ? 200 : 0;
-    const storageMoMb = (cfg.treatedPerDay * daysMo * fileKbPerVisit) / 1024;
-    const storageYrGb = (cfg.treatedPerDay * daysYr * fileKbPerVisit) / (1024 * 1024);
-    // Each uploaded file viewed ~2.5 times (dentist + follow-up + patient); if R2 offload active -> 0 Supabase file egress
-    const fileEgressMoMb = plan.r2Offload ? 0 : storageMoMb * 2.5;
+    // File storage & file egress (1 GB hard storage vault)
+    const fileKbPerVisit = cfg.filesMode === 'xrays' ? 2048 : cfg.filesMode === 'compressed' ? 100 : 0;
+    const storageMoMb = (cfg.maxPatientsPerDay * daysMo * fileKbPerVisit) / 1024;
+    const storageYrGb = (cfg.maxPatientsPerDay * daysYr * fileKbPerVisit) / (1024 * 1024);
+    const fileEgressMoMb = storageMoMb * 2.2; // viewed on upload + dentist chair + follow-up
 
     const totalEgressMoGb = (jsonEgressMoMb + fileEgressMoMb) / 1024;
-    const egressPct = (totalEgressMoGb / plan.egressGb) * 100;
+    const egressPct = (totalEgressMoGb / hw.egressGb) * 100;
 
-    // 3. Realtime Connections & Broadcast Messages
-    const peakConns = cfg.staffOnline + cfg.onlinePatients;
-    const connsPct = (peakConns / plan.rtConns) * 100;
+    // 3. Peak Live WebSockets & Realtime Broadcast Messages
+    const activePatientSockets = cfg.socketPolicy === 'today_only'
+      ? Math.min(cfg.onlinePatients, cfg.maxPatientsPerDay)
+      : cfg.onlinePatients;
+    const peakConns = staffScreens + activePatientSockets;
+    const connsPct = (peakConns / hw.rtConns) * 100;
 
     const recipientsPerEvent = cfg.realtimeScope === 'scoped'
-      ? (cfg.staffOnline + 1)
-      : Math.max(cfg.staffOnline + 1, peakConns);
-    const baseRtDay = (cfg.bookingsPerDay + cfg.treatedPerDay) * recipientsPerEvent;
-    const rtMsgsDay = Math.round(baseRtDay * mult);
+      ? (staffScreens + 1) // Solo Dentist + Optional Desk + 1 Affected Patient = 3
+      : Math.max(staffScreens + 1, staffScreens + cfg.onlinePatients);
+    const eventsPerDay = cfg.bookingsPerDay + (cfg.maxPatientsPerDay * 3); // booking/approval + arrival/chair/EWMA finish
+    const rtMsgsDay = Math.round(eventsPerDay * recipientsPerEvent * mult);
     const rtMsgsMo = rtMsgsDay * daysMo;
-    const rtMsgsPct = (rtMsgsMo / plan.rtMsgsMo) * 100;
+    const rtMsgsPct = (rtMsgsMo / hw.rtMsgsMo) * 100;
 
-    // 4. Database Growth (Year 1 & Year 3) + Keep-Last-3 Retention Physics
-    // Returning patient realism: ~35% unique new profiles/day + 65% returning reuse,
-    // plus worst-case reference calculation matching Turn 16/28.
+    // 4. PostgreSQL Disk Growth (500 MB Fixed Hardware) & Keep-Last-3 Retention
     const bookingRowKb = 1.5;
     const visitRowKb = 2.0;
     const profileRowKb = 1.0;
     const overhead = 1.5;
-
-    // Raw annual growth WITHOUT retention pruning (conservative model matching Python simulator)
-    const rawDailyDbKb = (cfg.bookingsPerDay * bookingRowKb + cfg.treatedPerDay * visitRowKb + cfg.bookingsPerDay * profileRowKb) * overhead;
+    // Realistic solo clinic returning patient ratio (~38% brand-new profiles, 62% returning)
+    const rawDailyDbKb = (cfg.bookingsPerDay * bookingRowKb + cfg.maxPatientsPerDay * visitRowKb + (cfg.bookingsPerDay * 0.45) * profileRowKb) * overhead;
     const rawYr1Mb = (rawDailyDbKb * daysYr) / 1024;
-    const auditFactor = cfg.trafficMode === 'heavy' ? 1.5 : 1.0;
+    const auditFactor = cfg.trafficMode === 'heavy' ? 1.35 : 1.0;
 
-    // Retention factor on active PostgreSQL hot tables:
-    // Keep-Last-3 cuts historical completed appointment+consultation accumulation dramatically (~70-85% reduction over multi-year lifetime)
-    const retentionHotFactor = cfg.retention === 'keep_all' ? 1.0 : 0.28;
     const dbYr1HotMb = rawYr1Mb * auditFactor * (cfg.retention === 'keep_all' ? 1.0 : 0.42);
-    const dbYr3HotMb = rawYr1Mb * auditFactor * (cfg.retention === 'keep_all' ? 3.0 : (0.42 + 2 * retentionHotFactor));
-    const dbYr1Pct = (dbYr1HotMb / plan.dbMb) * 100;
-    const dbYr3Pct = (dbYr3HotMb / plan.dbMb) * 100;
+    const dbYr3HotMb = rawYr1Mb * auditFactor * (cfg.retention === 'keep_all' ? 3.0 : (0.42 + 2 * 0.28));
+    const dbYr1Pct = (dbYr1HotMb / hw.dbDiskMb) * 100;
+    const dbYr3Pct = (dbYr3HotMb / hw.dbDiskMb) * 100;
+    const dbRiskPct = Math.max(dbYr1Pct, dbYr3Pct);
 
-    // Keep-Last-3 benchmark at user's chosen patientBase x 20 visits
+    // Keep-Last-3 Benchmark at patientBase x 20 historical visits
     const histRowsBefore = cfg.patientBase * 20;
     const histRowsAfter = cfg.retention === 'keep_all' ? histRowsBefore : cfg.patientBase * 3;
-    const histReductionPct = cfg.retention === 'keep_all' ? 0 : 85.0;
     const savedMbBenchmark = ((histRowsBefore - histRowsAfter) * (bookingRowKb + visitRowKb) * overhead) / 1024;
 
-    // 5. Storage Quota % (Year 1 cumulative files + optional Cold Archive if inside Supabase Storage)
-    const archiveYr1Gb = cfg.retention === 'keep3_archive' ? ((rawYr1Mb * 0.58) / 1024) : 0;
+    // 5. Object Storage Vault (1 GB Fixed Hardware: Optional Files + Compressed Cold Archive)
+    const archiveYr1Gb = cfg.retention === 'keep3_archive' ? ((rawYr1Mb * 0.58 * 0.25) / 1024) : 0; // gzip JSON archive ~4x smaller
     const totalStorageYr1Gb = storageYrGb + archiveYr1Gb;
-    const storagePct = (totalStorageYr1Gb / plan.storageGb) * 100;
+    const storagePct = (totalStorageYr1Gb / hw.storageGb) * 100;
+    const daysUntilStorageFull = fileKbPerVisit > 0
+      ? Math.max(1, Math.round((hw.storageGb * 1024 * 1024) / Math.max(1, cfg.maxPatientsPerDay * fileKbPerVisit)))
+      : 9999;
 
-    // 6. Monthly Active Users (upper bound)
-    const mauMax = cfg.bookingsPerDay * daysMo + cfg.staffOnline;
-    const mauPct = (mauMax / plan.mau) * 100;
+    // 6. Compute Invocations (500k/mo) & 500 MB RAM / 2 vCPU Working-Set Pressure
+    const computeCallsMo = Math.round((cfg.bookingsPerDay * 2 + cfg.maxPatientsPerDay * 2) * daysMo + (cfg.zeroCostOps ? 60 : 0));
+    const computePct = (computeCallsMo / hw.computeCallsMo) * 100;
 
-    // 7. Compute Per-Node Live Loads (0..100%) so EVERY component on the master diagram reacts!
+    const ramBaseMb = 110; // PostgreSQL engine + extensions (btree_gist, pg_cron)
+    const ramWorkingSetMb = (dbYr1HotMb * 0.45) + (cfg.cacheShield ? 28 : 165) + (cfg.retention === 'keep_all' ? 75 : 15) + (opsMo / 5000);
+    const ramUsedMb = Math.min(hw.ramMb * 1.15, ramBaseMb + ramWorkingSetMb);
+    const ramPct = (ramUsedMb / hw.ramMb) * 100;
+
+    const mauMax = Math.min(cfg.bookingsPerDay * daysMo + staffScreens, cfg.patientBase + cfg.bookingsPerDay * 10);
+    const mauPct = (mauMax / hw.mau) * 100;
+
+    // 7. Live Load % for all 14 Illustrated 2.5D System Design Objects
     const nodeLoads = {
-      p_web: clamp(Math.round((cfg.onlinePatients / 180) * 100), 12, 100),
-      r_desk: clamp(Math.round((cfg.treatedPerDay / 75) * 100), 15, 100),
-      d_chair: clamp(Math.round(chairUtilPct), 15, 100),
-      admin: clamp(Math.round(Math.max(dbYr1Pct, egressPct, connsPct) * 0.8), 10, 100),
+      patient_app: cfg.clinicFrozen ? 96 : clamp(Math.round((cfg.onlinePatients / 180) * 100), 14, 100),
+      dentist_ws: clamp(Math.round(chairUtilPct), 15, 100),
+      desk_screen: clamp(Math.round((cfg.maxPatientsPerDay / 50) * 85), 14, 100),
 
-      cache: cfg.cacheShield ? clamp(Math.round(18 + mult * 8), 15, 65) : 100,
-      debounce: cfg.cacheShield ? clamp(Math.round(12 + bScale * 10), 12, 60) : 96,
-      auth: clamp(Math.round(mauPct * 1.4 + 10), 10, 100),
-      backoff: clamp(Math.round(connsPct * 0.65), 10, 100),
+      cache_chip: cfg.cacheShield ? clamp(Math.round(16 + mult * 9), 15, 58) : 100,
+      shield_gate: clamp(Math.round(14 + mauPct * 1.4 + (opsMo / 300000) * 28), 14, 92),
 
-      e_sched: clamp(Math.round(16 + (cfg.bookingsPerDay / 600) * 75), 14, 100),
-      e_queue: clamp(Math.round(chairUtilPct * 0.85), 14, 100),
-      e_mem: clamp(Math.round(cfg.retention === 'keep_all' ? Math.min(100, 35 + dbYr3Pct * 0.6) : 18 + tScale * 10), 14, 100),
+      api_server: clamp(Math.round(Math.max(ramPct * 0.72, (cfg.bookingsPerDay / 380) * 88)), 16, 100),
+      approval_gate: cfg.clinicFrozen ? 96 : clamp(Math.round(18 + (cfg.bookingsPerDay / 340) * 75), 16, 100),
+      emergency_switch: cfg.clinicFrozen ? 100 : 12,
+      ewma_learner: clamp(Math.round(18 + (cfg.maxPatientsPerDay / 65) * 60), 15, 88),
+      queue_pipe: cfg.clinicFrozen ? 88 : clamp(Math.round(chairUtilPct * 0.92), 14, 100),
 
-      tbl_sched: clamp(Math.round(12 + cfg.doctors * 10), 12, 70),
-      tbl_patients: clamp(Math.round(15 + (cfg.patientBase / 30000) * 45), 14, 85),
-      tbl_appts: clamp(Math.round(Math.max(dbYr1Pct * 0.9, (cfg.bookingsPerDay / 700) * 90)), 15, 100),
-      tbl_consults: clamp(Math.round(cfg.retention === 'keep_all' ? Math.min(100, dbYr1Pct * 1.1) : Math.min(85, 18 + tScale * 14)), 14, 100),
-      tbl_rls: clamp(Math.round(14 + (opsMo / 500000) * 40), 12, 85),
+      pg_db: clamp(Math.round(Math.max(dbRiskPct, ramPct * 0.85)), 15, 100),
+      storage_vault: clamp(Math.round(Math.max(storagePct, cfg.filesMode === 'none' ? 9 : 24)), 9, 100),
 
-      rt_hub: clamp(Math.round(Math.max(connsPct, rtMsgsPct)), 12, 100),
-      edge_jobs: clamp(Math.round(10 + (cfg.bookingsPerDay / 800) * 55), 10, 90),
-      storage_arc: clamp(Math.round(Math.max(storagePct, cfg.filesMode === 'none' ? 8 : 25)), 8, 100),
-      backups: plan.autoBackups ? 18 : 95
+      rt_tower: clamp(Math.round(Math.max(connsPct, rtMsgsPct)), 12, 100),
+      cron_worker: cfg.zeroCostOps ? clamp(Math.round(14 + computePct * 1.2), 14, 85) : 96
     };
 
-    // 8. Actionable Engineering Recommendations ("WHAT BREAKS & EXACTLY WHAT TO CHANGE")
+    // 8. Pure Software & Engineering Optimization Advisor (ZERO Paid Upsells!)
     const recommendations = [];
 
-    if (chairUtilPct > 95) {
-      const neededDoctors = Math.ceil((cfg.treatedPerDay * 12) / (cfg.workHours * 60 - 45));
+    if (cfg.clinicFrozen) {
       recommendations.push({
         severity: 'bad',
         title: {
-          en: `Chair Time Overbooked (${Math.round(chairUtilPct)}% — only ${avgMinutesAvailable.toFixed(1)}m/patient)`,
-          ar: `ضغط وقت الكرسي (${Math.round(chairUtilPct)}% — فقط ${avgMinutesAvailable.toFixed(1)} دقيقة/مريض)`
+          en: `🚨 Emergency Freeze ACTIVE — New Bookings Blocked (${emergencyPausedCount} Visits Held in Priority Queue)`,
+          ar: `🚨 وضع الطوارئ مفعّل — الحجوزات الجديدة مجمّدة (${emergencyPausedCount} مريض في قائمة الأولوية)`
         },
         detail: {
-          en: `${cfg.treatedPerDay} patients/day cannot fit inside ${cfg.doctors} chair × ${cfg.workHours}h. Add Dentist Chair #${Math.min(5, neededDoctors)} or extend clinic hours.`,
-          ar: `${cfg.treatedPerDay} مريضاً يومياً لا تتسع في ${cfg.doctors} كرسي × ${cfg.workHours} ساعة. أضف طبيباً/كرسياً جديداً أو وسّع ساعات العمل.`
+          en: 'No new appointment times are issued while the dentist is away. Click Resume below to atomically shift all paused patients into the earliest valid open slots respecting Daily Cap & EWMA durations.',
+          ar: 'لا تُمنح أي مواعيد جديدة أثناء غياب الطبيب. اضغط "استئناف العمل" لترحيل كل المرضى تلقائياً حسب أولويتهم لأقرب أوقات متاحة دون كسر السقف اليومي.'
         },
-        fixLabel: { en: `Add Chair (${Math.min(5, neededDoctors)} Doctors)`, ar: `أضف كرسي (${Math.min(5, neededDoctors)} أطباء)` },
-        patch: { doctors: Math.min(5, Math.max(cfg.doctors + 1, neededDoctors)) }
+        fixLabel: { en: '✅ Resume Work & Auto-Shift Queue', ar: '✅ استئناف العمل وترحيل المواعيد تلقائياً' },
+        patch: { clinicFrozen: false }
+      });
+    }
+
+    if (chairUtilPct > 95) {
+      recommendations.push({
+        severity: 'bad',
+        title: {
+          en: `Solo Chair Overbooked (${Math.round(chairUtilPct)}% — ${requiredMins}m needed vs ${usableMins}m usable)`,
+          ar: `ضغط كرسي الطبيب (${Math.round(chairUtilPct)}% — تحتاج ${requiredMins} د مقابل ${usableMins} د متاحة)`
+        },
+        detail: {
+          en: `At EWMA avg ${cfg.learnedDurationMin}m/visit inside a ${cfg.workHours}h day (45m break), 1 solo dentist physically fits at most ${maxSafePatientsForDay} patients/day. Lower Daily Cap to ${maxSafePatientsForDay} or extend work hours.`,
+          ar: `بمتوسط علاج ${cfg.learnedDurationMin} دقيقة داخل ${cfg.workHours} ساعات عمل (45 د راحة)، يستوعب الطبيب الواحد فيزيائياً ${maxSafePatientsForDay} مريضاً كحد أقصى. خفّض السقف اليومي أو زد ساعات العمل.`
+        },
+        fixLabel: { en: `Set Daily Cap -> ${maxSafePatientsForDay} pts/day`, ar: `ضبط السقف اليومي ← ${maxSafePatientsForDay} مريضاً` },
+        patch: { maxPatientsPerDay: Math.max(10, Math.min(70, maxSafePatientsForDay)) }
       });
     }
 
     if (!cfg.cacheShield) {
       recommendations.push({
-        severity: egressPct > 75 ? 'bad' : 'warn',
+        severity: egressPct >= 80 || ramPct >= 85 ? 'bad' : 'warn',
         title: {
-          en: `Client Cache & Debounce OFF → 5x Traffic Storm (${totalEgressMoGb.toFixed(2)} GB/mo)`,
-          ar: `الكاش والـ Debounce معطّلان ← عاصفة طلبات 5x (${totalEgressMoGb.toFixed(2)} GB/شهر)`
+          en: `RAM Cache + 400ms Debounce OFF -> 5x Query Storm (${totalEgressMoGb.toFixed(2)} / 5 GB)`,
+          ar: `كاش الذاكرة وـ 400ms معطّلان ← عاصفة 5x (${totalEgressMoGb.toFixed(2)} / 5 GB)`
         },
         detail: {
-          en: 'Every tab switch and typed letter hits PostgreSQL directly. Turn ON TanStack Query Cache + 400ms Debounce to cut backend reads by ~70%.',
-          ar: 'كل نقرة وحرف يضرب قاعدة البيانات مباشرة! فعّل كاش TanStack Query وDebounce 400ms لخفض الضغط بنسبة 70%.'
+          en: 'Every tab switch and search keystroke hammers your 500 MB RAM database directly. Turn ON TanStack Query Cache + 400ms Debounce to cut reads & bandwidth by ~70% at $0.',
+          ar: 'كل نقرة وحرف يضرب خادمك (500 MB RAM) مباشرة! فعّل كاش TanStack Query وتأخير البحث 400ms لخفض الطلبات والنقل بـ 70% مجاناً.'
         },
-        fixLabel: { en: 'Enable Cache + 400ms Shield', ar: 'تفعيل درع الكاش + 400ms' },
+        fixLabel: { en: 'Enable Cache + 400ms Shield ($0)', ar: 'تفعيل درع الكاش + 400ms ($0)' },
         patch: { cacheShield: true }
       });
     }
 
-    if (cfg.realtimeScope === 'global' && rtMsgsPct >= 70) {
+    if (cfg.realtimeScope === 'global' && rtMsgsPct >= 65) {
       recommendations.push({
         severity: rtMsgsPct >= 95 ? 'bad' : 'warn',
         title: {
-          en: `Global Broadcast Blowing Up Realtime (${(rtMsgsMo / 1_000_000).toFixed(2)}M / ${(plan.rtMsgsMo / 1_000_000).toFixed(0)}M msgs)`,
-          ar: `البث العام يستهلك كل رسائل Realtime (${(rtMsgsMo / 1_000_000).toFixed(2)}M رسالة/شهر)`
+          en: `Global Broadcast Flooding 2M Msg Ceiling (${(rtMsgsMo / 1e6).toFixed(2)}M / 2M)`,
+          ar: `البث العام يغرق حد 2M رسالة (${(rtMsgsMo / 1e6).toFixed(2)}M / 2M)`
         },
         detail: {
-          en: `Sending every event to all ${peakConns} online users wastes ~94% of messages. Switch to Scoped Broadcast (staff + 1 patient).`,
-          ar: `إرسال كل حدث لجميع الـ ${peakConns} متصل يهدر ~94% من الرسائل! حوّل إلى البث الموجّه (الموظفون + المريض المعني فقط).`
+          en: `Broadcasting every queue change to all ${staffScreens + cfg.onlinePatients} browsers wastes ~95% of messages. Switch to Scoped Broadcast (Dentist + Desk + 1 affected patient = 3 recipients).`,
+          ar: `إرسال كل تحديث لكل الـ ${staffScreens + cfg.onlinePatients} متصفح يهدر 95% من الرسائل! حوّل للبث الموجّه (الطبيب + الاستقبال + المريض المعني فقط).`
         },
-        fixLabel: { en: 'Switch to Scoped Broadcast', ar: 'التحويل للبث الموجّه' },
+        fixLabel: { en: 'Switch to Scoped Broadcast ($0)', ar: 'التحويل للبث الموجّه ($0)' },
         patch: { realtimeScope: 'scoped' }
       });
     }
 
-    if (connsPct >= 85) {
-      const targetPlan = peakConns > 500 ? 'pro_r2' : 'pro';
-      recommendations.push({
-        severity: connsPct >= 100 ? 'bad' : 'warn',
-        title: {
-          en: `Peak Connections Hit ${peakConns} / ${plan.rtConns} (${Math.round(connsPct)}%)`,
-          ar: `ذروة الاتصالات وصلت ${peakConns} / ${plan.rtConns} (${Math.round(connsPct)}%)`
-        },
-        detail: {
-          en: cfg.plan === 'free'
-            ? 'Free tier caps at 200 concurrent WebSockets. Upgrade to Supabase Pro (500 conns) and auto-disconnect idle future-booking tabs.'
-            : 'Upgrade Realtime pool or only open WebSockets for patients whose appointment is TODAY (never Days 2–30).',
-          ar: cfg.plan === 'free'
-            ? 'حد الخطة المجانية 200 اتصال متزامن. رقِّ إلى Supabase Pro (500 اتصال) وافصل التبويبات الخاملة تلقائياً.'
-            : 'وسّع سعة Realtime ولا تفتح WebSocket إلا لمرضى اليوم فقط (ليس لمواعيد الأسبوع القادم).'
-        },
-        fixLabel: cfg.plan !== targetPlan ? { en: targetPlan === 'pro_r2' ? 'Upgrade to Pro + Scale' : 'Upgrade to Pro ($25/mo)', ar: targetPlan === 'pro_r2' ? 'ترقية إلى Pro + Scale' : 'الترقية إلى Pro ($25/شهر)' } : null,
-        patch: cfg.plan !== targetPlan ? { plan: targetPlan } : null
-      });
-    }
-
-    if (storagePct >= 75 || (cfg.filesMode === 'xrays' && !plan.r2Offload && egressPct >= 75)) {
-      recommendations.push({
-        severity: (storagePct >= 100 || egressPct >= 100) ? 'bad' : 'warn',
-        title: {
-          en: `Dental Files / X-Rays Exhausting Quota (Storage ${totalStorageYr1Gb.toFixed(1)} GB · Egress ${totalEgressMoGb.toFixed(1)} GB)`,
-          ar: `صور الأشعة والملفات تتجاوز الحد (التخزين ${totalStorageYr1Gb.toFixed(1)} GB · النقل ${totalEgressMoGb.toFixed(1)} GB)`
-        },
-        detail: {
-          en: 'Never store raw 2 MB X-rays directly on Free Storage/Egress. Offload images to Cloudflare R2 ($0 egress!) + WebP compression.',
-          ar: 'لا تخزّن صور أشعة بحجم 2MB مباشرة في Supabase Free! انقل الصور إلى Cloudflare R2 (بلا رسوم Egress) مع ضغط WebP.'
-        },
-        fixLabel: { en: 'Enable Pro + Cloudflare R2', ar: 'تفعيل Pro + Cloudflare R2' },
-        patch: { plan: 'pro_r2' }
-      });
-    }
-
-    if (dbYr1Pct >= 75 || dbYr3Pct >= 95) {
-      if (cfg.retention === 'keep_all') {
+    if (connsPct >= 80) {
+      if (cfg.socketPolicy === 'all_browsers') {
         recommendations.push({
-          severity: dbYr1Pct >= 95 ? 'bad' : 'warn',
+          severity: connsPct >= 100 ? 'bad' : 'warn',
           title: {
-            en: `Unbounded DB Growth: ${Math.round(dbYr1HotMb)} MB Yr1 → ${Math.round(dbYr3HotMb)} MB Yr3`,
-            ar: `نمو قاعدة البيانات بلا حد: ${Math.round(dbYr1HotMb)} MB سنة 1 ← ${Math.round(dbYr3HotMb)} MB سنة 3`
+            en: `WebSocket Sockets Near 200 Limit (${peakConns} / 200)`,
+            ar: `اتصالات WebSocket تقترب من حد 200 (${peakConns} / 200)`
           },
           detail: {
-            en: 'Keeping every old visit in hot tables bloats indexes. Enable Keep-Last-3 + Encrypted Cold Archive to cut hot rows by 85% while staying legally compliant.',
-            ar: 'إبقاء كل الزيارات القديمة في الجداول النشطة يبطئ القاعدة. فعّل سياسة آخر 3 زيارات + الأرشيف البارد لتوفير 85% من الصفوف.'
+            en: 'Future-week patients browsing slots do NOT need live WebSockets! Restrict sockets strictly to TODAY’s waiting queue so peak connections drop by ~70% inside the 200 ceiling.',
+            ar: 'مرضى الأسبوع القادم لا يحتاجون اتصال WebSocket حي! احصر الاتصالات بمرضى اليوم فقط لتنخفض الذروة بأكثر من 70% داخل حد 200.'
           },
-          fixLabel: { en: 'Enable Keep-Last-3 + Archive', ar: 'تفعيل آخر 3 + الأرشيف البارد' },
-          patch: { retention: 'keep3_archive' }
+          fixLabel: { en: 'Restrict to Today-Only Sockets ($0)', ar: 'حصر البث بمرضى اليوم فقط ($0)' },
+          patch: { socketPolicy: 'today_only' }
         });
-      } else if (cfg.plan === 'free') {
+      } else {
         recommendations.push({
-          severity: dbYr1Pct >= 100 ? 'bad' : 'warn',
+          severity: 'bad',
           title: {
-            en: `Approaching 500 MB Free DB Ceiling (${Math.round(dbYr3HotMb)} MB by Year 3)`,
-            ar: `الاقتراب من حد 500 MB المجاني (${Math.round(dbYr3HotMb)} MB في السنة 3)`
+            en: `Hard Physical Ceiling: ${peakConns} / 200 Concurrent Today Sockets`,
+            ar: `سقف عتاد فيزيائي: ${peakConns} / 200 اتصال متزامن اليوم`
           },
           detail: {
-            en: 'Upgrade to Supabase Pro ($25/mo) for 8 GB PostgreSQL storage — 16x more space for years of clinic growth.',
-            ar: 'الترقية إلى Supabase Pro ($25/شهر) تمنحك 8 GB مساحة PostgreSQL — 16 ضعف المساحة المجانية!'
+            en: 'Even with Today-Only Sockets enabled, simultaneous live viewers exceed the fixed 200-socket hardware cap. Fall back to 60s cached polling for non-imminent patients.',
+            ar: 'حتى بعد حصر البث بمرضى اليوم، عدد المتصلين يتجاوز سقف الـ 200 اتصال الثابت. استخدم Polling مخبأ كل 60 ثانية للمرضى غير القريبين.'
           },
-          fixLabel: { en: 'Upgrade to Pro ($25/mo)', ar: 'الترقية إلى Pro ($25/شهر)' },
-          patch: { plan: 'pro' }
+          fixLabel: null,
+          patch: null
         });
       }
     }
 
-    if (egressPct >= 80 && cfg.cacheShield && cfg.plan === 'free') {
+    if (storagePct >= 75 || (cfg.filesMode === 'xrays' && egressPct >= 80)) {
       recommendations.push({
-        severity: egressPct >= 100 ? 'bad' : 'warn',
+        severity: (storagePct >= 100 || egressPct >= 100) ? 'bad' : 'warn',
         title: {
-          en: `Monthly Egress Hit ${totalEgressMoGb.toFixed(2)} / ${plan.egressGb} GB`,
-          ar: `نقل البيانات الشهري وصل ${totalEgressMoGb.toFixed(2)} / ${plan.egressGb} GB`
+          en: `1 GB Storage Vault Saturated (${totalStorageYr1Gb.toFixed(1)} GB/yr · Fills in ~${daysUntilStorageFull}d!)`,
+          ar: `امتلاء مخزن الملفات 1 GB (${totalStorageYr1Gb.toFixed(1)} GB/سنة · يمتلئ خلال ~${daysUntilStorageFull} يوماً!)`
         },
         detail: {
-          en: 'High booking traffic exceeds the 5 GB Free Egress allowance. Upgrade to Supabase Pro (250 GB/mo).',
-          ar: 'حجم الحجوزات المرتفع يتجاوز حد 5GB المجاني. رقِّ إلى Supabase Pro (250 GB شهرياً).'
+          en: 'Raw 2 MB dental X-rays exhaust a 1 GB storage disk & 5 GB monthly egress rapidly. Engineering Rule: store text clinical notes + tooth charts in DB and keep heavy X-rays offline on the clinic PC!',
+          ar: 'صور الأشعة (2 MB) تملأ مساحة 1 GB وحد النقل 5 GB خلال أسابيع! القاعدة الهندسية: احفظ الملاحظات الطبية ومخطط الأسنان كنص فقط وأبقِ الأشعة الثقيلة محلياً في حاسوب العيادة.'
         },
-        fixLabel: { en: 'Upgrade to Pro ($25/mo)', ar: 'الترقية إلى Pro ($25/شهر)' },
-        patch: { plan: 'pro' }
+        fixLabel: { en: 'Enforce Text-Only Records (0 KB)', ar: 'اعتماد السجلات النصية فقط (0 KB)' },
+        patch: { filesMode: 'none' }
       });
     }
 
-    if (!plan.autoBackups) {
+    if (dbRiskPct >= 75) {
+      if (cfg.retention === 'keep_all') {
+        recommendations.push({
+          severity: dbRiskPct >= 95 ? 'bad' : 'warn',
+          title: {
+            en: `500 MB DB Disk Pressure: ${Math.round(dbYr1HotMb)} MB Yr1 -> ${Math.round(dbYr3HotMb)} MB Yr3`,
+            ar: `ضغط قرص 500 MB: من ${Math.round(dbYr1HotMb)} MB سنة 1 ← ${Math.round(dbYr3HotMb)} MB سنة 3`
+          },
+          detail: {
+            en: 'Keeping every historical visit in hot tables bloats indexes and fills the 500 MB disk. Enable Keep-Last-3 + Compressed Cold Archive to reclaim ~85% of old rows while preserving all 5 lifetime counters.',
+            ar: 'إبقاء كل الزيارات القديمة يملأ قرص 500 MB ويبطئ الفهارس. فعّل سياسة آخر 3 زيارات + الأرشيف المضغوط لتوفير ~85% من الصفوف مع حفظ العدادات مدى الحياة.'
+          },
+          fixLabel: { en: 'Enable Keep-Last-3 + Archive ($0)', ar: 'تفعيل آخر 3 + أرشيف مضغوط ($0)' },
+          patch: { retention: 'keep3_archive' }
+        });
+      } else {
+        recommendations.push({
+          severity: dbRiskPct >= 95 ? 'bad' : 'warn',
+          title: {
+            en: `Hard Physical Disk Limit Approaching (${Math.round(dbYr3HotMb)} / 500 MB by Year 3)`,
+            ar: `الاقتراب من السقف الفيزيائي للقرص (${Math.round(dbYr3HotMb)} / 500 MB في السنة 3)`
+          },
+          detail: {
+            en: 'At this high booking volume, Year-3 hot data nears the fixed 500 MB PostgreSQL disk cap. Trim verbose audit logs, run VACUUM FULL, and offload Cold Archive exports to external GitHub/local storage.',
+            ar: 'بهذا الحجم العالي، تقترب بيانات السنة الثالثة من سقف 500 MB الثابت. شغّل VACUUM ونظّف سجلات التدقيق وصدّر الأرشيف للنسخ الخارجي.'
+          },
+          fixLabel: null,
+          patch: null
+        });
+      }
+    }
+
+    if (egressPct >= 85 && cfg.cacheShield && cfg.filesMode !== 'xrays') {
+      recommendations.push({
+        severity: egressPct >= 100 ? 'bad' : 'warn',
+        title: {
+          en: `Hard Physical Bandwidth Ceiling (${totalEgressMoGb.toFixed(2)} / 5.0 GB/mo)`,
+          ar: `الاقتراب من سقف النقل الفيزيائي (${totalEgressMoGb.toFixed(2)} / 5.0 GB/شهر)`
+        },
+        detail: {
+          en: 'Dynamic JSON bandwidth is near the fixed 5 GB/month hardware allowance. Trim SELECT columns (fetch only needed fields), increase TanStack staleTime to 5m, and cache public treatment catalog at CDN edge.',
+          ar: 'استهلاك JSON يقترب من سقف 5 GB الشهري الثابت. قلّص أعمدة SELECT وارفع زمن staleTime في الكاش إلى 5 دقائق وخزّن قائمة العلاجات في CDN.'
+        },
+        fixLabel: null,
+        patch: null
+      });
+    }
+
+    if (!cfg.zeroCostOps) {
       recommendations.push({
         severity: 'warn',
         title: {
-          en: 'Production Safety: Free Plan Pauses After 7 Idle Days & Has No Auto-Backups',
-          ar: 'تنبيه الإنتاج: الخطة المجانية تتوقف بعد 7 أيام خمول ولا تملك نسخاً احتياطية تلقائية'
+          en: 'Operational Risk: 7-Day Idle Pause & Zero Automated Backups',
+          ar: 'خطر تشغيلي: السبات بعد 7 أيام خمول وغياب النسخ الاحتياطي التلقائي'
         },
         detail: {
-          en: 'Great for development and 30-day testing! Before real patients rely on your dental clinic 24/7, switch to Supabase Pro ($25/mo) for zero pause + Daily Backups + PITR.',
-          ar: 'ممتازة للتطوير والتجربة! لكن قبل اعتماد عيادتك عليها يومياً 24/7، انتقل إلى Supabase Pro ($25/شهر) للنسخ الاحتياطية اليومية وعدم التوقف.'
+          en: 'Fixed $0 database instances pause after 7 idle days and have no built-in automated backups. Solve BOTH at $0 with a daily GitHub Actions health ping + nightly encrypted pg_dump workflow!',
+          ar: 'الخادم المجاني يدخل السبات بعد 7 أيام خمول ولا يوفر نسخاً تلقائية. احلّ المشكلتين بـ $0 عبر مهمة GitHub Actions يومية للـ Ping ونسخ pg_dump مشفر ليلاً!'
         },
-        fixLabel: { en: 'Switch to Pro ($25/mo)', ar: 'الانتقال إلى Pro ($25/شهر)' },
-        patch: { plan: 'pro' }
+        fixLabel: { en: 'Enable $0 Ping + Nightly pg_dump', ar: 'تفعيل Ping يومي + نسخ pg_dump ($0)' },
+        patch: { zeroCostOps: true }
       });
     }
 
@@ -356,14 +393,14 @@ window.ClinicSimulator = (function () {
       recommendations.push({
         severity: 'warn',
         title: {
-          en: 'Medical Law Note: Hard Delete Mode Active',
+          en: 'Medical Compliance Note: Hard Delete Mode Active',
           ar: 'تنبيه قانوني طبي: وضع الحذف النهائي مفعّل'
         },
         detail: {
-          en: 'Verify Algerian dental record retention periods before enabling permanent auto-deletion in production — or use Keep-Last-3 + Cold Archive for the exact same 85% DB speedup with zero legal risk.',
-          ar: 'تحقق من المدة القانونية لحفظ السجلات الطبية في الجزائر قبل تفعيل الحذف النهائي، أو استخدم الأرشيف البارد المشفر بنفس توفير الـ 85%!'
+          en: 'Verify Algerian dental record retention periods before enabling hard delete — Keep-Last-3 + Encrypted Cold Archive achieves the same 85% DB disk savings with zero legal risk.',
+          ar: 'تحقق من المدة القانونية لحفظ السجلات الطبية قبل الحذف النهائي — وضع "آخر 3 + الأرشيف البارد" يعطي نفس توفير الـ 85% بأمان كامل.'
         },
-        fixLabel: { en: 'Use Safe Cold Archive', ar: 'استخدام الأرشيف البارد الآمن' },
+        fixLabel: { en: 'Switch to Safe Cold Archive', ar: 'التحويل للأرشيف البارد الآمن' },
         patch: { retention: 'keep3_archive' }
       });
     }
@@ -373,14 +410,16 @@ window.ClinicSimulator = (function () {
     const overallStatus = hasBad ? 'bad' : hasWarn ? 'warn' : 'good';
 
     return {
-      plan,
+      hw,
       overallStatus,
       mult,
       opsDay,
       opsMo,
-      opsYr,
-      avgMinutesAvailable,
+      requiredMins,
+      usableMins,
       chairUtilPct,
+      maxSafePatientsForDay,
+      emergencyPausedCount,
       totalEgressMoGb,
       egressPct,
       peakConns,
@@ -393,56 +432,68 @@ window.ClinicSimulator = (function () {
       dbYr3HotMb,
       dbYr1Pct,
       dbYr3Pct,
+      dbRiskPct,
       totalStorageYr1Gb,
       storagePct,
+      daysUntilStorageFull,
+      computeCallsMo,
+      computePct,
+      ramUsedMb,
+      ramPct,
       mauMax,
       mauPct,
       histRowsBefore,
       histRowsAfter,
-      histReductionPct,
       savedMbBenchmark,
       nodeLoads,
       recommendations,
       gauges: [
         {
           id: 'chair',
-          label: { en: 'Chair Schedule Load', ar: 'ضغط وقت كرسي الطبيب' },
-          value: `${Math.round(chairUtilPct)}% (${avgMinutesAvailable.toFixed(1)}m/pt)`,
+          label: { en: 'Solo Chair Cap & EWMA Time', ar: 'طاقة كرسي الطبيب (سقف + EWMA)' },
+          value: `${cfg.maxPatientsPerDay}×${cfg.learnedDurationMin}m (${Math.round(chairUtilPct)}%)`,
           pct: chairUtilPct,
           level: levelFromPct(chairUtilPct)
         },
         {
           id: 'db',
-          label: { en: 'PostgreSQL DB (Yr 1 → Yr 3)', ar: 'حجم قاعدة البيانات (سنة 1 ← 3)' },
-          value: `${Math.round(dbYr1HotMb)}→${Math.round(dbYr3HotMb)} / ${plan.dbMb >= 1024 ? (plan.dbMb / 1024).toFixed(0) + ' GB' : plan.dbMb + ' MB'}`,
-          pct: Math.max(dbYr1Pct, dbYr3Pct * 0.75),
-          level: levelFromPct(Math.max(dbYr1Pct, dbYr3Pct * 0.75))
+          label: { en: 'PostgreSQL Disk (Yr 1 -> Yr 3)', ar: 'قرص PostgreSQL (سنة 1 ← 3)' },
+          value: `${Math.round(dbYr1HotMb)}→${Math.round(dbYr3HotMb)} / ${hw.dbDiskMb} MB`,
+          pct: dbRiskPct,
+          level: levelFromPct(dbRiskPct)
+        },
+        {
+          id: 'ram',
+          label: { en: 'DB Compute (500 MB RAM · 2 vCPU)', ar: 'ذاكرة المعالجة (500 MB RAM)' },
+          value: `~${Math.round(ramUsedMb)} / ${hw.ramMb} MB`,
+          pct: ramPct,
+          level: levelFromPct(ramPct)
         },
         {
           id: 'egress',
-          label: { en: 'Monthly Egress (Bandwidth)', ar: 'نقل البيانات الشهري (Egress)' },
-          value: `${totalEgressMoGb.toFixed(2)} / ${plan.egressGb} GB`,
+          label: { en: 'Monthly Bandwidth (Dynamic API)', ar: 'نقل البيانات الشهري (Bandwidth)' },
+          value: `${totalEgressMoGb.toFixed(2)} / ${hw.egressGb.toFixed(0)} GB`,
           pct: egressPct,
           level: levelFromPct(egressPct)
         },
         {
-          id: 'rtmsgs',
-          label: { en: 'Realtime Messages / Month', ar: 'رسائل البث اللحظي / شهر' },
-          value: `${rtMsgsMo >= 1_000_000 ? (rtMsgsMo / 1_000_000).toFixed(2) + 'M' : Math.round(rtMsgsMo / 1000) + 'k'} / ${(plan.rtMsgsMo / 1_000_000).toFixed(0)}M`,
-          pct: rtMsgsPct,
-          level: levelFromPct(rtMsgsPct)
-        },
-        {
           id: 'conns',
-          label: { en: 'Peak Realtime Connections', ar: 'ذروة اتصالات Realtime المتزامنة' },
-          value: `${peakConns} / ${plan.rtConns}`,
+          label: { en: 'Live WebSocket Sockets', ar: 'اتصالات WebSocket الحية' },
+          value: `${peakConns} / ${hw.rtConns}`,
           pct: connsPct,
           level: levelFromPct(connsPct)
         },
         {
+          id: 'rtmsgs',
+          label: { en: 'Realtime Broadcast Msgs / Mo', ar: 'رسائل البث اللحظي / شهر' },
+          value: `${rtMsgsMo >= 1e6 ? (rtMsgsMo / 1e6).toFixed(2) + 'M' : Math.round(rtMsgsMo / 1e3) + 'k'} / 2M`,
+          pct: rtMsgsPct,
+          level: levelFromPct(rtMsgsPct)
+        },
+        {
           id: 'storage',
-          label: { en: 'Files / X-Rays / Archive (Yr 1)', ar: 'التخزين: أشعة وأرشيف (سنة 1)' },
-          value: `${totalStorageYr1Gb.toFixed(2)} / ${plan.storageGb} GB`,
+          label: { en: 'Object File Storage Vault', ar: 'مخزن الملفات والأرشيف' },
+          value: `${totalStorageYr1Gb.toFixed(2)} / ${hw.storageGb.toFixed(0)} GB`,
           pct: storagePct,
           level: levelFromPct(storagePct)
         }
@@ -450,5 +501,5 @@ window.ClinicSimulator = (function () {
     };
   }
 
-  return { PLANS, DEFAULT_CONFIG, simulate, levelFromPct };
+  return { FIXED_HARDWARE, DEFAULT_CONFIG, simulate, computeEwmaStep, levelFromPct };
 })();

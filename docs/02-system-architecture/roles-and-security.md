@@ -1,68 +1,52 @@
-# Role-Based Access Control & Medical Privacy (PostgreSQL RLS)
+# Solo-Clinic 3-Role Security & PostgreSQL Kernel RLS
 
-> **In One Minute:** Because this system serves **one dedicated dental clinic**, the database stays clean and direct — **PostgreSQL Row Level Security (`RLS`)** focuses 100% on protecting patient privacy across your **4 clinic roles**, enforced directly inside the database kernel.
+> **Principle of Least Privilege:** Every table has `ROW LEVEL SECURITY` enabled directly inside PostgreSQL, with auth lookups wrapped in `(SELECT auth.uid())` (`InitPlan` optimization) for zero per-row query overhead.
 
----
-
-## 1. Visual Performance Shield & Role Privacy
-
-![High-Performance Sync Shield and Single-Clinic Role Privacy](../../assets/diagrams/05-performance-and-security-shield.svg)
+![Performance Cache & 3-Role Privacy Shield](../../assets/diagrams/05-performance-and-security-shield.svg)
 
 ---
 
-## 2. The 4 Clinic Roles & Exact Permissions
+## 1. Three Clean Solo-Clinic Roles
 
-Because this platform stores sensitive patient health details (allergies, diagnoses, treatments), access rules are enforced **in PostgreSQL** (never just by hiding UI buttons):
-
-| Role | What They Can Read / Write | What Is Strictly Blocked |
-|---|---|---|
-| **1. Patient (`patient`)** | Own profile, own appointments, own live queue ETA, public open slot times. | Other patients' names, phone numbers, bookings, or editing clinical notes. |
-| **2. Receptionist (`receptionist`)** | Patient contact directory (name/phone), all clinic bookings, live queue check-in & status. | Editing medical diagnoses, treatment notes, or doctor clinical prescriptions. |
-| **3. Dentist (`dentist`)** | Own schedule & queue, patient medical alerts, Last 3 consultations, writing clinical notes & treatments. | Deleting clinic settings or system backup configs (unless also Clinic Manager). |
-| **4. Clinic Manager (`clinic_manager`)** | Doctor work hours & breaks, treatment service durations, clinic analytics, DB/Egress/Backup monitor. | *(Often assigned to the head dentist alongside the `dentist` role.)* |
+| Role (`JWT app_metadata.role`) | Who Uses It | Allowed Access | Explicitly Blocked |
+|---|---|---|---|
+| **`dentist`** *(Owner — 1 account)* | The Solo Dentist | Full read/write on `dentist_settings`, `calendar_overrides`, `treatments`, `patients`, `appointments`, `consultations`, Approval/Counter-Offer RPCs, and **🚨 Emergency Freeze/Resume**. | None (owner of the single clinic). |
+| **`receptionist`** *(Optional — 0–1 screen)* | Optional Front Desk | Read/update scheduling & queue check-in (`arrived`, `waiting`, `absent`), search patient name/phone, read `treatments`. | **ZERO access to `consultations`** (cannot read or edit clinical diagnoses/tooth notes), **cannot toggle Emergency Freeze** or change `dentist_settings`. |
+| **`patient`** *(Self-Service 24/7)* | Registered Patients | Read active `treatments` & open slots; read/update **only their own** `patients` row & `appointments` rows; accept/decline counter-offers; read own Last 3 visit summaries. | **ZERO access to any other patient's data**, cannot write `consultations`, cannot bypass `booking_frozen` or `max_patients_per_day`. |
 
 ---
 
-## 3. Clean Single-Clinic PostgreSQL RLS Policies
-
-Always wrap `auth.uid()` and `auth.jwt()` inside `(SELECT ...)` so PostgreSQL evaluates the user's identity **once per query** (InitPlan optimization) instead of per row:
+## 2. Production `InitPlan` RLS Policies
 
 ```sql
--- 1. Patients: see own row; clinic staff see directory
-ALTER TABLE patients ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.dentist_settings   ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.calendar_overrides ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.treatments         ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.patients           ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.appointments       ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.consultations      ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "patients_self_or_staff_read"
-ON patients
-FOR SELECT
-TO authenticated
-USING (
-  auth_user_id = (SELECT auth.uid())
-  OR (SELECT auth.jwt() ->> 'role') IN ('receptionist', 'dentist', 'clinic_manager')
-);
+-- Helper expression evaluated ONCE per query (InitPlan)
+-- Role claim: (SELECT auth.jwt() -> 'app_metadata' ->> 'role')
 
--- 2. Consultations (Private Clinical Records): ONLY Dentist can write; patient/dentist read policy
-ALTER TABLE consultations ENABLE ROW LEVEL SECURITY;
+-- Solo Dentist owns all settings, overrides, treatments & clinical consultations
+CREATE POLICY dentist_full_consultations ON public.consultations
+  FOR ALL USING ((SELECT auth.jwt() -> 'app_metadata' ->> 'role') = 'dentist')
+  WITH CHECK ((SELECT auth.jwt() -> 'app_metadata' ->> 'role') = 'dentist');
 
-CREATE POLICY "consultations_dentist_full_access"
-ON consultations
-FOR ALL
-TO authenticated
-USING (
-  (SELECT auth.jwt() ->> 'role') = 'dentist'
-)
-WITH CHECK (
-  (SELECT auth.jwt() ->> 'role') = 'dentist'
-);
+-- Patients can read ONLY their own consultations (never write, reception gets 0 rows!)
+CREATE POLICY patient_read_own_consultations ON public.consultations
+  FOR SELECT USING (
+    patient_id = (SELECT id FROM public.patients WHERE auth_user_id = (SELECT auth.uid()))
+  );
+
+-- Appointments: Dentist & optional Receptionist manage schedule; Patient sees ONLY own rows
+CREATE POLICY staff_manage_appointments ON public.appointments
+  FOR ALL USING ((SELECT auth.jwt() -> 'app_metadata' ->> 'role') IN ('dentist', 'receptionist'))
+  WITH CHECK ((SELECT auth.jwt() -> 'app_metadata' ->> 'role') IN ('dentist', 'receptionist'));
+
+CREATE POLICY patient_own_appointments ON public.appointments
+  FOR SELECT USING (
+    patient_id = (SELECT id FROM public.patients WHERE auth_user_id = (SELECT auth.uid()))
+  );
 ```
-
-> [!WARNING]
-> **WATCH OUT — Keep Realtime Channels Scoped Too:**
-> Even inside a single clinic, never broadcast a patient's personal queue status to a public room where other patients listen! Use 3 clean channels:
-> - `clinic:queue` → Receptionist & Waiting Room TV only
-> - `doctor:{doctor_id}:room` → Dentist Chair Screen only
-> - `patient:{patient_id}:status` → Only that specific patient's phone/browser
-
----
-
-> [!TIP]
-> **Continue to [`Chapter 03 — Appointment Scheduling Engine`](../03-appointment-scheduling-engine/README.md)** to see how automated work-hour slots and atomic zero-conflict locking work.

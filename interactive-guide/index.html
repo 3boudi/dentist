@@ -1,20 +1,25 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dentist Clinic · One Complete Interactive Architecture &amp; Capacity Simulator</title>
-  <meta name="description" content="Complete single-canvas interactive architecture blueprint for a dedicated Dentist Clinic Smart Management System with live capacity sliders, bottleneck detection, 1-click fixes, and 6 live system scenarios." />
+  <title>Solo Dentist Clinic · Illustrated 2.5D System Design &amp; Fixed Hardware Simulator</title>
+  <meta name="description"
+    content="Illustrated 2.5D single-canvas system design blueprint for a Solo Dentist Clinic featuring Adaptive EWMA Treatment Duration Learning, Doctor Approval &amp; Counter-Proposal, Daily Cap, Emergency Freeze &amp; Auto-Reschedule, and Fixed Server Hardware Limits." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <!-- TOP UTILITY BAR -->
   <header class="topbar">
     <div class="topbar__left">
-      <a class="brand" href="#top" aria-label="Dentist Clinic Master Architecture">
+      <a class="brand" href="#top" aria-label="Solo Dentist Clinic System Design">
         <span class="brand__mark" aria-hidden="true">
           <svg viewBox="0 0 28 28" width="24" height="24">
             <polygon points="14,2 25,8 25,20 14,26 3,20 3,8" fill="#cfe3b2" stroke="currentColor" stroke-width="2" />
@@ -22,67 +27,82 @@
             <line x1="14" y1="14" x2="14" y2="26" stroke="currentColor" stroke-width="1.8" />
           </svg>
         </span>
-        <span class="brand__title" id="brandTitle">Dentist Clinic · <mark>One Master System</mark></span>
+        <span class="brand__title" id="brandTitle">Solo Dentist Clinic · <mark>Real System Design</mark></span>
       </a>
     </div>
 
     <div class="topbar__right">
-      <a class="util-btn" href="../README.md" id="docsLink">← Markdown Docs</a>
+      <button id="toggleControlsBtn" class="util-btn util-btn--panel" type="button" title="Show / Hide Controls Panel ([)">⚙ <span id="toggleControlsText">Controls</span></button>
+      <button id="toggleTelemetryBtn" class="util-btn util-btn--panel" type="button" title="Show / Hide Limits & Inspector Panel (])">📊 <span id="toggleTelemetryText">Limits</span></button>
+      <button id="focusModeBtn" class="util-btn util-btn--focus" type="button" title="Focus Full Diagram (F)">⛶ <span id="focusModeText">Focus Diagram</span></button>
+      <a class="util-btn" href="../README.md" id="docsLink">← Docs</a>
       <button id="resetBtn" class="util-btn" type="button">↺ <span id="resetText">Reset</span></button>
       <button id="langToggle" class="util-btn" type="button" title="Switch Language">العربية</button>
-      <button id="themeToggle" class="util-btn" type="button" title="Toggle Light / Dark Theme" aria-label="Toggle theme">
+      <button id="themeToggle" class="util-btn" type="button" title="Toggle Light / Dark Theme"
+        aria-label="Toggle theme">
         <span id="themeIcon">☾</span>
       </button>
-      <a class="util-btn util-btn--repo" href="https://github.com/3boudi/dentist" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="util-btn util-btn--repo" href="https://github.com/3boudi/dentist" target="_blank"
+        rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </header>
 
-  <!-- LIVE SCENARIO STRIP -->
-  <section class="scenario-bar" aria-label="Live System Scenarios">
+  <!-- COLLAPSIBLE LIVE CLINICAL & HARDWARE SCENARIO STRIP -->
+  <section class="scenario-bar" id="scenarioBar" aria-label="Live System Scenarios">
     <div class="scenario-bar__row">
-      <span class="eyebrow" id="scenariosHead">LIVE SYSTEM SCENARIOS</span>
+      <span class="eyebrow" id="scenariosHead">LIVE CLINICAL &amp; HARDWARE SCENARIOS</span>
       <div class="scenario-pills" id="scenarioPills"></div>
+      <button id="collapseBannerBtn" class="mini-close-btn" type="button" title="Show / Hide Scenario Description">▾</button>
     </div>
     <div class="scenario-banner" id="scenarioBanner"></div>
   </section>
 
-  <!-- MAIN 3-COLUMN MASTER WORKBENCH -->
-  <div class="workbench">
-    <!-- LEFT DOCK: CAPACITY SLIDERS & ARCHITECTURE SWITCHES -->
-    <aside class="dock dock--left" aria-label="Capacity and Architecture Controls">
+  <!-- MAIN WORKBENCH (DYNAMICALLY ADAPTS AS EITHER OR BOTH DOCKS HIDE) -->
+  <div class="workbench" id="workbench">
+    <!-- LEFT DOCK: FIXED HARDWARE BUDGET, EMERGENCY SWITCH & WORKLOAD SLIDERS -->
+    <aside class="dock dock--left" aria-label="Solo Clinic and Hardware Controls">
       <section class="panel">
         <div class="panel__head">
-          <span class="eyebrow" id="controlsHead">CAPACITY &amp; SYSTEM CONTROLS</span>
+          <span class="eyebrow" id="controlsHead">SOLO CLINIC &amp; HARDWARE CONTROLS</span>
+          <button id="closeLeftBtn" class="panel-close-btn" type="button" title="Hide Controls Panel">✕</button>
         </div>
 
-        <!-- Hosting Plan Segmented Control -->
         <div class="ctrl-group">
-          <span class="eyebrow ctrl-subhead" id="planLbl">HOSTING PLAN</span>
-          <div class="seg-group" id="planGroup">
-            <button type="button" class="seg-btn" data-plan="free">Free ($0)</button>
-            <button type="button" class="seg-btn" data-plan="pro">Pro ($25)</button>
-            <button type="button" class="seg-btn" data-plan="pro_r2">Pro + R2</button>
+          <span class="eyebrow ctrl-subhead" id="hwBudgetLbl">FIXED SERVER HARDWARE BUDGET ($0)</span>
+          <div class="hw-grid">
+            <span class="hw-pill ltr-num">500 MB Disk</span>
+            <span class="hw-pill ltr-num">500 MB RAM</span>
+            <span class="hw-pill ltr-num">2 ARM vCPU</span>
+            <span class="hw-pill ltr-num">5 GB BW/mo</span>
+            <span class="hw-pill ltr-num">1 GB Vault</span>
+            <span class="hw-pill ltr-num">200 Sockets</span>
+            <span class="hw-pill ltr-num">2M RT Msgs</span>
+            <span class="hw-pill ltr-num">500k Calls</span>
           </div>
         </div>
 
-        <!-- Capacity Sliders -->
         <div class="ctrl-group">
-          <span class="eyebrow ctrl-subhead" id="slidersHead">WORKLOAD &amp; CAPACITY</span>
+          <span class="eyebrow ctrl-subhead" id="clinicStateLbl">CLINIC EMERGENCY SWITCH</span>
+          <button id="emergencyToggleBtn" class="emg-toggle" type="button">
+            ✅ ACTIVE · Accepting Requests
+          </button>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="eyebrow ctrl-subhead" id="slidersHead">SOLO DENTIST WORKLOAD</span>
           <div id="slidersMount" class="sliders-list"></div>
         </div>
 
-        <!-- Architecture Switches -->
         <div class="ctrl-group">
-          <span class="eyebrow ctrl-subhead" id="togglesHead">ARCHITECTURE SWITCHES</span>
+          <span class="eyebrow ctrl-subhead" id="togglesHead">OPTIMIZATION &amp; RETENTION SWITCHES</span>
           <div id="togglesMount" class="toggles-list"></div>
         </div>
       </section>
     </aside>
 
-    <!-- CENTER: THE ONE COMPLETE INTERACTIVE MASTER SYSTEM DIAGRAM -->
+    <!-- CENTER: ILLUSTRATED 2.5D SYSTEM DESIGN CANVAS -->
     <main class="canvas-col">
       <section class="master-stage" id="masterStage">
-        <!-- Non-overlapping Stage Header: Live Telemetry HUD + Zoom/Expand/Playback -->
         <div class="stage-bar">
           <div class="stage__hud" id="stageHud" aria-live="polite"></div>
           <div class="stage__tools">
@@ -90,15 +110,14 @@
             <span id="zoomLabel" class="tool-zoom ltr-num">100%</span>
             <button id="zoomInBtn" class="tool-btn" type="button" title="Zoom In (+)">+</button>
             <button id="fitBtn" class="tool-btn" type="button" title="Reset Zoom & Pan (0)">⊡ <span id="fitText">Fit</span></button>
-            <button id="expandBtn" class="tool-btn tool-btn--accent" type="button" title="Expand Canvas Full Width (F)">⛶ <span id="expandText">Expand</span></button>
+            <button id="expandBtn" class="tool-btn tool-btn--accent" type="button" title="Hide Both Sidebars / Expand Full Canvas (F)">⛶ <span id="expandText">Expand</span></button>
             <button id="replayBtn" class="tool-btn" type="button" title="Replay Flow (R)">↺ <span id="replayText">Replay</span></button>
             <button id="pauseBtn" class="tool-btn" type="button" title="Pause / Play (Space)">❚❚ <span id="pauseText">Pause</span></button>
           </div>
         </div>
 
-        <!-- Zoomable / Pannable Master SVG Viewport -->
         <div class="svg-viewport" id="svgViewport">
-          <svg id="masterSvg" class="master-svg" viewBox="0 0 1560 880" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Complete Single-Clinic Dentist System Architecture Diagram">
+          <svg id="masterSvg" class="master-svg" viewBox="0 0 1920 1040" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Solo Dentist Clinic Illustrated 2.5D System Design Architecture">
             <defs>
               <pattern id="iso-grid" width="48" height="27.71" patternUnits="userSpaceOnUse">
                 <path d="M24 0 L48 13.86 L24 27.71 L0 13.86 Z" fill="none" class="grid-line" stroke-width="0.9" />
@@ -109,20 +128,28 @@
                 <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
               </radialGradient>
               <mask id="grid-fade">
-                <rect width="1560" height="880" fill="url(#grid-fade-grad)" />
+                <rect width="1920" height="1040" fill="url(#grid-fade-grad)" />
               </mask>
 
-              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5"
+                orient="auto-start-reverse">
                 <path d="M1 1.5 L8.5 5 L1 8.5 Z" class="arrow-ink" />
               </marker>
-              <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5"
+                orient="auto-start-reverse">
                 <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#9c9487" />
               </marker>
-              <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#3fa456" />
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5"
+                orient="auto-start-reverse">
+                <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#3ea34b" />
               </marker>
-              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#c0392b" />
+              <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5"
+                orient="auto-start-reverse">
+                <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#d98718" />
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5"
+                orient="auto-start-reverse">
+                <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#dc463e" />
               </marker>
 
               <linearGradient id="g-green-top" x1="0" y1="0" x2="1" y2="1">
@@ -156,7 +183,7 @@
             </defs>
 
             <g id="panZoomGroup">
-              <rect width="1560" height="880" fill="url(#iso-grid)" mask="url(#grid-fade)" />
+              <rect width="1920" height="1040" fill="url(#iso-grid)" mask="url(#grid-fade)" />
               <g id="layerZones"></g>
               <g id="layerLinks"></g>
               <g id="layerPackets"></g>
@@ -166,40 +193,39 @@
           </svg>
         </div>
 
-        <!-- Non-overlapping Stage Footer: Legend + Interactive Hint -->
         <div class="stage-footer">
           <div class="stage__legend" id="stageLegend"></div>
-          <div class="stage__hint" id="stageHint">Click any of the 20 units to inspect · Scroll to zoom · Drag to pan · Press F to expand</div>
+          <div class="stage__hint" id="stageHint">Click any of the 14 illustrated hardware units for full SQL &amp; specs · Scroll to zoom · Drag to pan · Press F to hide panels</div>
         </div>
       </section>
     </main>
 
-    <!-- RIGHT DOCK: LIVE LIMITS, WHAT TO CHANGE ADVISOR & CLICKED UNIT INSPECTOR -->
-    <aside class="dock dock--right" aria-label="System Limits, Upgrade Advisor and Inspector">
-      <!-- 1. LIVE LIMITS & GAUGES -->
+    <!-- RIGHT DOCK: FIXED HARDWARE GAUGES, $0 ENGINEERING ADVISOR & DEEP INSPECTOR -->
+    <aside class="dock dock--right" aria-label="Fixed Hardware Limits, Advisor and Deep Inspector">
       <section class="panel">
         <div class="panel__head">
-          <span class="eyebrow" id="limitsHead">LIVE LIMITS &amp; HEALTH</span>
-          <span class="plan-price ltr-num" id="planPriceBadge">$0 / mo</span>
+          <span class="eyebrow" id="limitsHead">FIXED HARDWARE TELEMETRY</span>
+          <div class="panel__head-actions">
+            <span class="plan-price" id="hwBadge">$0 Fixed</span>
+            <button id="closeRightBtn" class="panel-close-btn" type="button" title="Hide Telemetry & Inspector Panel">✕</button>
+          </div>
         </div>
         <div class="verdict-banner" id="verdictBanner"></div>
         <div id="gaugesMount" class="gauges-list"></div>
       </section>
 
-      <!-- 2. WHAT BREAKS & EXACTLY WHAT TO CHANGE ADVISOR -->
       <section class="panel">
         <div class="panel__head">
-          <span class="eyebrow" id="advisorHead">WHAT BREAKS &amp; WHAT TO CHANGE</span>
+          <span class="eyebrow" id="advisorHead">LIMITS &amp; $0 ENGINEERING FIXES</span>
           <span class="count-pill ltr-num" id="advisorCount">0</span>
         </div>
         <div id="advisorMount" class="advisor-list"></div>
       </section>
 
-      <!-- 3. CLICKED UNIT DEEP INSPECTOR -->
       <section class="panel panel--inspector">
         <div class="panel__head">
           <span class="eyebrow" id="inspectorHead">CLICKED UNIT DEEP INSPECTOR</span>
-          <span class="load-tag ltr-num" id="inspectorLoad">22%</span>
+          <span class="load-tag ltr-num" id="inspectorLoad">18%</span>
         </div>
         <div id="inspectorMount"></div>
       </section>
@@ -211,4 +237,5 @@
   <script src="canvas.js"></script>
   <script src="app.js"></script>
 </body>
+
 </html>

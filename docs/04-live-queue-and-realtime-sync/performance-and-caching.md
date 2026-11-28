@@ -1,54 +1,36 @@
-# High-Performance Sync & Caching Shield (Taming 5x Human Traffic)
+# Performance, Bandwidth & Fixed-Hardware Caching Shield
 
-> **In One Minute:** Real humans do not use apps cleanly — receptionists jump back and forth between tabs, type letter-by-letter into search bars, refresh pages, and leave screens open for 24 hours. Without smart caching, human habits multiply database requests by **5x**. With a **4-layer client & sync shield**, the app stays instant (`< 100 ms`) while cutting backend reads by **~70%**.
+> **Plain-English Purpose:** Humans click tabs rapidly, refresh pages, and type search queries letter-by-letter — multiplying theoretical backend load by **`5x`**. Here are the exact `$0` frontend + database shields that cut reads by **`~70%`** and keep our solo clinic safely inside **`500 MB RAM`** and **`5 GB/month`** dynamic bandwidth!
 
----
-
-## 1. Visual Performance Shield
-
-![High-Performance Sync Shield and Role-Based Privacy](../../assets/diagrams/05-performance-and-security-shield.svg)
+![Performance & Bandwidth Cache Shield](../../assets/diagrams/05-performance-and-security-shield.svg)
 
 ---
 
-## 2. Why Leaving a Dashboard Open 24 Hours Does NOT Hammer the Database
+## 🛡️ The 5 Mandatory `$0` Performance Shields
 
-A common fear is: *"If 5 clinic staff leave the dashboard open 24 hours a day, won't it burn through all our API requests?"*
-
-**No — if built correctly!**
-- ❌ **Bad Design (Polling every 5s):** `5 screens × 12 req/min × 60 × 24 = 86,400 wasted requests EVERY DAY` even at 3:00 AM when nobody is there!
-- ✅ **Our Design (Idle WebSocket + Scoped Broadcast):** An open Supabase Realtime WebSocket sits quietly consuming **zero API requests** during idle hours. Traffic flows **only** when a real booking, check-in, or consultation change actually happens!
-
----
-
-## 3. Turning Every Chaotic Human Habit into a Calm Backend Pattern
-
-| Chaotic Human Behavior | Naive App Problem | High-Performance Solution | Bandwidth & Request Savings |
-|---|---|---|---|
-| **Switching tabs 20x/hour** | Re-fetches full schedule & patient list on every click. | **TanStack Query (React Query) Cache** (`staleTime: 60s–5m`). | Reuses cached memory instantly (`0 ms`, `0` network calls). |
-| **Typing `"Ahmed"` in search** | Fires 5 SQL queries (`A`, `Ah`, `Ahm`, `Ahme`, `Ahmed`). | **300–500 ms Debounce** before sending query. | **80% fewer search queries** (`5 → 1`). |
-| **Opening clinic patient list** | Loads all 10,000 patients at once (`15+ MB` JSON). | **Keyset / Cursor Pagination** (`LIMIT 25` per page). | Tiny `~20 KB` responses, constant fast SQL plan. |
-| **Opening patient profile** | Fetches entire 10-year visit history every time. | **Summary First + Lazy Details** (Header + Counters + Last 3 Visits). | `< 100 ms` chair load, minimal Egress. |
-| **Receiving a Realtime event** | Broadcasts giant full-table rows to all 100 users. | **Scoped Supabase Broadcast** sending tiny `{ event, id }` signals → surgical `queryClient.invalidateQueries()`. | **90%+ fewer Realtime messages & bytes.** |
-| **Unstable clinic Wi-Fi drops** | Reconnect loop hammers server every 500 ms. | **Exponential Backoff** (`1s → 2s → 4s → 8s → max 30s` + jitter). | Prevents accidental self-DDoS during internet hiccups. |
+| # | Shield | What Breaks Without It | Exact `$0` Implementation | Impact on Fixed Hardware |
+|---|---|---|---|---|
+| **1** | **Static CDN Frontend Shell** | Serving `80 KB` HTML/JS/CSS from the backend burns gigabytes of egress | Deploy Next.js static assets & public clinic pages on Vercel/Cloudflare CDN | **`0 KB`** database bandwidth for page loads! |
+| **2** | **TanStack Query RAM Cache** | Jumping between Calendar, Queue, and Patient Chair triggers a `5x` query storm | `staleTime: 60_000` (schedules), `300_000` (treatments); surgical `invalidateQueries()` ONLY on Broadcast ping | Cuts backend reads & bandwidth by **`~70%`** (`5x → 1.5x`)! |
+| **3** | **`400 ms` Search Debounce + Keyset Cursor** | Typing `"Mohamed"` fires 7 `LIKE` queries; `OFFSET 5000` scans thousands of rows | Wait `400 ms` after last keystroke (`7 → 1` query); paginate `25` rows via `WHERE (start_time, id) < ($1, $2)` | Keeps payloads tiny (`5–20 KB`) and protects `500 MB RAM`! |
+| **4** | **Today-Only WebSocket Policy** | Connecting 200+ future-week browsers hits the hard `200`-socket wall | Only subscribe patients whose appointment date `= TODAY`; auto-disconnect idle browsers after 3 min | Drops peak live sockets from `82–220` down to **`27 / 200`** (`13.5%`)! |
+| **5** | **Transaction Pooler + Wi-Fi Backoff** | Bursts or Wi-Fi drops flood the `~60` direct PostgreSQL connections | Route server queries through Transaction Pooler (`port 6543`); exponential reconnect backoff (`1s → 2s → 4s → 30s + jitter`) | Zero connection exhaustion and calm recovery after clinic Wi-Fi drops! |
 
 ---
 
-## 4. Real Impact on Monthly Backend Actions
+## 📐 Concrete Payload Budget (Heavy `3x` Safety Margin)
 
-Starting from our verified baseline of **`50,400` logical backend actions/month** (`1,680/day` for 1 busy clinic):
+With all 5 shields active on a busy solo clinic (`25` daily cap, `120` 24/7 requests/day, `2` clinic screens):
 
-| Engineering Quality | Human Multiplier | Monthly Actions | Monthly Egress | Verdict |
-|---|---:|---:|---:|---|
-| **Optimized with Cache + Debounce** | `1.2x` | `60,480` | `~591 MB` | ⚡ Target production design |
-| **Normal Human Interaction** | `1.5x` | `75,600` | `738 MB` | ✅ Smooth & effortless |
-| **Heavy Busy Clinic Interaction** | `3.0x` | `151,200` | `1.48 GB` | ✅ Still only `29.5%` of 5 GB Free quota |
-| **Unoptimized Naive App (No Cache)** | `5.0x` | `252,000` | `~2.46 GB` | ⚠️ Avoidable waste — eliminated by this shield |
-
-> [!TIP]
-> **KEY IDEA — Broadcast Over Postgres Changes:**
-> Supabase recommends **Realtime Broadcast** for real-time clinic UIs rather than binding every client directly to raw `postgres_changes` listeners, because Broadcast avoids per-subscriber RLS re-evaluation overhead inside the WAL replication worker while still letting you authorize channel access via JWT!
+| Multiplier Mode | Logical Ops / Month | Dynamic JSON Bandwidth / Mo | `%` of Fixed `5 GB` Limit |
+|---|---:|---:|---:|
+| **Baseline (`1.0x`)** | `33,420` | `291.7 MB` | `5.7%` |
+| **Normal Clinic (`1.5x`)** | `50,130` | `437.5 MB` | `8.5%` |
+| **Heavy Safety (`3.0x`)** | `100,260` | **`0.85 GiB` (`875 MB`)** | **`17.1%` ✅** |
+| **Cache OFF Storm (`5.0x`)** | `167,100` | `1.42 GiB` *(spikes > 5 GB under high load!)* | `28.5%+` ⚠️ |
 
 ---
 
-> [!TIP]
-> **Continue to [`Chapter 05 — Patient Profile & Clinical Memory`](../05-patient-profile-and-clinical-memory/README.md)** to see how we solve **Dentist Problem #2** (*"What does this patient have, and what did I do last time?"*).
+## 🔗 Next Chapter
+
+- Learn how the Dentist Chair View loads allergies, 5 permanent counters, and the Last 3 Visits in `< 100 ms` while saving `85%` of PostgreSQL disk space in [Chapter 05 — Patient Clinical Memory & Solo Schema](../05-patient-profile-and-clinical-memory/README.md)

@@ -1,86 +1,62 @@
-# Chapter 04 — Live Waiting Queue & Smart Arrival Timing
+# 04 · Live Queue Pipe, EWMA Dynamic ETA & Scoped Realtime Sync
 
-> **In One Minute:** A patient booked for next Thursday is **not** sitting in today's waiting room. By strictly separating **Future Appointments** from **Today's Live Queue**, the system tracks every checked-in patient in real time, recalculates wait times whenever a treatment runs long or finishes early, and notifies upcoming patients **before they leave home**.
+> **Plain-English Purpose:** How Today's Waiting Room stays strictly separated from future bookings (`Days 2–30`), recalculates live wait times using the dentist's self-learned EWMA speeds, and syncs screens in `< 300 ms` while using `< 14%` of the fixed `200` WebSocket ceiling!
 
----
-
-## 1. Visual Live Queue & Scoped Sync Architecture
-
-![Live Waiting Queue and Dynamic Real-Time Sync](../../assets/diagrams/03-live-queue-sync.svg)
+![Today Live Queue Pipe & Scoped Broadcast](../../assets/diagrams/03-live-queue-sync.svg)
 
 ---
 
-## 2. The Golden Rule: Separate Future Bookings from Live Queue
+## 🚧 The Golden Separation Rule: Future Horizon vs. Today's Live Queue
 
-| Dimension | Appointment Scheduling Engine | Live Queue Engine |
+Mixing 4 weeks of future requests with today's waiting room wastes WebSocket connections and slows queries. We enforce a strict wall between the two:
+
+| Dimension | Future Schedule (`Days 2–30`) | Today's Live Queue Pipe (`Today ONLY`) |
 |---|---|---|
-| **Scope** | Days `1` to `30` in the future | **Today only** (active clinic session) |
-| **Who is inside?** | Every patient with a reserved slot | Only patients arriving / checked-in / next up today |
-| **Updates needed** | On booking, reschedule, or cancel | On arrival, chair entry, consultation finish, or delay |
-| **Realtime stream** | Low frequency | Live clinic desk + affected patients' phones |
+| **WebSocket Sockets** | **`0` live connections** (standard cached reads!) | Active sockets ONLY for checked-in/today patients + Dentist + optional Desk (`~27 / 200` sockets) |
+| **PostgreSQL Index** | B-tree date range + `btree_gist` exclusion lock | Tiny partial index: `WHERE status IN ('arrived', 'waiting', 'in_consultation')` |
+| **Update Mechanism** | On-demand TanStack Query + Approval/Counter-Offer push | `< 300 ms` Scoped Realtime Broadcast (`3` recipients/event) |
 
 ---
 
-## 3. Complete Patient Visit Lifecycle (State Machine)
+## 🔄 Complete Solo-Clinic Appointment Lifecycle (11 Clear States)
 
-Every appointment moves cleanly through a deterministic lifecycle — recording exact timestamps (`arrived_at`, `started_at`, `completed_at`) for real clinic analytics:
-
-```mermaid
-stateDiagram-v2
-    [*] --> booked : Patient books 24/7 (Atomic Lock)
-    booked --> cancelled : Patient or clinic cancels (Slot re-opens!)
-    booked --> absent : No-show past grace window (absent_count +1)
-    booked --> arrived : Receptionist checks patient in
-    arrived --> waiting : Enters Today's Live Queue (ETA calculated)
-    waiting --> in_consultation : Dentist calls patient to chair (started_at)
-    in_consultation --> completed : Dentist saves treatment & finishes (completed_at)
-    completed --> [*]
-    cancelled --> [*]
-    absent --> [*]
-```
+| State | Meaning | Triggered By | Slot Locked? |
+|---|---|---|---|
+| `pending_approval` | Patient requested a free slot; waiting for dentist review | Patient | ✅ Yes (`GiST`) |
+| `counter_proposed` | Dentist atomically swapped slot to a better open time | Solo Dentist | ✅ Yes (`GiST`) |
+| `confirmed` | Approved by dentist (or patient accepted counter-offer / Emergency Resume shifted slot) | Dentist / Patient / Resume Engine | ✅ Yes (`GiST`) |
+| `paused_by_emergency` | Clinic frozen due to emergency; original priority saved (no time yet) | Solo Dentist 🚨 | ⏸ Held in priority queue |
+| `arrived` | Patient physically arrived on appointment day | Dentist / Receptionist | ✅ Yes |
+| `waiting` | Seated inside Today's Live Queue Pipe (`#1`, `#2`, `#3`...) | Dentist / Receptionist | ✅ Yes |
+| `in_consultation` | Currently in the solo dentist's chair (`started_at` recorded) | Solo Dentist | ✅ Yes |
+| `completed` | Visit finished (`completed_at` triggers EWMA learner + permanent stats `+1`) | Solo Dentist | Historical (Last-3 Hot) |
+| `absent` | No-show (`absent_count + 1`; slot immediately opened) | Dentist / Receptionist | ❌ Released |
+| `rejected` | Dentist declined request | Solo Dentist | ❌ Released |
+| `cancelled` | Patient or dentist cancelled (`cancelled_count + 1`) | Patient / Dentist | ❌ Released |
 
 ---
 
-## 4. Dynamic Wait-Time Recalculation (Never Static!)
+## ⏱️ EWMA-Powered Dynamic Live ETA Formula
 
-> [!WARNING]
-> **WATCH OUT — Never Freeze Wait Times at 8:00 AM:**
-> Dental care is unpredictable: a simple checkup may finish 5 minutes early, while a root canal may take 10 extra minutes. A static morning schedule immediately becomes wrong by 9:30 AM.
+Whenever a chair session finishes early, runs `+12 min` over, or a waiting patient is marked `absent`, the Live Queue Pipe recalculates every waiting patient's ETA automatically using **learned treatment durations** instead of stale fixed guesses:
 
-### How Live ETA Works Simply
-Whenever **any** of these events happens:
-1. Dentist clicks **Start Consultation** (`started_at`)
-2. Dentist clicks **Finish Consultation** (`completed_at`)
-3. Current visit exceeds planned duration by `> 5 minutes`
-4. A patient is marked **Absent** (removing them from the queue immediately speeds up everyone behind them!)
+$$\text{ETA}(k) = \max\Big(0,\; \text{active\_duration}_{\text{in\_chair}} - (\text{now} - \text{started\_at})\Big) + \sum_{i=1}^{k-1} \text{treatments.active\_duration\_min}_i$$
 
-The Live Queue Engine computes each waiting patient's live ETA:
-
-$$\text{ETA}_i = \text{Remaining Time of Current Chair Patient} + \sum_{k=1}^{i-1} \text{Expected Duration}_k$$
-
-*(Where $\text{Expected Duration}_k$ blends the service's planned duration with the dentist's rolling actual average for that treatment!)*
-
-### Real-World Example (4 Patients)
-- **#1 Ahmed (In Chair):** Root Canal planned for 30 min → runs `40 min` (`+10 min`).
-- **#2 Mohamed (Checked-in, Next):** Sees live ETA drop to `~4 min` — stays calm in waiting room.
-- **#3 Sara (Waiting):** Old ETA `12 min` → live screen and phone update smoothly to `~22 min`.
-- **#4 Ali (Still at Home):** Instead of sitting in a crowded waiting room for 45 minutes, Ali stays home until his phone receives a smart arrival push: **"Your turn is ~20 minutes away — please head to the clinic now!"**
+- **Smart `"Leave Home Now"` Trigger:** When a confirmed patient's dynamic ETA drops to `≤ 20 minutes` (and they haven't arrived yet), the background worker sends a lightweight push/SMS alert so they walk into the clinic right before their turn — eliminating overcrowded waiting rooms!
 
 ---
 
-## 5. Scoped Real-Time Broadcast (Zero Polling, Ultra-Low Messages)
+## 📡 Scoped Realtime Broadcast (`3` Recipients/Event vs. `82+` Global)
 
-When Ahmed finishes his consultation, the server publishes a **single tiny broadcast signal** — strictly scoped so **only people who actually need the update receive it**:
+Broadcast sends only tiny `~180-byte` invalidation signals (never raw medical data) to **3 narrow topics**:
+1. `dentist:chair` (Solo Dentist dashboard)
+2. `clinic:queue` (Optional Reception Desk tablet)
+3. `patient:{patient_id}:status` (Strictly the `1` affected patient!)
 
-| Scoped Channel | Subscribers | What Updates Instantly |
-|---|---|---|
-| `clinic:queue` | Receptionist Desk + Waiting Room TV (`~4` screens) | Queue list order & ETAs refresh without page reload. |
-| `doctor:{doctor_id}:room` | Dentist's Chair Screen (`1` screen) | Next patient (#2 Mohamed) appears with his clinical profile ready. |
-| `patient:{patient_id}:status` | Only the affected patient (`1` phone) | Live ETA badge & "Leave for clinic now" alert. |
-
-Result: **6 recipients per event** (5 staff + 1 patient) instead of broadcasting to all 100 online users — keeping Heavy `3x` monthly Realtime traffic at just **`135,000` messages / `2,000,000` Free limit (`6.8%`)**!
+Under our **Heavy `3x` safety margin**, Scoped Broadcast uses only **`52,650` messages / month** (`2.6%` of the fixed `2,000,000` ceiling!), whereas naive Global Broadcast wastes `> 95%` of messages and saturates the limit!
 
 ---
 
-> [!TIP]
-> **Read Next:** What happens when human staff click between tabs, type in search boxes, and leave dashboards open 24 hours? See how we eliminate `5x` redundant requests in [`performance-and-caching.md`](performance-and-caching.md).
+## 🔗 Deep Dive
+
+- Read how TanStack Query, `400 ms` search debounce, keyset cursors, and Wi-Fi backoff shield the `5 GB` bandwidth & `500 MB` RAM limits in [Performance & Caching Shield (`performance-and-caching.md`)](performance-and-caching.md)

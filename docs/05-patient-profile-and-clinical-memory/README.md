@@ -1,61 +1,43 @@
-# Chapter 05 — Patient Profile & Clinical Memory
+# 05 · Instant Patient Clinical Memory & Keep-Last-3 Retention
 
-> **In One Minute:** Solves **Dentist Problem #2** — *"What does this patient have, and what did I do last time?"* Patients register their personal details **once**, and the instant they sit in the dental chair, the doctor sees **medical alerts**, **lifetime attendance counters**, and their **last 3 completed visits & treatments** in `< 100 ms` — while keeping the database compact and blazing fast forever.
+> **Plain-English Purpose:** When a patient sits in the solo dentist's chair, the screen answers **"What allergies/issues do they have, how reliable are they, and what tooth did we treat last time?"** in under **`100 ms`** — while keeping PostgreSQL **`85%` lighter** inside the fixed **`500 MB`** disk cap!
 
----
-
-## 1. Visual Patient Profile & Retention Engine
-
-![Instant Patient Profile and Keep-Last-3 Retention Engine](../../assets/diagrams/04-patient-profile-retention.svg)
+![Instant Chair Clinical Memory & Keep-Last-3 Retention](../../assets/diagrams/04-patient-profile-retention.svg)
 
 ---
 
-## 2. Two Sides of the Patient Profile
+## 🪑 The `< 100 ms` Solo Dentist Chair View
 
-### A. For the Patient — Register Once, Never Re-Type
-- When Ahmed creates an account on the 24/7 website, his `patients` profile (`full_name`, `phone`, `birth_date`) is permanently linked to his login account.
-- Every future booking takes **2 clicks** (pick dentist/treatment + pick free slot) — zero repetitive forms.
-- Ahmed can check his upcoming appointments, live queue ETA, or cancel anytime.
-- **Privacy separation:** Ahmed can edit his contact info and view his booking schedule, while **private clinical notes & diagnoses are protected by role-based RLS** and editable only by authorized dentists.
+Patients register **once**. Every return booking reuses their existing `patients` row automatically. The instant the dentist clicks a patient at the chair, **1 compact indexed read** displays 4 clean blocks:
 
-### B. For the Dentist — The "2-Second Chair View"
-When Ahmed enters the consultation room, Dr. Karim's screen automatically opens **four crystal-clear zones** (zero digging through paper folders):
-
-| Screen Zone | Answers This Doctor Question | Exact Contents Shown |
-|---|---|---|
-| **1. Medical Alert Banner (Rose)** | *"What does this patient have that could be dangerous today?"* | Drug allergies (e.g., *Penicillin*), chronic conditions (*Diabetes, Hypertension, Blood Thinners*), anesthesia notes. |
-| **2. Lifetime Reliability Chips** | *"Does this patient show up reliably?"* | `total_bookings`, `attended_count`, `consulted_count`, `absent_count`, `cancelled_count` (pre-computed integers — instant read!). |
-| **3. Last 3 Completed Visits (Hot Table)** | *"What tooth & treatment did we do last time?"* | The **3 most recent completed visits**: Date, Service, Tooth/Area, Diagnosis, Treatment Performed, Clinical Notes, Follow-up Plan. |
-| **4. All Upcoming Future Bookings** | *"When are we seeing them next?"* | Every reserved future slot (never pruned!). |
+1. **🚨 Top Red Medical & Allergy Banner (`patients.medical_alerts`):** Penicillin allergy, anticoagulants, diabetes, pregnancy, latex sensitivity — impossible to miss.
+2. **📊 5 Permanent Lifetime Reliability Counters (`20 bytes` total per patient!):**
+   - `total_appointments`
+   - `attended_count`
+   - `consulted_count`
+   - `absent_count`
+   - `cancelled_count`
+   *(Updated atomically by an idempotent trigger guarded by `stats_finalized = TRUE` — these counters **never** decrease when old visits are archived!)*
+3. **🦷 Hot Last 3 Completed Visits (`consultations`):** Exact date, `tooth_or_area`, `diagnosis`, `treatment_done`, and `actual_duration_min` — giving full clinical context in 2 seconds.
+4. **📅 All Upcoming Bookings:** Every `pending_approval`, `counter_proposed`, `confirmed`, or `paused_by_emergency` future appointment stays untouched forever until completed!
 
 ---
 
-## 3. Why Keep-Last-3 + Lifetime Counters Is So Fast
+## 🗜️ Why Keep-Last-3 Retention Protects Fixed `500 MB` Disk Hardware
 
-Instead of scanning 20–100 historical appointment rows every time a doctor opens a profile (and letting the PostgreSQL database bloat over years):
+Without retention pruning, a busy solo clinic accumulates tens of thousands of old appointment and consultation rows over 3–5 years — bloating B-tree indexes, consuming RAM cache, and crashing into the hard **`500 MB`** disk ceiling (`615 MB` by Year 3 under `Keep ALL`!).
 
-1. **Lifetime Statistics Never Disappear:** Stored as 5 tiny `INTEGER` columns directly on `patients` (~20 bytes per patient = just `200 KB` for `10,000` patients!). Updated atomically whenever an appointment reaches a final state — **and NEVER decremented when old rows are pruned**.
-2. **Hot Clinical Window = Always Instant:** Keeping only the **latest 3 completed appointments + their 3 consultations** in the hot tables means:
-   - The Dentist Chair query always reads at most **3 rows** per patient (`O(1)` instant response forever!).
-   - For `10,000` patients who each visited `20` times (`200,000` appointments + `200,000` consultations):
-     - Active rows shrink from `200,000 → 30,000` per table (**`85%` reduction!**).
-     - Estimated database storage saved: **`~870 MB`** (including 1.5x PostgreSQL index/TOAST overhead).
-3. **All Future Appointments Are Protected:** Pruning logic strictly targets `status = 'completed'` rows ranked `#4+` oldest — future appointments are **never touched**.
-
----
-
-## 4. Compliance & Safety Warning (Hard Delete vs. Cold Archive)
-
-> [!CAUTION]
-> **Medical Record Legal Compliance (Algeria & Healthcare Standards):**
-> Based on your decision in the design blueprint, the retention engine supports **Keep Last 3 Completed Visits + Prune Older Rows**.
->
-> **HOWEVER — before activating permanent auto-deletion on real patient data:**
-> 1. Verify **Algerian legal medical-record retention periods** for dental clinics (medical charts often carry mandatory retention years).
-> 2. Verify your **database backup retention window** so deleted records behave according to your privacy policy.
-> 3. **Recommended Production Toggle:** Keep the exact same **85% hot-PostgreSQL savings** by copying rows `#4+` into an **encrypted Cold Archive (`medical_archive` / encrypted object storage)** right before removing them from the hot tables — giving you **both** tiny fast active tables **and** zero legal risk of lost patient history!
-
----
+| Retention Mode (`dentist_settings.retention_mode`) | Hot Rows per Patient | Year-3 Hot DB Size (Solo Pilot) | 10k Patients × 20 Visits Savings | Legal Safety |
+|---|---|---|---|---|
+| **`archive_then_prune` *(Recommended Default)*** | All future + **Last 3** completed | **`~201 MB / 500 MB` (40.2% ✅)** | **`-85%` (`340,000` rows / `~871.6 MB` saved)** | ✅ Older `#4+` visits gzip-archived in encrypted Cold Vault (`~0.02 GB/yr`) |
+| `hard_delete_old` | All future + **Last 3** completed | **`~201 MB / 500 MB` (40.2% ✅)** | **`-85%` (`~871.6 MB` saved)** | ⚠️ Verify Algerian dental record retention rules before enabling! |
+| `keep_all` | Every visit forever | **`~615 MB / 500 MB` (123% ❌)** | `0%` saved — **EXCEEDS 500 MB DISK!** | ✅ Full hot history (exceeds fixed disk!) |
 
 > [!TIP]
-> **Read Next:** Inspect the full production PostgreSQL schema, ER diagram, idempotent counter triggers, and safe transactional Keep-Last-3 SQL in [`retention-and-database-schema.md`](retention-and-database-schema.md).
+> **Strict Cloud File Rule (`1 GB` Vault):** Store text clinical records, tooth numbers, diagnoses, and gzipped JSON archives in the cloud (`~0.02 GB/yr`), while keeping raw `2 MB` panoramic dental X-rays offline on the clinic workstation (uploading 2 MB X-rays would fill a `1 GB` vault in ~20 days!).
+
+---
+
+## 🔗 Full Production Schema & Retention SQL
+
+- Copy the complete **6-table solo-dentist PostgreSQL DDL** (no `doctors` multi-doctor table!), idempotent counter trigger, EWMA learner trigger, and `02:00 AM` Keep-Last-3 `pg_cron` job in [Solo Database Schema & Retention SQL (`retention-and-database-schema.md`)](retention-and-database-schema.md)

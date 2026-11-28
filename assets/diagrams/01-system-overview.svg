@@ -1,228 +1,231 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-labelledby="title desc">
-  <title id="title">Dentist Clinic Smart Management System — Master Single-Clinic Architecture</title>
-  <desc id="desc">Dedicated single-clinic architecture showing 24/7 Patient Web/Mobile, Receptionist Desk, Dentist Chair, and Clinic Manager connected through Cache/Auth/RLS to three core engines (Scheduling, Live Queue, Patient Memory), backed by PostgreSQL and scoped Realtime Broadcast.</desc>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="1120" height="580" role="img" aria-label="01 · SOLO DENTIST SYSTEM OVERVIEW">
+  
   <defs>
-    <pattern id="isoGrid" width="48" height="27.71" patternUnits="userSpaceOnUse">
+    <pattern id="iso-grid" width="48" height="27.71" patternUnits="userSpaceOnUse">
       <path d="M24 0 L48 13.86 L24 27.71 L0 13.86 Z" fill="none" stroke="#e4dacb" stroke-width="0.9"/>
     </pattern>
-    <radialGradient id="gridMaskGrad" cx="50%" cy="50%" r="55%">
+    <radialGradient id="fade-g" cx="50%" cy="50%" r="58%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="78%" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="84%" stop-color="#ffffff" stop-opacity="0.72"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
-    <mask id="gridFade">
-      <rect width="1120" height="640" fill="url(#gridMaskGrad)"/>
-    </mask>
-    <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <mask id="fade-m"><rect width="1120" height="580" fill="url(#fade-g)"/></mask>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#1d1b18"/>
     </marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#3b8f4d"/>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#3ea34b"/>
     </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#d98718"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#dc463e"/>
+    </marker>
+    <linearGradient id="g-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e4f4da"/><stop offset="100%" stop-color="#c9e6b9"/></linearGradient>
+    <linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e2eefb"/><stop offset="100%" stop-color="#c2d8f2"/></linearGradient>
+    <linearGradient id="g-yellow" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff5db"/><stop offset="100%" stop-color="#fce0a6"/></linearGradient>
+    <linearGradient id="g-purple" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f2ebfc"/><stop offset="100%" stop-color="#d9c9f0"/></linearGradient>
+    <linearGradient id="g-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffebd6"/><stop offset="100%" stop-color="#facda0"/></linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fee3de"/><stop offset="100%" stop-color="#f7bcb1"/></linearGradient>
+    <linearGradient id="g-slab" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbf6ef"/><stop offset="100%" stop-color="#efe5d8"/></linearGradient>
     <style>
-      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; }
-      .title { font-size: 20px; font-weight: 800; fill: #1d1b18; letter-spacing: -0.4px; }
-      .sub { font-size: 11px; font-weight: 600; fill: #6f6961; }
-      .eyebrow { font-size: 10px; font-weight: 800; fill: #6f6961; letter-spacing: 0.7px; }
-      .card-title { font-size: 13px; font-weight: 800; fill: #1d1b18; }
-      .card-sub { font-size: 10.5px; font-weight: 600; fill: #46413b; }
-      .kpi-lbl { font-size: 9px; font-weight: 800; fill: #6f6961; letter-spacing: 0.6px; }
-      .kpi-val { font-size: 14px; font-weight: 800; fill: #1d1b18; }
-      .pill-txt { font-size: 10px; font-weight: 700; fill: #1d1b18; }
+      .t-h1 { font: 800 17px "JetBrains Mono", Consolas, monospace; fill: #1d1b18; }
+      .t-sub { font: 600 10.6px "JetBrains Mono", Consolas, monospace; fill: #6f6961; }
+      .t-zone { font: 800 10.6px "JetBrains Mono", Consolas, monospace; fill: #6f6961; letter-spacing: 0.05em; }
+      .t-title { font: 800 11.8px "JetBrains Mono", Consolas, monospace; fill: #1d1b18; }
+      .t-cap { font: 700 9.4px "JetBrains Mono", Consolas, monospace; fill: #6f6961; }
+      .t-badge { font: 800 8.4px "JetBrains Mono", Consolas, monospace; fill: #1d1b18; }
+      .t-mini { font: 800 8px "JetBrains Mono", Consolas, monospace; fill: #1d1b18; }
+      .t-pill { font: 800 8.3px "JetBrains Mono", Consolas, monospace; fill: #1d1b18; }
     </style>
   </defs>
-
-  <rect x="6" y="6" width="1108" height="628" rx="16" fill="#faf3e9" stroke="#1d1b18" stroke-width="2"/>
-  <rect x="16" y="88" width="1088" height="536" rx="12" fill="url(#isoGrid)" mask="url(#gridFade)"/>
-
-  <!-- Header Bar -->
-  <rect x="6" y="6" width="1108" height="78" rx="16" fill="#f4ebe0" stroke="#1d1b18" stroke-width="2"/>
-  <rect x="6" y="68" width="1108" height="16" fill="#f4ebe0"/>
-  <line x1="6" y1="84" x2="1114" y2="84" stroke="#1d1b18" stroke-width="1.8"/>
-
-  <rect x="28" y="21" width="174" height="22" rx="6" fill="#1d1b18"/>
-  <rect x="26" y="19" width="174" height="22" rx="6" fill="#cfe3b2" stroke="#1d1b18" stroke-width="1.4"/>
-  <text x="113" y="34" text-anchor="middle" class="mono pill-txt">01 · FINAL SYSTEM MAP</text>
-  <text x="26" y="65" class="mono title">Dentist Clinic Smart Management System</text>
-
-  <!-- Top-Right Telemetry HUD Chips -->
-  <g transform="translate(555, 19)">
-    <rect x="2" y="3" width="124" height="46" rx="8" fill="#1d1b18"/>
-    <rect x="0" y="0" width="124" height="46" rx="8" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.4"/>
-    <rect x="0" y="0" width="5" height="46" rx="2" fill="#4caf50"/>
-    <text x="14" y="18" class="mono kpi-lbl">TREATED / DAY</text>
-    <text x="14" y="37" class="mono kpi-val">50 patients</text>
+  <rect width="1120" height="580" fill="#faf3e9"/>
+  <rect width="1120" height="580" fill="url(#iso-grid)" mask="url(#fade-m)"/>
+  <rect x="0" y="0" width="1120" height="68" fill="#f4ebe0" stroke="#c6bbac" stroke-width="1.5"/>
+  <text x="24" y="31" class="t-h1">01 · SOLO DENTIST SYSTEM OVERVIEW</text>
+  <text x="24" y="51" class="t-sub">1 Solo Dentist · RAM Cache + Shield · Approval Gate · EWMA Learner · Emergency Freeze · PostgreSQL (500 MB)</text>
+  
+      <g transform="translate(820,14)">
+        <rect x="2" y="3" width="136" height="40" rx="8" fill="#1d1b18"/>
+        <rect width="136" height="40" rx="8" fill="#ffffff" stroke="#1d1b18" stroke-width="1.4"/>
+        <rect x="0" y="0" width="5" height="40" rx="2" fill="#3ea34b"/>
+        <text x="12" y="15" class="t-badge" fill="#6f6961">CLINIC</text>
+        <text x="12" y="32" class="t-title">1 Solo Doctor</text>
+      </g>
+      <g transform="translate(964,14)">
+        <rect x="2" y="3" width="136" height="40" rx="8" fill="#1d1b18"/>
+        <rect width="136" height="40" rx="8" fill="#ffffff" stroke="#1d1b18" stroke-width="1.4"/>
+        <rect x="0" y="0" width="5" height="40" rx="2" fill="#3ea34b"/>
+        <text x="12" y="15" class="t-badge" fill="#6f6961">FIXED DISK</text>
+        <text x="12" y="32" class="t-title">500 MB Cap</text>
+      </g>
+  <path d="M225 225 L340 225" stroke="#1d1b18" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+   <path d="M225 415 L340 265" stroke="#1d1b18" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+   <path d="M510 225 L615 225" stroke="#1d1b18" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+   <path d="M785 225 L895 275" stroke="#1d1b18" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+   <path d="M785 415 L895 355" stroke="#3ea34b" stroke-width="2.2" stroke-dasharray="3,5" fill="none" marker-end="url(#arr-g)"/>
+   
+  <g transform="translate(231.8,202)">
+    <rect width="100.4" height="15" rx="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.1"/>
+    <text x="50.2" y="10.5" text-anchor="middle" class="t-pill">Treatment + Slot</text>
   </g>
-  <g transform="translate(691, 19)">
-    <rect x="2" y="3" width="132" height="46" rx="8" fill="#1d1b18"/>
-    <rect x="0" y="0" width="132" height="46" rx="8" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.4"/>
-    <rect x="0" y="0" width="5" height="46" rx="2" fill="#2f6ea8"/>
-    <text x="14" y="18" class="mono kpi-lbl">BOOKINGS 24/7</text>
-    <text x="14" y="37" class="mono kpi-val">200 / day</text>
+  <g transform="translate(519.9,202)">
+    <rect width="84.2" height="15" rx="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.1"/>
+    <text x="42.1" y="10.5" text-anchor="middle" class="t-pill">Cap + Approve</text>
   </g>
-  <g transform="translate(835, 19)">
-    <rect x="2" y="3" width="122" height="46" rx="8" fill="#1d1b18"/>
-    <rect x="0" y="0" width="122" height="46" rx="8" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.4"/>
-    <rect x="0" y="0" width="5" height="46" rx="2" fill="#4caf50"/>
-    <text x="14" y="18" class="mono kpi-lbl">OVERLAPS</text>
-    <text x="14" y="37" class="mono kpi-val">0 guaranteed</text>
+  <g transform="translate(806.7,220)">
+    <rect width="62.6" height="15" rx="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.1"/>
+    <text x="31.3" y="10.5" text-anchor="middle" class="t-pill">GiST Lock</text>
   </g>
-  <g transform="translate(969, 19)">
-    <rect x="2" y="3" width="124" height="46" rx="8" fill="#1d1b18"/>
-    <rect x="0" y="0" width="124" height="46" rx="8" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.4"/>
-    <rect x="0" y="0" width="5" height="46" rx="2" fill="#6a4c9c"/>
-    <text x="14" y="18" class="mono kpi-lbl">SCOPE</text>
-    <text x="14" y="37" class="mono kpi-val">1 Clinic</text>
+  <g transform="translate(804,392)">
+    <rect width="68" height="15" rx="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.1"/>
+    <text x="34" y="10.5" text-anchor="middle" class="t-pill">EWMA + ETA</text>
   </g>
-
-  <!-- LAYER 1: ACTORS -->
-  <text x="36" y="112" class="mono eyebrow">1 · CLINIC INTERFACES (PATIENT PORTAL &amp; INTERNAL STAFF SCREENS)</text>
-
-  <g transform="translate(36, 122)">
-    <rect x="3" y="4" width="236" height="80" rx="11" fill="#1d1b18"/>
-    <rect x="0" y="0" width="236" height="80" rx="11" fill="#fee6cc" stroke="#1d1b18" stroke-width="1.6"/>
-    <rect x="12" y="12" width="28" height="28" rx="7" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.3"/>
-    <circle cx="26" cy="22" r="4" fill="#c95d28"/>
-    <path d="M18 35 C18 29 34 29 34 35" fill="#c95d28"/>
-    <text x="48" y="25" class="mono card-title">Patient Portal (24/7)</text>
-    <text x="48" y="41" class="mono card-sub">Book slot · View live ETA</text>
-    <text x="12" y="67" class="mono sub">Register once · Never re-type</text>
+   
+  <g transform="translate(140,225)">
+    <rect x="-27" y="-74" width="54" height="17" rx="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="0" y="-62.5" text-anchor="middle" class="t-badge">PATIENT</text>
+    <g transform="translate(0,-6)">
+        <polygon points="-66,18 0,36 66,18 0,0" fill="#f4ebe0" stroke="#1d1b18" stroke-width="1.3" opacity="0.88"/>
+        <rect x="-57" y="-44" width="82" height="56" rx="7" fill="#1d1b18"/>
+        <rect x="-60" y="-48" width="82" height="56" rx="7" fill="url(#g-orange)" stroke="#1d1b18" stroke-width="1.8"/>
+        <rect x="-60" y="-48" width="82" height="13" rx="6" fill="#ffffff" stroke="#1d1b18" stroke-width="1.3"/>
+        <circle cx="-51" cy="-41.5" r="2.1" fill="#dc463e"/><circle cx="-44" cy="-41.5" r="2.1" fill="#e09524"/><circle cx="-37" cy="-41.5" r="2.1" fill="#3ea34b"/>
+        <rect x="-52" y="-29" width="19" height="9" rx="3" fill="#ffffff" stroke="#1d1b18" stroke-width="1"/>
+        <rect x="-29" y="-29" width="19" height="9" rx="3" fill="#3ea34b" stroke="#1d1b18" stroke-width="1"/>
+        <rect x="-6" y="-29" width="19" height="9" rx="3" fill="#ffffff" stroke="#1d1b18" stroke-width="1"/>
+        <rect x="-52" y="-15" width="19" height="9" rx="3" fill="#ffffff" stroke="#1d1b18" stroke-width="1"/>
+        <rect x="-29" y="-15" width="19" height="9" rx="3" fill="#ffffff" stroke="#1d1b18" stroke-width="1"/>
+        <rect x="-6" y="-15" width="19" height="9" rx="3" fill="#ffffff" stroke="#1d1b18" stroke-width="1"/>
+        <rect x="17" y="-32" width="38" height="60" rx="8" fill="#1d1b18"/>
+        <rect x="14" y="-35" width="38" height="60" rx="8" fill="#ffffff" stroke="#1d1b18" stroke-width="1.8"/>
+        <rect x="19" y="-26" width="28" height="38" rx="3" fill="url(#g-orange)" stroke="#1d1b18" stroke-width="1.1"/>
+        <line x1="28" y1="-30.5" x2="38" y2="-30.5" stroke="#1d1b18" stroke-width="1.7" stroke-linecap="round"/>
+        <circle cx="33" cy="19" r="2.2" fill="#1d1b18"/>
+        <polyline points="25,-7 31,-1 41,-12" fill="none" stroke="#3ea34b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="0" y="56" text-anchor="middle" class="t-title">Patient 24/7</text>
+    <text x="0" y="70" text-anchor="middle" class="t-cap">Pick issue &amp; request</text>
   </g>
-
-  <g transform="translate(302, 122)">
-    <rect x="3" y="4" width="236" height="80" rx="11" fill="#1d1b18"/>
-    <rect x="0" y="0" width="236" height="80" rx="11" fill="#e2f2d7" stroke="#1d1b18" stroke-width="1.6"/>
-    <rect x="12" y="12" width="28" height="28" rx="7" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.3"/>
-    <rect x="18" y="18" width="16" height="16" rx="2" fill="none" stroke="#3b8f4d" stroke-width="1.8"/>
-    <line x1="21" y1="23" x2="31" y2="23" stroke="#3b8f4d" stroke-width="1.6"/>
-    <line x1="21" y1="28" x2="29" y2="28" stroke="#3b8f4d" stroke-width="1.6"/>
-    <text x="48" y="25" class="mono card-title">Receptionist Desk</text>
-    <text x="48" y="41" class="mono card-sub">Check-in · Manage queue</text>
-    <text x="12" y="67" class="mono sub">Zero paper · Instant updates</text>
+   
+  <g transform="translate(140,425)">
+    <rect x="-28.2" y="-74" width="56.4" height="17" rx="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="0" y="-62.5" text-anchor="middle" class="t-badge">1 DOCTOR</text>
+    <g transform="translate(0,-6)">
+        <ellipse cx="0" cy="25" rx="32" ry="7.5" fill="#f4ebe0" stroke="#1d1b18" stroke-width="1.4"/>
+        <rect x="-8" y="12" width="16" height="13" fill="#ffffff" stroke="#1d1b18" stroke-width="1.4"/>
+        <rect x="-57" y="-44" width="120" height="62" rx="9" fill="#1d1b18"/>
+        <rect x="-60" y="-48" width="120" height="62" rx="9" fill="url(#g-blue)" stroke="#1d1b18" stroke-width="1.9"/>
+        <rect x="-52" y="-40" width="104" height="46" rx="4" fill="#ffffff" stroke="#1d1b18" stroke-width="1.2"/>
+        <rect x="-48" y="-36" width="96" height="9" rx="2" fill="#f7bcb1" stroke="#dc463e" stroke-width="0.9"/>
+        <circle cx="-30" cy="-11" r="11" fill="url(#g-blue)" stroke="#1d1b18" stroke-width="1.2"/>
+        <path d="M-33 -11 H-27 M-30 -14 V-8" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="-12" y="-21" width="54" height="5" rx="2" fill="#3ea34b"/>
+        <rect x="-12" y="-13" width="44" height="5" rx="2" fill="#c6bbac"/>
+        <rect x="-12" y="-5" width="34" height="5" rx="2" fill="#c6bbac"/></g>
+    <text x="0" y="56" text-anchor="middle" class="t-title">Solo Dentist</text>
+    <text x="0" y="70" text-anchor="middle" class="t-cap">Approve · Treat · Freeze</text>
   </g>
-
-  <g transform="translate(568, 122)">
-    <rect x="3" y="4" width="236" height="80" rx="11" fill="#1d1b18"/>
-    <rect x="0" y="0" width="236" height="80" rx="11" fill="#dfebf9" stroke="#1d1b18" stroke-width="1.6"/>
-    <rect x="12" y="12" width="28" height="28" rx="7" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.3"/>
-    <path d="M26 17 V35 M17 26 H35" stroke="#2f6ea8" stroke-width="2.6" stroke-linecap="round"/>
-    <text x="48" y="25" class="mono card-title">Dentist Chair View</text>
-    <text x="48" y="41" class="mono card-sub">Last 3 visits · Allergies</text>
-    <text x="12" y="67" class="mono sub">Next patient + treatment notes</text>
+   
+  <g transform="translate(425,225)">
+    <rect x="-36.15" y="-74" width="72.3" height="17" rx="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="0" y="-62.5" text-anchor="middle" class="t-badge">70% RAM HIT</text>
+    <g transform="translate(0,-6)">
+        <line x1="-58" y1="-36" x2="-44" y2="-36" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round"/><line x1="44" y1="-36" x2="58" y2="-36" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round"/><line x1="-58" y1="-25" x2="-44" y2="-25" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round"/><line x1="44" y1="-25" x2="58" y2="-25" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round"/><line x1="-58" y1="-14" x2="-44" y2="-14" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round"/><line x1="44" y1="-14" x2="58" y2="-14" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round"/><line x1="-58" y1="-3" x2="-44" y2="-3" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round"/><line x1="44" y1="-3" x2="58" y2="-3" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round"/><line x1="-58" y1="8" x2="-44" y2="8" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round"/><line x1="44" y1="8" x2="58" y2="8" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="-45" y="-30" width="90" height="48" rx="8" fill="#ffffff" stroke="#1d1b18" stroke-width="1.3"/>
+        <rect x="-45" y="-38" width="90" height="48" rx="8" fill="#ffffff" stroke="#1d1b18" stroke-width="1.3"/>
+        <rect x="-45" y="-46" width="90" height="48" rx="8" fill="url(#g-green)" stroke="#1d1b18" stroke-width="2"/>
+        <rect x="-32" y="-37" width="64" height="30" rx="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.2"/>
+        <polygon points="-3,-33 -13,-19 -2,-19 -6,-9 11,-24 0,-24" fill="#e09524" stroke="#1d1b18" stroke-width="1.3" stroke-linejoin="round"/>
+        <rect x="14" y="-12" width="42" height="15" rx="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.2"/>
+        <text x="35" y="-2" text-anchor="middle" class="t-mini">400ms</text></g>
+    <text x="0" y="56" text-anchor="middle" class="t-title">Cache + Shield</text>
+    <text x="0" y="70" text-anchor="middle" class="t-cap">TanStack · JWT · RLS</text>
   </g>
-
-  <g transform="translate(834, 122)">
-    <rect x="3" y="4" width="250" height="80" rx="11" fill="#1d1b18"/>
-    <rect x="0" y="0" width="250" height="80" rx="11" fill="#f0e9fa" stroke="#1d1b18" stroke-width="1.6"/>
-    <rect x="12" y="12" width="28" height="28" rx="7" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.3"/>
-    <rect x="17" y="27" width="4" height="8" fill="#6a4c9c"/>
-    <rect x="24" y="22" width="4" height="13" fill="#6a4c9c"/>
-    <rect x="31" y="18" width="4" height="17" fill="#6a4c9c"/>
-    <text x="48" y="25" class="mono card-title">Clinic Manager</text>
-    <text x="48" y="41" class="mono card-sub">Work hours · Clinic KPIs</text>
-    <text x="12" y="67" class="mono sub">Avg visit time · DB &amp; Egress</text>
+   
+  <g transform="translate(425,425)">
+    <rect x="-36.15" y="-74" width="72.3" height="17" rx="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="0" y="-62.5" text-anchor="middle" class="t-badge">&lt;300ms SYNC</text>
+    <g transform="translate(0,-6)">
+        
+          <path d="M-21.6 -36.2 A30 30 0 0 0 -21.6 -7.8" fill="none" stroke="#3ea34b" stroke-width="2" opacity="0.85" stroke-linecap="round"/>
+          <path d="M21.6 -36.2 A30 30 0 0 1 21.6 -7.8" fill="none" stroke="#3ea34b" stroke-width="2" opacity="0.85" stroke-linecap="round"/>
+        
+          <path d="M-31.0 -38.0 A43 43 0 0 0 -31.0 -6.0" fill="none" stroke="#3ea34b" stroke-width="2" opacity="0.63" stroke-linecap="round"/>
+          <path d="M31.0 -38.0 A43 43 0 0 1 31.0 -6.0" fill="none" stroke="#3ea34b" stroke-width="2" opacity="0.63" stroke-linecap="round"/>
+        
+          <path d="M-40.3 -39.8 A56 56 0 0 0 -40.3 -4.2" fill="none" stroke="#3ea34b" stroke-width="2" opacity="0.41" stroke-linecap="round"/>
+          <path d="M40.3 -39.8 A56 56 0 0 1 40.3 -4.2" fill="none" stroke="#3ea34b" stroke-width="2" opacity="0.41" stroke-linecap="round"/>
+        
+        <polygon points="0,-40 24,24 -24,24" fill="url(#g-green)" stroke="#1d1b18" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="-11" y1="-6" x2="11" y2="-6" stroke="#1d1b18" stroke-width="1.4"/>
+        <line x1="-18" y1="11" x2="18" y2="11" stroke="#1d1b18" stroke-width="1.4"/>
+        <circle cx="0" cy="-40" r="7.5" fill="#3ea34b" stroke="#1d1b18" stroke-width="1.7"/>
+        <circle cx="0" cy="-40" r="2.8" fill="#ffffff"/>
+        <rect x="-36" y="12" width="72" height="15" rx="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.2"/>
+        <text x="0" y="22.5" text-anchor="middle" class="t-mini">27/200 WS</text></g>
+    <text x="0" y="56" text-anchor="middle" class="t-title">Realtime Tower</text>
+    <text x="0" y="70" text-anchor="middle" class="t-cap">Scoped · 200 Sockets</text>
   </g>
-
-  <line x1="154" y1="206" x2="154" y2="244" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
-  <line x1="420" y1="206" x2="420" y2="244" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
-  <line x1="686" y1="206" x2="686" y2="244" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
-  <line x1="959" y1="206" x2="959" y2="244" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
-  <circle cx="154" cy="224" r="4.5" fill="#f3b47f" stroke="#1d1b18" stroke-width="1.3"/>
-  <circle cx="420" cy="224" r="4.5" fill="#9fd28f" stroke="#1d1b18" stroke-width="1.3"/>
-  <circle cx="686" cy="224" r="4.5" fill="#a9c5e8" stroke="#1d1b18" stroke-width="1.3"/>
-
-  <!-- LAYER 2: API + CLIENT CACHE + AUTH BAR -->
-  <g transform="translate(36, 248)">
-    <rect x="3" y="4" width="1048" height="48" rx="10" fill="#1d1b18"/>
-    <rect x="0" y="0" width="1048" height="48" rx="10" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.6"/>
-    <text x="20" y="29" class="mono card-title">Next.js App + TanStack Query Cache + Supabase Auth (Role JWT)</text>
-    <rect x="640" y="11" width="122" height="26" rx="6" fill="#fff3d6" stroke="#1d1b18" stroke-width="1.2"/>
-    <text x="701" y="28" text-anchor="middle" class="mono pill-txt">400ms Debounce</text>
-    <rect x="774" y="11" width="122" height="26" rx="6" fill="#e2f2d7" stroke="#1d1b18" stroke-width="1.2"/>
-    <text x="835" y="28" text-anchor="middle" class="mono pill-txt">Cursor Paging</text>
-    <rect x="908" y="11" width="124" height="26" rx="6" fill="#e7ddf5" stroke="#1d1b18" stroke-width="1.2"/>
-    <text x="970" y="28" text-anchor="middle" class="mono pill-txt">Role RLS</text>
+   
+  <g transform="translate(700,225)">
+    <rect x="-28.2" y="-74" width="56.4" height="17" rx="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="0" y="-62.5" text-anchor="middle" class="t-badge">WORKFLOW</text>
+    <g transform="translate(0,-6)">
+        <rect x="-53" y="-42" width="112" height="66" rx="10" fill="#1d1b18"/>
+        <rect x="-56" y="-46" width="112" height="66" rx="10" fill="url(#g-purple)" stroke="#1d1b18" stroke-width="1.9"/>
+        <line x1="-46" y1="-13" x2="-14" y2="-13" stroke="#1d1b18" stroke-width="2"/>
+        <circle cx="-14" cy="-13" r="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.5"/>
+        <path d="M-9 -13 C3 -13 6 -33 16 -33" fill="none" stroke="#1d1b18" stroke-width="1.6"/>
+        <rect x="16" y="-41" width="32" height="16" rx="5" fill="#cfe3b2" stroke="#1d1b18" stroke-width="1.2"/>
+        <text x="32" y="-29.8" text-anchor="middle" fill="#1f6f31" font-size="8.5" font-weight="800" font-family="JetBrains Mono,monospace">OK</text>
+        <path d="M-9 -13 C3 -13 6 -13 16 -13" fill="none" stroke="#1d1b18" stroke-width="1.6"/>
+        <rect x="16" y="-21" width="32" height="16" rx="5" fill="#fff5db" stroke="#1d1b18" stroke-width="1.2"/>
+        <text x="32" y="-9.8" text-anchor="middle" fill="#9a5d07" font-size="8.5" font-weight="800" font-family="JetBrains Mono,monospace">SWAP</text>
+        <path d="M-9 -13 C3 -13 6 7 16 7" fill="none" stroke="#1d1b18" stroke-width="1.6"/>
+        <rect x="16" y="-1" width="32" height="16" rx="5" fill="#fee3de" stroke="#1d1b18" stroke-width="1.2"/>
+        <text x="32" y="10.2" text-anchor="middle" fill="#b02a22" font-size="8.5" font-weight="800" font-family="JetBrains Mono,monospace">NO</text></g>
+    <text x="0" y="56" text-anchor="middle" class="t-title">Approval &amp; Cap</text>
+    <text x="0" y="70" text-anchor="middle" class="t-cap">Accept / Swap / Freeze</text>
   </g>
-
-  <line x1="200" y1="300" x2="200" y2="338" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
-  <line x1="560" y1="300" x2="560" y2="338" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
-  <line x1="920" y1="300" x2="920" y2="338" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
-
-  <!-- LAYER 3: THE 3 CORE ENGINES -->
-  <text x="36" y="328" class="mono eyebrow">2 · THREE CORE BACKEND ENGINES</text>
-
-  <g transform="translate(36, 342)">
-    <rect x="3" y="4" width="328" height="114" rx="12" fill="#1d1b18"/>
-    <rect x="0" y="0" width="328" height="114" rx="12" fill="#fff3d6" stroke="#1d1b18" stroke-width="1.6"/>
-    <rect x="14" y="12" width="128" height="20" rx="5" fill="#fcdb9c" stroke="#1d1b18" stroke-width="1.2"/>
-    <text x="78" y="26" text-anchor="middle" class="mono pill-txt">ENGINE 1 · FUTURE</text>
-    <text x="14" y="52" class="mono card-title">Appointment Scheduling</text>
-    <text x="14" y="71" class="mono card-sub">• Doctor work hours &amp; breaks</text>
-    <text x="14" y="87" class="mono card-sub">• Variable slots (10/15/30/45m)</text>
-    <text x="14" y="103" class="mono card-sub">• Atomic DB lock (0 overlaps)</text>
+   
+  <g transform="translate(700,425)">
+    <rect x="-28.2" y="-74" width="56.4" height="17" rx="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="0" y="-62.5" text-anchor="middle" class="t-badge">ADAPTIVE</text>
+    <g transform="translate(0,-6)">
+        <rect x="-53" y="-42" width="112" height="64" rx="9" fill="#1d1b18"/>
+        <rect x="-56" y="-46" width="112" height="64" rx="9" fill="url(#g-blue)" stroke="#1d1b18" stroke-width="1.9"/>
+        <rect x="-48" y="-38" width="96" height="46" rx="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.2"/>
+        <line x1="-42" y1="-10" x2="42" y2="-10" stroke="#9c9487" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <path d="M-42 -8 C-26 -29, -12 -11, 0 -22 C16 -31, 28 -23, 42 -25" fill="none" stroke="#2f6ea8" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="-42" cy="-8" r="3.1" fill="#f3b47f" stroke="#1d1b18" stroke-width="1"/><circle cx="-14" cy="-20" r="3.1" fill="#f3b47f" stroke="#1d1b18" stroke-width="1"/>
+        <circle cx="14" cy="-26" r="3.1" fill="#f3b47f" stroke="#1d1b18" stroke-width="1"/><circle cx="38" cy="-25" r="3.1" fill="#3ea34b" stroke="#1d1b18" stroke-width="1"/>
+        <text x="0" y="4" text-anchor="middle" class="t-mini">EWMA 15m</text></g>
+    <text x="0" y="56" text-anchor="middle" class="t-title">Queue + EWMA</text>
+    <text x="0" y="70" text-anchor="middle" class="t-cap">Learns doctor speed</text>
   </g>
-
-  <g transform="translate(396, 342)">
-    <rect x="3" y="4" width="328" height="114" rx="12" fill="#1d1b18"/>
-    <rect x="0" y="0" width="328" height="114" rx="12" fill="#e2f2d7" stroke="#1d1b18" stroke-width="1.6"/>
-    <rect x="14" y="12" width="122" height="20" rx="5" fill="#cfe3b2" stroke="#1d1b18" stroke-width="1.2"/>
-    <text x="75" y="26" text-anchor="middle" class="mono pill-txt">ENGINE 2 · TODAY</text>
-    <text x="14" y="52" class="mono card-title">Live Queue Management</text>
-    <text x="14" y="71" class="mono card-sub">• Separate from future bookings</text>
-    <text x="14" y="87" class="mono card-sub">• Recalculates real-time ETA</text>
-    <text x="14" y="103" class="mono card-sub">• Smart "leave home now" alert</text>
-  </g>
-
-  <g transform="translate(756, 342)">
-    <rect x="3" y="4" width="328" height="114" rx="12" fill="#1d1b18"/>
-    <rect x="0" y="0" width="328" height="114" rx="12" fill="#dfebf9" stroke="#1d1b18" stroke-width="1.6"/>
-    <rect x="14" y="12" width="144" height="20" rx="5" fill="#bcd3ef" stroke="#1d1b18" stroke-width="1.2"/>
-    <text x="86" y="26" text-anchor="middle" class="mono pill-txt">ENGINE 3 · CLINICAL</text>
-    <text x="14" y="52" class="mono card-title">Patient Profile &amp; Memory</text>
-    <text x="14" y="71" class="mono card-sub">• Allergies &amp; dental conditions</text>
-    <text x="14" y="87" class="mono card-sub">• Instant Last 3 visits history</text>
-    <text x="14" y="103" class="mono card-sub">• Lifetime counters (-85% rows)</text>
-  </g>
-
-  <line x1="200" y1="460" x2="280" y2="494" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
-  <line x1="520" y1="460" x2="450" y2="494" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
-  <line x1="600" y1="460" x2="720" y2="494" stroke="#3b8f4d" stroke-width="2" stroke-dasharray="4,5" marker-end="url(#arrowGreen)"/>
-  <line x1="920" y1="460" x2="480" y2="494" stroke="#1d1b18" stroke-width="1.9" marker-end="url(#arrowInk)"/>
-
-  <!-- LAYER 4: DATA & REALTIME -->
-  <g transform="translate(36, 498)">
-    <rect x="3" y="4" width="530" height="86" rx="12" fill="#1d1b18"/>
-    <rect x="0" y="0" width="530" height="86" rx="12" fill="#e7ddf5" stroke="#1d1b18" stroke-width="1.6"/>
-    <ellipse cx="38" cy="30" rx="18" ry="7" fill="#cbb9e6" stroke="#1d1b18" stroke-width="1.5"/>
-    <path d="M20 30 V58 C20 62 56 62 56 58 V30" fill="#d8c9ee" stroke="#1d1b18" stroke-width="1.5"/>
-    <ellipse cx="38" cy="30" rx="18" ry="7" fill="#f0e9fa" stroke="#1d1b18" stroke-width="1.5"/>
-    <path d="M20 44 C20 48 56 48 56 44" fill="none" stroke="#1d1b18" stroke-width="1.2"/>
-    <text x="72" y="30" class="mono card-title">Dedicated PostgreSQL Database (6 Core Tables)</text>
-    <text x="72" y="49" class="mono card-sub">Role-Based RLS · btree_gist EXCLUDE Lock</text>
-    <text x="72" y="67" class="mono sub">doctors · schedules · services · patients · appointments · consultations</text>
-  </g>
-
-  <g transform="translate(596, 498)">
-    <rect x="3" y="4" width="488" height="86" rx="12" fill="#1d1b18"/>
-    <rect x="0" y="0" width="488" height="86" rx="12" fill="#cfe3b2" stroke="#1d1b18" stroke-width="1.6"/>
-    <circle cx="36" cy="43" r="18" fill="#fbf6ef" stroke="#1d1b18" stroke-width="1.5"/>
-    <polyline points="24,43 30,43 33,33 38,53 42,43 48,43" fill="none" stroke="#3b8f4d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="68" y="30" class="mono card-title">Supabase Realtime Broadcast + pg_cron</text>
-    <text x="68" y="49" class="mono card-sub">Scoped channels: clinic:queue · doctor:{id} · patient:{id}</text>
-    <text x="68" y="67" class="mono sub">No polling · 105/200 conns · 135k/2M msgs/mo (Heavy 3x)</text>
-  </g>
-
-  <path d="M1084 536 L1100 536 L1100 162 L1088 162" fill="none" stroke="#3b8f4d" stroke-width="2.2" stroke-dasharray="3,5" marker-end="url(#arrowGreen)"/>
-
-  <g transform="translate(36, 598)">
-    <circle cx="8" cy="10" r="5" fill="#f3b47f" stroke="#1d1b18" stroke-width="1.3"/>
-    <text x="20" y="14" class="mono sub">Request / Write</text>
-    <circle cx="155" cy="10" r="5" fill="#9fd28f" stroke="#1d1b18" stroke-width="1.3"/>
-    <text x="167" y="14" class="mono sub">Live Realtime Push</text>
-    <circle cx="325" cy="10" r="5" fill="#a9c5e8" stroke="#1d1b18" stroke-width="1.3"/>
-    <text x="337" y="14" class="mono sub">Clinical Data Read</text>
-    <circle cx="490" cy="10" r="5" fill="#cbb9e6" stroke="#1d1b18" stroke-width="1.3"/>
-    <text x="502" y="14" class="mono sub">PostgreSQL Atomic Lock</text>
-    <text x="1048" y="14" text-anchor="end" class="mono sub">github.com/3boudi/dentist · Dedicated Single-Clinic System</text>
+   
+  <g transform="translate(980,325)">
+    <rect x="-41.449999999999996" y="-96" width="82.89999999999999" height="17" rx="5" fill="#ffffff" stroke="#1d1b18" stroke-width="1.2"/>
+    <text x="0" y="-84.5" text-anchor="middle" class="t-badge">SINGLE SOURCE</text>
+    <g transform="translate(0,-6)">
+        <ellipse cx="4" cy="48" rx="60" ry="17" fill="#1d1b18" opacity="0.82"/>
+        <path d="M-58 -58 V42 A58 16 0 0 0 58 42 V-58 Z" fill="url(#g-purple)" stroke="#1d1b18" stroke-width="2.1"/>
+        <path d="M-58 -26 A58 16 0 0 0 58 -26" fill="none" stroke="#1d1b18" stroke-width="1.3" opacity="0.68"/>
+        <path d="M-58 6 A58 16 0 0 0 58 6" fill="none" stroke="#1d1b18" stroke-width="1.3" opacity="0.68"/>
+        <path d="M-58 28 A58 16 0 0 0 58 28" fill="none" stroke="#1d1b18" stroke-width="1.3" opacity="0.68"/>
+        <ellipse cx="0" cy="-58" rx="58" ry="16" fill="#ffffff" stroke="#1d1b18" stroke-width="2"/>
+        <ellipse cx="0" cy="-58" rx="45" ry="11" fill="url(#g-purple)" stroke="#1d1b18" stroke-width="1.1" opacity="0.75"/>
+        <rect x="-42" y="-22" width="84" height="28" rx="6" fill="#ffffff" stroke="#1d1b18" stroke-width="1.5"/>
+        <circle cx="-27" cy="-8" r="7.5" fill="#fce0a6" stroke="#1d1b18" stroke-width="1.2"/>
+        <text x="-27" y="-5.2" text-anchor="middle" class="t-mini">KEY</text>
+        <text x="10" y="-10" text-anchor="middle" class="t-badge">GiST LOCK</text>
+        <text x="10" y="1" text-anchor="middle" class="t-mini">6 Solo Tbls</text>
+        <rect x="-48" y="17" width="96" height="12" rx="6" fill="#ffffff" stroke="#1d1b18" stroke-width="1.2"/>
+        <rect x="-45" y="19.5" width="36" height="7" rx="3.5" fill="#3ea34b"/>
+        <text x="0" y="41" text-anchor="middle" class="t-mini">66-&gt;154/500M</text></g>
+    <text x="0" y="84" text-anchor="middle" class="t-title">PostgreSQL DB</text>
+    <text x="0" y="98" text-anchor="middle" class="t-cap">500 MB Disk · GiST</text>
   </g>
 </svg>

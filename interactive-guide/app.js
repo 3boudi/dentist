@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Dentist Clinic · Master Blueprint Controller
-   Wires capacity sliders, architecture toggles, 6 live scenarios, 1-click
-   fixes, deep node inspector, bilingual EN/AR & Light/Dark themes.
+   Solo Dentist Clinic · Master Blueprint Controller
+   Wires independent panel Hide/Show (Controls, Telemetry, Full Focus Mode),
+   fixed-hardware sliders, Emergency Freeze switch, 6 clinical/hardware
+   scenarios, 1-click $0 fixes, deep SQL inspector, EN/AR RTL & themes.
    ========================================================================== */
 
 (function () {
@@ -12,9 +13,11 @@
   const state = {
     lang: localStorage.getItem('dentist_lang') || 'en',
     theme: localStorage.getItem('dentist_theme') || 'light',
-    expanded: false,
+    hideLeft: localStorage.getItem('dentist_hide_left') === '1',
+    hideRight: localStorage.getItem('dentist_hide_right') === '1',
+    compactBanner: localStorage.getItem('dentist_compact_banner') === '1',
     scenarioId: 'normal',
-    selectedNodeId: 'tbl_appts',
+    selectedNodeId: 'pg_db',
     cfg: { ...Sim.DEFAULT_CONFIG }
   };
 
@@ -38,6 +41,10 @@
     },
     onSelectNode: (nodeId) => {
       state.selectedNodeId = nodeId;
+      // If user clicks a node while right inspector is hidden, gently open right dock so they can inspect it
+      if (state.hideRight) {
+        state.hideRight = false;
+      }
       renderAll();
     },
     onZoomChange: (pct) => {
@@ -46,14 +53,17 @@
   });
 
   const SLIDERS = [
-    { key: 'treatedPerDay', min: 10, max: 180, step: 5, fmt: (v, l) => l === 'ar' ? `${v} / يوم` : `${v} / day` },
-    { key: 'bookingsPerDay', min: 20, max: 1000, step: 20, fmt: (v, l) => l === 'ar' ? `${v} / يوم` : `${v} / day` },
-    { key: 'onlinePatients', min: 5, max: 450, step: 5, fmt: (v, l) => l === 'ar' ? `${v} متصل` : `${v} users` },
-    { key: 'staffOnline', min: 1, max: 25, step: 1, fmt: (v, l) => l === 'ar' ? `${v} شاشة` : `${v} screens` },
-    { key: 'workHours', min: 4, max: 16, step: 1, fmt: (v, l) => l === 'ar' ? `${v} ساعة` : `${v} h` },
-    { key: 'doctors', min: 1, max: 5, step: 1, fmt: (v, l) => l === 'ar' ? `${v} كرسي` : `${v} chair${v > 1 ? 's' : ''}` },
-    { key: 'patientBase', min: 1000, max: 30000, step: 1000, fmt: (v, l) => l === 'ar' ? `${(v / 1000).toFixed(0)}k مريض` : `${(v / 1000).toFixed(0)}k pts` }
+    { key: 'maxPatientsPerDay', min: 10, max: 70, step: 1, fmtHtml: (v, l) => l === 'ar' ? `<span class="ltr-num">${v}</span> مريض/يوم` : `<span class="ltr-num">${v}</span> pts/d` },
+    { key: 'bookingsPerDay', min: 10, max: 400, step: 10, fmtHtml: (v, l) => l === 'ar' ? `<span class="ltr-num">${v}</span> طلب/يوم` : `<span class="ltr-num">${v}</span> req/d` },
+    { key: 'onlinePatients', min: 5, max: 250, step: 5, fmtHtml: (v, l) => l === 'ar' ? `<span class="ltr-num">${v}</span> متصفح` : `<span class="ltr-num">${v}</span> online` },
+    { key: 'workHours', min: 4, max: 14, step: 1, fmtHtml: (v, l) => l === 'ar' ? `<span class="ltr-num">${v}</span> ساعة` : `<span class="ltr-num">${v}</span> h` },
+    { key: 'learnedDurationMin', min: 8, max: 45, step: 1, fmtHtml: (v, l) => l === 'ar' ? `<span class="ltr-num">${v}</span> د` : `<span class="ltr-num">${v}</span> min` },
+    { key: 'patientBase', min: 1000, max: 25000, step: 1000, fmtHtml: (v, l) => l === 'ar' ? `<span class="ltr-num">${(v / 1000).toFixed(0)}k</span> مريض` : `<span class="ltr-num">${(v / 1000).toFixed(0)}k</span> pts` }
   ];
+
+  function isFocusMode() {
+    return state.hideLeft && state.hideRight;
+  }
 
   function applyStaticChrome() {
     document.documentElement.setAttribute('data-theme', state.theme);
@@ -61,25 +71,42 @@
     document.documentElement.setAttribute('dir', state.lang === 'ar' ? 'rtl' : 'ltr');
     localStorage.setItem('dentist_theme', state.theme);
     localStorage.setItem('dentist_lang', state.lang);
+    localStorage.setItem('dentist_hide_left', state.hideLeft ? '1' : '0');
+    localStorage.setItem('dentist_hide_right', state.hideRight ? '1' : '0');
+    localStorage.setItem('dentist_compact_banner', state.compactBanner ? '1' : '0');
 
     const ui = BP.UI[state.lang];
+    const focused = isFocusMode();
+
+    document.body.classList.toggle('hide-left', state.hideLeft);
+    document.body.classList.toggle('hide-right', state.hideRight);
+    $('scenarioBar').classList.toggle('is-compact', state.compactBanner);
+    $('collapseBannerBtn').textContent = state.compactBanner ? '▸' : '▾';
+
     $('brandTitle').innerHTML = ui.brand;
+    $('toggleControlsText').textContent = ui.toggleControls;
+    $('toggleTelemetryText').textContent = ui.toggleTelemetry;
+    $('focusModeText').textContent = focused ? ui.showAllPanels : ui.focusDiagram;
+    $('toggleControlsBtn').classList.toggle('is-on', !state.hideLeft);
+    $('toggleTelemetryBtn').classList.toggle('is-on', !state.hideRight);
+    $('focusModeBtn').classList.toggle('is-active', focused);
+
     $('docsLink').textContent = ui.docsLink;
     $('resetText').textContent = ui.resetBtn;
     $('langToggle').textContent = ui.langBtn;
     $('themeIcon').textContent = state.theme === 'dark' ? '☀' : '☾';
     $('scenariosHead').textContent = ui.scenariosHead;
     $('controlsHead').textContent = ui.controlsHead;
-    $('planLbl').textContent = ui.planLbl;
+    $('hwBudgetLbl').textContent = ui.hwBudgetLbl;
+    $('clinicStateLbl').textContent = ui.clinicStateLbl;
     $('slidersHead').textContent = ui.slidersHead;
     $('togglesHead').textContent = ui.togglesHead;
     $('limitsHead').textContent = ui.limitsHead;
     $('advisorHead').textContent = ui.advisorHead;
     $('inspectorHead').textContent = ui.inspectorHead;
     $('fitText').textContent = ui.fit;
-    $('expandText').textContent = state.expanded ? ui.collapse : ui.expand;
-    $('expandBtn').classList.toggle('is-active', state.expanded);
-    document.body.classList.toggle('is-expanded', state.expanded);
+    $('expandText').textContent = focused ? ui.collapse : ui.expand;
+    $('expandBtn').classList.toggle('is-active', focused);
     $('stageHint').textContent = ui.stageHint;
     $('replayText').textContent = ui.replay;
     $('pauseText').textContent = canvas.isPaused() ? ui.play : ui.pause;
@@ -110,12 +137,10 @@
   function renderControls() {
     const ui = BP.UI[state.lang];
 
-    // Plan buttons
-    document.querySelectorAll('#planGroup .seg-btn').forEach((b) => {
-      b.classList.toggle('is-active', b.dataset.plan === state.cfg.plan);
-    });
+    const emgBtn = $('emergencyToggleBtn');
+    emgBtn.classList.toggle('is-frozen', state.cfg.clinicFrozen);
+    emgBtn.textContent = state.cfg.clinicFrozen ? ui.stateFrozen : ui.stateActive;
 
-    // Sliders
     const sMount = $('slidersMount');
     sMount.innerHTML = '';
     SLIDERS.forEach((s) => {
@@ -125,7 +150,7 @@
       row.innerHTML = `
         <div class="slider-row__top">
           <span class="ctrl-lbl">${ui.labels[s.key]}</span>
-          <span class="slider-val ltr-num">${s.fmt(val, state.lang)}</span>
+          <span class="slider-val">${s.fmtHtml(val, state.lang)}</span>
         </div>
         <input type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${val}" />
       `;
@@ -137,48 +162,16 @@
       sMount.appendChild(row);
     });
 
-    // Architecture Selects
     const tMount = $('togglesMount');
     tMount.innerHTML = '';
     const selects = [
-      {
-        key: 'trafficMode',
-        options: [
-          { v: 'normal', l: ui.opts.normal },
-          { v: 'heavy', l: ui.opts.heavy }
-        ]
-      },
-      {
-        key: 'cacheShield',
-        isBool: true,
-        options: [
-          { v: 'true', l: ui.opts.on },
-          { v: 'false', l: ui.opts.off }
-        ]
-      },
-      {
-        key: 'realtimeScope',
-        options: [
-          { v: 'scoped', l: ui.opts.scoped },
-          { v: 'global', l: ui.opts.global }
-        ]
-      },
-      {
-        key: 'retention',
-        options: [
-          { v: 'keep3_archive', l: ui.opts.keep3_archive },
-          { v: 'keep3_delete', l: ui.opts.keep3_delete },
-          { v: 'keep_all', l: ui.opts.keep_all }
-        ]
-      },
-      {
-        key: 'filesMode',
-        options: [
-          { v: 'none', l: ui.opts.none },
-          { v: 'docs', l: ui.opts.docs },
-          { v: 'xrays', l: ui.opts.xrays }
-        ]
-      }
+      { key: 'trafficMode', options: [{ v: 'normal', l: ui.opts.normal }, { v: 'heavy', l: ui.opts.heavy }] },
+      { key: 'cacheShield', isBool: true, options: [{ v: 'true', l: ui.opts.on }, { v: 'false', l: ui.opts.off }] },
+      { key: 'realtimeScope', options: [{ v: 'scoped', l: ui.opts.scoped }, { v: 'global', l: ui.opts.global }] },
+      { key: 'socketPolicy', options: [{ v: 'today_only', l: ui.opts.today_only }, { v: 'all_browsers', l: ui.opts.all_browsers }] },
+      { key: 'retention', options: [{ v: 'keep3_archive', l: ui.opts.keep3_archive }, { v: 'keep3_delete', l: ui.opts.keep3_delete }, { v: 'keep_all', l: ui.opts.keep_all }] },
+      { key: 'filesMode', options: [{ v: 'none', l: ui.opts.none }, { v: 'compressed', l: ui.opts.compressed }, { v: 'xrays', l: ui.opts.xrays }] },
+      { key: 'zeroCostOps', isBool: true, options: [{ v: 'true', l: ui.opts.ops_on }, { v: 'false', l: ui.opts.ops_off }] }
     ];
 
     selects.forEach((sel) => {
@@ -201,16 +194,15 @@
 
   function renderHudAndLegend(sim) {
     const ui = BP.UI[state.lang];
-    const hud = $('stageHud');
     const chips = [
-      { lbl: ui.hud.chair, val: `${Math.round(sim.chairUtilPct)}%`, level: Sim.levelFromPct(sim.chairUtilPct) },
-      { lbl: ui.hud.db, val: `${Math.round(sim.dbYr1HotMb)}→${Math.round(sim.dbYr3HotMb)} MB`, level: Sim.levelFromPct(Math.max(sim.dbYr1Pct, sim.dbYr3Pct * 0.75)) },
-      { lbl: ui.hud.egress, val: `${sim.totalEgressMoGb.toFixed(2)}/${sim.plan.egressGb}G`, level: Sim.levelFromPct(sim.egressPct) },
-      { lbl: ui.hud.rt, val: sim.rtMsgsMo >= 1e6 ? `${(sim.rtMsgsMo / 1e6).toFixed(1)}M` : `${Math.round(sim.rtMsgsMo / 1e3)}k`, level: Sim.levelFromPct(sim.rtMsgsPct) },
-      { lbl: ui.hud.conns, val: `${sim.peakConns}/${sim.plan.rtConns}`, level: Sim.levelFromPct(sim.connsPct) },
-      { lbl: ui.hud.storage, val: `${sim.totalStorageYr1Gb.toFixed(1)}/${sim.plan.storageGb}G`, level: Sim.levelFromPct(sim.storagePct) }
+      { lbl: ui.hud.chair, val: `${Math.round(sim.chairUtilPct)}% (${state.cfg.maxPatientsPerDay}/d)`, level: Sim.levelFromPct(sim.chairUtilPct) },
+      { lbl: ui.hud.disk, val: `${Math.round(sim.dbYr1HotMb)}→${Math.round(sim.dbYr3HotMb)}/500M`, level: Sim.levelFromPct(sim.dbRiskPct) },
+      { lbl: ui.hud.bw, val: `${sim.totalEgressMoGb.toFixed(2)}/5G`, level: Sim.levelFromPct(sim.egressPct) },
+      { lbl: ui.hud.socks, val: `${sim.peakConns}/200`, level: Sim.levelFromPct(sim.connsPct) },
+      { lbl: ui.hud.rt, val: sim.rtMsgsMo >= 1e6 ? `${(sim.rtMsgsMo / 1e6).toFixed(1)}M/2M` : `${Math.round(sim.rtMsgsMo / 1e3)}k/2M`, level: Sim.levelFromPct(sim.rtMsgsPct) },
+      { lbl: ui.hud.vault, val: `${sim.totalStorageYr1Gb.toFixed(2)}/1G`, level: Sim.levelFromPct(sim.storagePct) }
     ];
-    hud.innerHTML = chips.map((c) => `
+    $('stageHud').innerHTML = chips.map((c) => `
       <div class="hud-chip" data-level="${c.level}">
         <span class="hud-chip__lbl">${c.lbl}</span>
         <span class="hud-chip__val ltr-num">${c.val}</span>
@@ -221,6 +213,7 @@
       <span class="legend-item"><span class="legend-dot" style="background:#f3b47f"></span><span>${ui.legend.req}</span></span>
       <span class="legend-item"><span class="legend-dot" style="background:#9fd28f"></span><span>${ui.legend.back}</span></span>
       <span class="legend-item"><span class="legend-dot legend-dot--sq" style="background:#8a73b8"></span><span>${ui.legend.write}</span></span>
+      <span class="legend-item"><span class="legend-dot legend-dot--sq" style="background:#f0b24d"></span><span>${ui.legend.swap}</span></span>
       <span class="legend-item"><span class="legend-dot" style="background:#dc463e"></span><span>${ui.legend.kill}</span></span>
     `;
   }
@@ -228,14 +221,12 @@
   function renderRightDiagnostics(sim) {
     const ui = BP.UI[state.lang];
 
-    // 1. Verdict & Gauges
-    $('planPriceBadge').textContent = tr(sim.plan.priceLabel);
+    $('hwBadge').textContent = tr(sim.hw.label);
     const vBanner = $('verdictBanner');
     vBanner.className = `verdict-banner verdict-banner--${sim.overallStatus}`;
     vBanner.textContent = sim.overallStatus === 'bad' ? `✕ ${ui.badLimits}` : sim.overallStatus === 'warn' ? `⚠ ${ui.warnLimits}` : `✓ ${ui.allHealthy}`;
 
-    const gMount = $('gaugesMount');
-    gMount.innerHTML = sim.gauges.map((g) => `
+    $('gaugesMount').innerHTML = sim.gauges.map((g) => `
       <div class="gauge">
         <div class="gauge__top">
           <span class="gauge__lbl">${tr(g.label)}</span>
@@ -247,7 +238,6 @@
       </div>
     `).join('');
 
-    // 2. Advisor ("What Breaks & Exactly What to Change")
     $('advisorCount').textContent = String(sim.recommendations.length);
     const aMount = $('advisorMount');
     aMount.innerHTML = '';
@@ -272,7 +262,9 @@
           btn.textContent = `⚡ ${tr(rec.fixLabel)}`;
           btn.addEventListener('click', () => {
             state.cfg = { ...state.cfg, ...rec.patch };
-            if (state.scenarioId === 'stress') state.scenarioId = 'normal';
+            if (state.scenarioId === 'stress' || (state.scenarioId === 'emergency' && rec.patch.clinicFrozen === false)) {
+              state.scenarioId = 'normal';
+            }
             renderAll();
           });
           card.appendChild(btn);
@@ -281,7 +273,6 @@
       });
     }
 
-    // 3. Deep Unit Inspector
     const node = BP.NODES.find((n) => n.id === state.selectedNodeId) || BP.NODES[0];
     const load = sim.nodeLoads[node.id] ?? 20;
     const loadBadge = $('inspectorLoad');
@@ -294,6 +285,7 @@
       <div class="insp-text" style="font-weight:700;margin-top:0">${tr(node.spec.role)}</div>
       <div class="insp-goal">🎯 ${tr(node.spec.goal)}</div>
       <div class="insp-tools">${node.spec.tools}</div>
+      ${node.spec.sqlOrSchema ? `<pre class="insp-sql">${node.spec.sqlOrSchema}</pre>` : ''}
       <p class="insp-text">${tr(node.spec.details)}</p>
       <div class="insp-limit">📏 ${tr(node.spec.limitNote)}</div>
     `;
@@ -311,18 +303,55 @@
     canvas.render({
       blueprint: BP,
       sim,
+      cfg: state.cfg,
       scenario,
-      selectedNodeId: state.selectedNodeId,
-      lang: state.lang
+      selectedNodeId: state.selectedNodeId
     });
   }
 
-  // Wire top & canvas controls
-  document.querySelectorAll('#planGroup .seg-btn').forEach((b) => {
-    b.addEventListener('click', () => {
-      state.cfg.plan = b.dataset.plan;
-      renderAll();
-    });
+  function toggleFocusMode() {
+    if (isFocusMode()) {
+      state.hideLeft = false;
+      state.hideRight = false;
+      state.compactBanner = false;
+    } else {
+      state.hideLeft = true;
+      state.hideRight = true;
+      state.compactBanner = true;
+    }
+    applyStaticChrome();
+  }
+
+  $('toggleControlsBtn').addEventListener('click', () => {
+    state.hideLeft = !state.hideLeft;
+    applyStaticChrome();
+  });
+  $('closeLeftBtn').addEventListener('click', () => {
+    state.hideLeft = true;
+    applyStaticChrome();
+  });
+
+  $('toggleTelemetryBtn').addEventListener('click', () => {
+    state.hideRight = !state.hideRight;
+    applyStaticChrome();
+  });
+  $('closeRightBtn').addEventListener('click', () => {
+    state.hideRight = true;
+    applyStaticChrome();
+  });
+
+  $('focusModeBtn').addEventListener('click', toggleFocusMode);
+  $('expandBtn').addEventListener('click', toggleFocusMode);
+
+  $('collapseBannerBtn').addEventListener('click', () => {
+    state.compactBanner = !state.compactBanner;
+    applyStaticChrome();
+  });
+
+  $('emergencyToggleBtn').addEventListener('click', () => {
+    state.cfg.clinicFrozen = !state.cfg.clinicFrozen;
+    state.scenarioId = state.cfg.clinicFrozen ? 'emergency' : 'normal';
+    renderAll();
   });
 
   $('langToggle').addEventListener('click', () => {
@@ -338,6 +367,9 @@
   $('resetBtn').addEventListener('click', () => {
     state.cfg = { ...Sim.DEFAULT_CONFIG };
     state.scenarioId = 'normal';
+    state.hideLeft = false;
+    state.hideRight = false;
+    state.compactBanner = false;
     canvas.resetView();
     renderAll();
   });
@@ -345,10 +377,6 @@
   $('zoomInBtn').addEventListener('click', () => canvas.zoomIn());
   $('zoomOutBtn').addEventListener('click', () => canvas.zoomOut());
   $('fitBtn').addEventListener('click', () => canvas.resetView());
-  $('expandBtn').addEventListener('click', () => {
-    state.expanded = !state.expanded;
-    applyStaticChrome();
-  });
   $('replayBtn').addEventListener('click', () => {
     canvas.replay();
     $('pauseBtn').classList.remove('is-paused');
@@ -362,23 +390,18 @@
 
   document.addEventListener('keydown', (e) => {
     if (document.activeElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-    if (e.key.toLowerCase() === 'r') {
-      canvas.replay();
-    } else if (e.key.toLowerCase() === 'f') {
-      state.expanded = !state.expanded;
-      applyStaticChrome();
-    } else if (e.code === 'Space') {
+    if (e.key.toLowerCase() === 'r') canvas.replay();
+    else if (e.key.toLowerCase() === 'f') toggleFocusMode();
+    else if (e.key === '[') { state.hideLeft = !state.hideLeft; applyStaticChrome(); }
+    else if (e.key === ']') { state.hideRight = !state.hideRight; applyStaticChrome(); }
+    else if (e.code === 'Space') {
       e.preventDefault();
       const isPaused = canvas.togglePause();
       $('pauseBtn').classList.toggle('is-paused', isPaused);
       $('pauseText').textContent = isPaused ? BP.UI[state.lang].play : BP.UI[state.lang].pause;
-    } else if (e.key === '+' || e.key === '=') {
-      canvas.zoomIn();
-    } else if (e.key === '-') {
-      canvas.zoomOut();
-    } else if (e.key === '0') {
-      canvas.resetView();
-    }
+    } else if (e.key === '+' || e.key === '=') canvas.zoomIn();
+    else if (e.key === '-') canvas.zoomOut();
+    else if (e.key === '0') canvas.resetView();
   });
 
   renderAll();
